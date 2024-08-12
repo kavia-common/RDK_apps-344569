@@ -248,12 +248,10 @@ export default class AAMPVideoPlayer extends Lightning.Component {
    */
   _mediaPlaybackStarted() {
     this.tag('PlayerControls').reset()
-    this.tag('PlayerControlsWrapper').setSmooth('alpha', 1)
-    this.tag('PlayerControlsWrapper').setSmooth('y', 750, { duration: 1 })
+    this.showPlayerControls()
     if (this.isUSB) {
       this.tag("InfoOverlay").setSmooth('alpha', 1)
     }
-    this.timeout = setTimeout(this.hidePlayerControls.bind(this), 5000)
   }
 
   /**
@@ -509,6 +507,7 @@ export default class AAMPVideoPlayer extends Lightning.Component {
     this.tag('InfoOverlay').alpha = 0
     this.isUSB = false
     this.isChannel = false
+    this.tag('PlayerControls').reset()
     this.stop()
     this.destroy()
   }

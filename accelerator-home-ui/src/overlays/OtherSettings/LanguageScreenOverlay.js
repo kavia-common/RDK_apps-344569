@@ -20,6 +20,7 @@ import { Language, Lightning } from '@lightningjs/sdk'
 import LanguageItem from '../../items/LanguageItem'
 import { availableLanguages, availableLanguageCodes } from '../../Config/Config'
 import AppApi from '../../api/AppApi';
+import RDKShellApis from '../../api/RDKShellApis';
 import thunderJS from 'ThunderJS';
 import { CONFIG, GLOBALS } from '../../Config/Config'
 import { Metrics } from '@firebolt-js/sdk';
@@ -52,7 +53,7 @@ export default class LanguageScreen extends Lightning.Component {
     }
   }
 
-  _init() {
+  _active() {
     this._Languages = this.tag('LanguageScreenContents.Languages')
     this._Languages.h = availableLanguages.length * 90
     this._Languages.tag('List').h = availableLanguages.length * 90
@@ -65,24 +66,17 @@ export default class LanguageScreen extends Lightning.Component {
         item: item,
       }
     })
-    appApi.deactivateResidentApp(loader)
-    appApi.setVisibility(GLOBALS.selfClientName, true);
-    thunder.call('org.rdk.RDKShell', 'moveToFront', {
-      client: GLOBALS.selfClientName
-    }).then(() => {
-      console.log('LanguageScreenOverlay: ResidentApp moveToFront Success');
+    RDKShellApis.destroy(loader).catch(err => {
+      console.log("LanguageScreenOverlay: Error destroy loader: " + JSON.stringify(err))
     });
-    thunder
-      .call('org.rdk.RDKShell', 'setFocus', {
-        client: GLOBALS.selfClientName
-      })
-      .then(() => {
-        console.log('LanguageScreenOverlay: ResidentApp moveToFront Success');
-      })
-      .catch(err => {
-        console.log('LanguageScreenOverlay: Error', err);
-        Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Thunder RDKShell Failed to moveToFront "+JSON.stringify(err), false, null)
-      });
+    RDKShellApis.setVisibility(GLOBALS.selfClientName, true);
+    RDKShellApis.moveToFront(GLOBALS.selfClientName);
+    RDKShellApis.setFocus(GLOBALS.selfClientName).then(() => {
+      console.log('LanguageScreenOverlay: ResidentApp moveToFront Success');
+    }).catch(err => {
+      console.log('LanguageScreenOverlay: Error', err);
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Thunder RDKShell Failed to moveToFront " + JSON.stringify(err), false, null)
+    });
   }
 
   _focus() {
@@ -120,7 +114,7 @@ export default class LanguageScreen extends Lightning.Component {
             appApi.launchResident(notification_url, loader).catch(err => {
               console.log("Error launchResident: " + JSON.stringify(err))
             })
-            appApi.setVisibility(GLOBALS.selfClientName, false)
+            RDKShellApis.setVisibility(GLOBALS.selfClientName, false)
             location.reload();
           }
         }

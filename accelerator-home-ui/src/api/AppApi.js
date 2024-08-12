@@ -23,6 +23,7 @@ import NetflixIIDs from "../../static/data/NetflixIIDs.json";
 import HomeApi from './HomeApi';
 import { availableLanguageCodes, CONFIG, GLOBALS } from '../Config/Config.js';
 import AlexaApi from './AlexaApi.js';
+import RDKShellApis from './RDKShellApis.js';
 import { Metrics } from '@firebolt-js/sdk';
 import Network from './NetworkApi.js';
 
@@ -55,7 +56,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI Cannot fetch time zone', err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZones"+err, false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZones" + err, false, null)
           resolve({})
         })
     })
@@ -77,13 +78,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI System getDeviceInfo estb_ip failed." + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.NETWORK, "Network Error", "Error in Thunder system getDeviceInfo"+JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.NETWORK, "Network Error", "Error in Thunder system getDeviceInfo" + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error("AppAPI activate System failed." + JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.NETWORK, "Network Error", "Error in Thunder system activation "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "Network Error", "Error in Thunder system activation " + JSON.stringify(err), false, null)
         })
     })
   }
@@ -98,7 +99,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI System plugin getTimeZoneDST failed.' + JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZoneDST"+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZoneDST" + JSON.stringify(err), false, null)
           resolve(undefined)
         })
     })
@@ -113,11 +114,11 @@ export default class AppApi {
           resolve(result.success)
         }).catch(err => {
           console.error("AppAPI System plugin setTimeZoneDST failed." + JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDSt"+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDSt" + JSON.stringify(err), false, null)
           resolve(false)
         })
     }).catch(err => {
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDST "+JSON.stringify(err), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDST " + JSON.stringify(err), false, null)
       console.error("AppAPI activate System failed." + JSON.stringify(err));
     })
   }
@@ -131,7 +132,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI Controller plugin '" + plugin + "' status check failed.");
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system status "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system status " + JSON.stringify(err), false, null)
           reject(err)
         })
     })
@@ -152,7 +153,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings plugin getCurrentResolution failed." + JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getCurrentResolution "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getCurrentResolution " + JSON.stringify(err), false, null)
           resolve('NA')
         });
     })
@@ -166,9 +167,9 @@ export default class AppApi {
         .then(res => {
           resolve(res)
         })
-        .catch(err => { 
-          console.error('AppAPI activate DisplaySettings failed.' + JSON.stringify(err)) 
-          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate '+JSON.stringify(err), false, null) // change from here on monday 
+        .catch(err => {
+          console.error('AppAPI activate DisplaySettings failed.' + JSON.stringify(err))
+          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null) // change from here on monday
         })
     });
   }
@@ -184,13 +185,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI DisplaySettings getSupportedResolutions failed." + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getSupportedResolutions "+JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getSupportedResolutions " + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate '+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -213,13 +214,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI DisplaySettings setCurrentResolution failed." + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error in Thunder displaysettings setCurrentResolution '+JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error in Thunder displaysettings setCurrentResolution ' + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate '+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -239,13 +240,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI HdcpProfile getHDCPStatus failed." + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "HDCPError", 'Error in Thunder HdcpProfile getHDCPStatus '+ JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "HDCPError", 'Error in Thunder HdcpProfile getHDCPStatus ' + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error('AppAPI activate HdcpProfile ', JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "HDCPError", 'Error while Thunder Controller HdcpProfile activate '+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "HDCPError", 'Error while Thunder Controller HdcpProfile activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -265,13 +266,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI DisplaySettings getTvHDRSupport failed." + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error in Thunder DisplaySettings getTvHDRSupport '+ JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error in Thunder DisplaySettings getTvHDRSupport ' + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller DisplaySettings activate '+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller DisplaySettings activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -291,13 +292,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error('AppAPI DisplaySettings getSettopHDRSupport failed ', JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "PluginError",'Error in Thunder DisplaySettings getSettopHDRSupport '+ JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in Thunder DisplaySettings getSettopHDRSupport ' + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplaySettings activate '+ JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplaySettings activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -317,13 +318,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI DisplayInfo hdrsetting failed : " + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in fetching Thunder DisplayInfo hdrsetting '+ JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in fetching Thunder DisplayInfo hdrsetting ' + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.log('AppAPI activate DisplayInfo Error', JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError",'Error while Thunder Controller DisplayInfo activate '+ JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplayInfo activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -343,13 +344,13 @@ export default class AppApi {
             })
             .catch(err => {
               console.error("AppAPI OCDM drms failed." + JSON.stringify(err));
-              Metrics.error(Metrics.ErrorType.OTHER, "OCDMError", 'Error in fetching Thunder OCDM drms '+ JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "OCDMError", 'Error in fetching Thunder OCDM drms ' + JSON.stringify(err), false, null)
               resolve(false)
             })
         })
         .catch(err => {
           console.error('AppAPI activate OCDM error:', JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "OCDMError", 'Error while Thunder Controller OCDM activate '+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "OCDMError", 'Error while Thunder Controller OCDM activate ' + JSON.stringify(err), false, null)
         })
     })
   }
@@ -373,17 +374,14 @@ export default class AppApi {
   }
 
   async getAvailableTypes() {
-    return new Promise((resolve) => {
-      thunder.call('org.rdk.RDKShell', 'getAvailableTypes', {}).then(result => {
-        // Include NativeApp as well as its not being included from backend.
-        if (!result.types.includes("NativeApp")) result.types.push("NativeApp");
-        console.log("RDKShell.getAvailableTypes:", JSON.stringify(result))
-        resolve(result.types)
-      }).catch(err => {
-        console.error("AppAPI ResidentApp delete cache failed.", err);
-        Metrics.error(Metrics.ErrorType.OTHER, "Cache failure", 'Error in fetching Thunder RDKShell getAvailableTypes '+  JSON.stringify(err), false, null)
-        resolve(false)
-      })
+    return RDKShellApis.getAvailableTypes().then(types => {
+      // Include NativeApp as well as its not being included from backend.
+      if (!types.includes("NativeApp")) types.push("NativeApp");
+      console.log("RDKShell.getAvailableTypes:", JSON.stringify(types))
+      resolve(types)
+    }).catch(err => {
+      Metrics.error(Metrics.ErrorType.OTHER, "Cache failure", 'Error in fetching Thunder RDKShell getAvailableTypes ' + JSON.stringify(err), false, null)
+      resolve(false)
     })
   }
 
@@ -455,7 +453,7 @@ export default class AppApi {
       }
     }
 
-    const availableCallsigns = await this.getAvailableTypes();
+    const availableCallsigns = await RDKShellApis.getAvailableTypes();
 
     if (!availableCallsigns.includes(callsign)) {
       Storage.set("appSwitchingInProgress", false);
@@ -525,7 +523,7 @@ export default class AppApi {
             await thunder.call("Netflix", "systemcommand", { command: url + IIDqueryString });
           } catch (err) {
             console.error("AppAPI Netflix systemcommand error: ", err);
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand "+JSON.stringify(err), false, null)
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand " + JSON.stringify(err), false, null)
           }
         }
         else {
@@ -534,7 +532,7 @@ export default class AppApi {
             await thunder.call("Netflix", "systemcommand", { command: IIDqueryString });
           } catch (err) {
             console.error("AppAPI Netflix systemcommand error: ", err);
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand "+JSON.stringify(err), false, null)
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand " + JSON.stringify(err), false, null)
           }
         }
       }
@@ -608,15 +606,12 @@ export default class AppApi {
       }
       catch (err) {
         console.error("AppAPI currentApp " + currentApp + " exit failed!: launching new app...")
-        Metrics.error(Metrics.ErrorType.OTHER, "AppError",`exit failed! for ${currentApp} with ${JSON.stringify(err)}.So launching new app...`, false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "AppError", `exit failed! for ${currentApp} with ${JSON.stringify(err)}.So launching new app...`, false, null)
       }
     }
 
     if ((currentApp === GLOBALS.selfClientName) && callsign !== "Netflix") { //currentApp==="" means currently on residentApp | make currentApp = "residentApp" in the cache and stack | for netflix keep the splash screen visible till it launches
-      thunder.call('org.rdk.RDKShell', 'setVisibility', {
-        "client": GLOBALS.selfClientName,
-        "visible": false,
-      })
+      RDKShellApis.setVisibility(GLOBALS.selfClientName, false)
     }
 
     if (callsign === "Netflix") { //special case for netflix to show splash screen
@@ -631,7 +626,7 @@ export default class AppApi {
         // Could be coming from PartnerApp.
         params.client = callsign;
         params.mimeType = "application/native";
-        thunder.call("org.rdk.RDKShell", "launchApplication", params).then(res => {
+        RDKShellApis.launchApplication(params).then(res => {
           console.log(`AppAPI ${callsign} : Launch results in ${JSON.stringify(res)}`)
           if (res.success) {
             AlexaApi.get().reportApplicationState(callsign);
@@ -656,20 +651,20 @@ export default class AppApi {
             console.error("AppAPI failed to launchApp(success false) : ", callsign, " ERROR: ", JSON.stringify(res))
             Storage.set("appSwitchingInProgress", false);
             Router.navigate(Storage.get("lastVisitedRoute"));
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " +JSON.stringify(res), false, null)
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(res), false, null)
             reject(res)
           }
         }).catch(err => {
           console.error("AppAPI failed to launchApp: ", callsign, " ERROR: ", JSON.stringify(err), " | Launching residentApp back")
-          thunder.call('org.rdk.RDKShell', 'kill', { "client": callsign });
+          RDKShellApis.kill(callsign);
           this.launchResidentApp(GLOBALS.selfClientName);
           Storage.set("appSwitchingInProgress", false);
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(err), false, null)
           Router.navigate(Storage.get("lastVisitedRoute"));
           reject(err)
         })
       } else {
-        thunder.call("org.rdk.RDKShell", "launch", params).then(res => {
+        RDKShellApis.launch(params).then(res => {
           console.log(`AppAPI ${callsign} : Launch results in ${JSON.stringify(res)}`)
           if (res.success) {
             if ((callsign === "HtmlApp") || (callsign === "LightningApp")) {
@@ -693,37 +688,34 @@ export default class AppApi {
             }
 
             if (callsign !== "Netflix") { //if app is not netflix, move it to front(netflix will be moved to front from applauncherScreen.)
-              thunder.call("org.rdk.RDKShell", "moveToFront", {
-                "client": callsign,
-                "callsign": callsign
+              RDKShellApis.getZOrder().then(res => {
+                console.warn("AppAPI zOrder:" + JSON.stringify(res));
               }).catch(err => {
+                console.error("AppAPI failed to zOrder : ", callsign, " ERROR: ", JSON.stringify(err))
+                Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell zOrder " + JSON.stringify(err), false, null)
+              })
+              RDKShellApis.moveToFront(callsign, callsign).catch(err => {
                 console.error("AppAPI failed to moveToFront : ", callsign, " ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front")
-                Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " +JSON.stringify(err), false, null)
+                Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null)
               })
             }
 
-            thunder.call("org.rdk.RDKShell", "setFocus", {
-              "client": callsign,
-              "callsign": callsign
-            }).catch(err => {
+            RDKShellApis.setFocus(callsign, callsign).catch(err => {
               console.error("AppAPI failed to setFocus : ", callsign, " ERROR: ", JSON.stringify(err))
-              Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Error in Thunder RDKShell setFocus " +JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null)
             })
 
-            thunder.call("org.rdk.RDKShell", "setVisibility", {
-              "client": callsign,
-              "visible": true
-            }).catch(err => {
+            RDKShellApis.setVisibility(callsign, true).catch(err => {
               console.error("AppAPI failed to setVisibility : ", callsign, " ERROR: ", JSON.stringify(err))
-              Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " +JSON.stringify(err), false, null)
+              Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null)
             })
 
             if (callsign === "Netflix") {
               console.log("AppAPI Netflix launched: hiding residentApp");
-              thunder.call('org.rdk.RDKShell', 'setVisibility', {
-                "client": GLOBALS.selfClientName,
-                "visible": false,
-              }); //if netflix splash screen was launched resident app was kept visible Netflix until app launched.
+              //if netflix splash screen was launched resident app was kept visible Netflix until app launched.
+              RDKShellApis.setVisibility(GLOBALS.selfClientName, false).catch(err => {
+                console.error("AppAPI failed to setVisibility : ", GLOBALS.selfClientName, " ERROR: ", JSON.stringify(err))
+              })
             }
 
             if (callsign.startsWith("YouTube") && ((res.launchType === "resume") || (gracenoteUrl != null))) {
@@ -743,15 +735,18 @@ export default class AppApi {
             console.error("AppAPI failed to launchApp(success false) : ", callsign, " ERROR: ", JSON.stringify(res))
             Storage.set("appSwitchingInProgress", false);
             Router.navigate(Storage.get("lastVisitedRoute"));
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " +JSON.stringify(err), false, null)
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null)
             reject(res)
           }
         }).catch(err => {
           console.error("AppAPI failed to launchApp: ", callsign, " ERROR: ", JSON.stringify(err), " | Launching residentApp back")
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null)
 
           //destroying the app incase it's stuck in launching | if taking care of ResidentApp as callsign, make sure to prevent destroying it
-          thunder.call('org.rdk.RDKShell', 'destroy', { "callsign": callsign });
+          RDKShellApis.destroy(callsign).catch(err => {
+            console.error("AppAPI failed to destroy : ", callsign, " ERROR: ", JSON.stringify(err))
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell destroy " + JSON.stringify(err), false, null)
+          })
           this.launchResidentApp(GLOBALS.selfClientName);
           Storage.set("appSwitchingInProgress", false);
           Router.navigate(Storage.get("lastVisitedRoute"));
@@ -805,7 +800,6 @@ export default class AppApi {
         }
       } catch (err) {
         return Promise.reject("AppAPI PluginError: " + callsign + ": App not supported on this device | Error: " + JSON.stringify(err));
-        
       }
     }
 
@@ -817,26 +811,25 @@ export default class AppApi {
 
     //to hide the current app
     console.log("AppAPI setting visibility of " + callsign + " to false")
-    await thunder.call("org.rdk.RDKShell", "setVisibility", {
-      "client": callsign,
-      "visible": false
-    }).catch(err => {
+    await RDKShellApis.setVisibility(callsign, false).catch(err => {
       console.error("AppAPI failed to setVisibility : " + callsign + " ERROR: ", JSON.stringify(err))
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " +JSON.stringify(err), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null)
     })
 
     if (forceDestroy) {
       if (pluginState != undefined) { // App is a Plugin
         console.log("AppAPI Force Destroying the app: ", callsign)
-        await thunder.call('org.rdk.RDKShell', 'destroy', { "callsign": callsign });
+        await RDKShellApis.destroy(callsign).catch(err => {
+          console.error("AppAPI Error in destroying app: " + callsign + " " + JSON.stringify(err));
+          RDKShellApis.kill(callsign).catch(err => {
+            console.error("AppAPI Error in killing app: " + callsign + " " + JSON.stringify(err));
+          })
+        })
         return Promise.resolve(true);
       } else if (callsign === "NativeApp" || callsign.includes('application/dac.native')) {
-        await thunder.call('org.rdk.RDKShell', 'kill', { "client": (callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign) }).then((res) => {
-          console.log("AppAPI RDKShell kill: " + callsign + " RESPONSE: ", JSON.stringify(res))
-          return Promise.resolve(true);
-        }).catch(err => {
+        await RDKShellApis.kill((callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign)).catch(err => {
           console.error("AppAPI RDKShell kill: " + callsign + " ERROR: ", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null)
           return Promise.resolve(false);
         });
       }
@@ -846,24 +839,24 @@ export default class AppApi {
       //enableAppSuspended = true means apps will be suspended by default
       if (Settings.get("platform", "enableAppSuspended")) {
         if (pluginState != undefined) { // App is a Plugin
-          await thunder.call('org.rdk.RDKShell', 'suspend', { "callsign": callsign }).catch(err => {
+          await RDKShellApis.suspend(callsign).catch(err => {
             console.error("AppAPI Error in suspending app: ", callsign, " | trying to destroy the app" + JSON.stringify(err));
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " +JSON.stringify(err), false, null)
-            thunder.call('org.rdk.RDKShell', 'destroy', { "callsign": callsign });
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null)
+            RDKShellApis.destroy(callsign);
           })
           return Promise.resolve(true)
         } else if (callsign === "NativeApp" || callsign.includes('application/dac.native')) {
           // DAC Demo WorkAround; TODO: use suspendApplication instead of kill
-          await thunder.call('org.rdk.RDKShell', 'kill', { "client": (callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign) }).catch(err => {
+          await RDKShellApis.kill((callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign)).catch(err => {
             console.error("AppAPI Error in kill app: ", callsign, " | trying to destroy the app" + JSON.stringify(err));
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " +JSON.stringify(err), false, null)
-            thunder.call('org.rdk.RDKShell', 'destroy', { "callsign": callsign });
+            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null)
+            RDKShellApis.destroy(callsign);
           })
           return Promise.resolve(true)
         }
       }
       else {
-        await thunder.call('org.rdk.RDKShell', 'destroy', { "callsign": callsign });
+        await RDKShellApis.destroy(callsign);
         return Promise.resolve(true);
       }
     }
@@ -875,28 +868,19 @@ export default class AppApi {
    */
   async launchResidentApp(client = GLOBALS.selfClientName, callsign = GLOBALS.selfClientName) {
     console.log("AppAPI launchResidentApp got Called: setting visibility, focus and moving to front the client: " + client)
-    await thunder.call("org.rdk.RDKShell", "moveToFront", {
-      "client": client,
-      "callsign": callsign
-    }).catch(err => {
+    await RDKShellApis.moveToFront(client, callsign).catch(err => {
       console.error("AppAPI failed to moveToFront : ResidentApp ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front")
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " +JSON.stringify(err), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null)
     })
 
-    await thunder.call("org.rdk.RDKShell", "setFocus", {
-      "client": client,
-      "callsign": callsign
-    }).catch(err => {
+    await RDKShellApis.setFocus(client, callsign).catch(err => {
       console.error("AppAPI failed to setFocus : ResidentApp ERROR: ", JSON.stringify(err))
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " +JSON.stringify(err), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null)
     })
 
-    await thunder.call("org.rdk.RDKShell", "setVisibility", {
-      "client": client,
-      "visible": true
-    }).catch(err => {
+    await RDKShellApis.setVisibility(client, true).catch(err => {
       console.error("AppAPI failed to setVisibility : ResidentApp ERROR: ", JSON.stringify(err))
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " +JSON.stringify(err), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null)
     })
 
     GLOBALS.topmostApp = client;
@@ -924,7 +908,7 @@ export default class AppApi {
       }
     } catch (err) {
       console.error("AppAPI Error in fetching iid data from specified path, returning defaultIIDs | Error:", err);
-      Metrics.error(Metrics.ErrorType.OTHER, "Apperror", "AppAPI Error in fetching iid data from specified path"+JSON.stringify(err), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "Apperror", "AppAPI Error in fetching iid data from specified path" + JSON.stringify(err), false, null)
       return defaultIIDs;
     }
   }
@@ -934,34 +918,30 @@ export default class AppApi {
    */
   launchPremiumAppInSuspendMode(childCallsign) {
     return new Promise((resolve, reject) => {
-      thunder
-        .call("org.rdk.RDKShell", "launch", {
-          callsign: childCallsign,
-          type: childCallsign,
-          suspend: true,
-          visible: false,
-          focused: false,
-        })
-        .then((res) => {
-
-          if (childCallsign == "Netflix") {
-            console.log(`AppAPI launchPremiumAppInSuspendMode : launch netflix results in :`, res);
-          }
-          else {
-            console.log(`AppAPI launchPremiumAppInSuspendMode : launch amazon results in :`, res);
-          }
-          resolve(true)
-        })
-        .catch(err => {
-          if (childCallsign == "Netflix") {
-            console.error(`AppAPI Netflix : error while launching netflix :`, err);
-          }
-          else {
-            console.log(`AppAPI Amazon : error while launching amazon :`, err);
-          }
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError","Error in Thunder RDKShell launch " +JSON.stringify(err), false, null)
-          reject(false)
-        });
+      RDKShellApis.launch({
+        callsign: childCallsign,
+        type: childCallsign,
+        suspend: true,
+        visible: false,
+        focused: false,
+      }).then((res) => {
+        if (childCallsign == "Netflix") {
+          console.log(`AppAPI launchPremiumAppInSuspendMode : launch netflix results in :`, res);
+        }
+        else {
+          console.log(`AppAPI launchPremiumAppInSuspendMode : launch amazon results in :`, res);
+        }
+        resolve(true)
+      }).catch(err => {
+        if (childCallsign == "Netflix") {
+          console.error(`AppAPI Netflix : error while launching netflix :`, err);
+        }
+        else {
+          console.log(`AppAPI Amazon : error while launching amazon :`, err);
+        }
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null)
+        reject(false)
+      });
     })
   }
 
@@ -970,36 +950,34 @@ export default class AppApi {
    */
   launchPremiumApp(childCallsign) {
     return new Promise((resolve, reject) => {
-      thunder
-        .call("org.rdk.RDKShell", "launch", {
-          callsign: childCallsign,
-          type: childCallsign,
-          visible: true,
-          focused: true
-        })
-        .then((res) => {
-          if (childCallsign == "Netflix") {
-            console.log(`AppAPI launchPremiumApp : launch netflix results in :`, res);
-          }
-          else {
-            console.log(`AppAPI launchPremiumApp : launch amazon results in :`, res);
-          }
-          this.setVisibility(childCallsign, true)
-          this.zorder(childCallsign)
-          GLOBALS.topmostApp = childCallsign;
-          console.log(`AppAPI launchPremiumApp the current application Type : `, GLOBALS.topmostApp);
-          resolve(true)
-        })
-        .catch(err => {
-          if (childCallsign == "Netflix") {
-            console.error(`AppAPI launchPremiumApp : error while launching netflix :`, err);
-          }
-          else {
-            console.error(`AppAPI launchPremiumApp : error while launching amazon :`, err);
-          }
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " +JSON.stringify(err), false, null)
-          reject(false)
-        });
+      RDKShellApis.launch({
+        callsign: childCallsign,
+        type: childCallsign,
+        visible: true,
+        focused: true
+      }).then((res) => {
+        if (childCallsign == "Netflix") {
+          console.log(`AppAPI launchPremiumApp : launch netflix results in :`, res);
+        }
+        else {
+          console.log(`AppAPI launchPremiumApp : launch amazon results in :`, res);
+        }
+        RDKShellApis.setVisibility(childCallsign, true)
+        RDKShellApis.setFocus(childCallsign)
+        RDKShellApis.moveToFront(childCallsign)
+        GLOBALS.topmostApp = childCallsign;
+        console.log(`AppAPI launchPremiumApp the current application Type : `, GLOBALS.topmostApp);
+        resolve(true)
+      }).catch(err => {
+        if (childCallsign == "Netflix") {
+          console.error(`AppAPI launchPremiumApp : error while launching netflix :`, err);
+        }
+        else {
+          console.error(`AppAPI launchPremiumApp : error while launching amazon :`, err);
+        }
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null)
+        reject(false)
+      });
     })
   }
 
@@ -1010,45 +988,37 @@ export default class AppApi {
   launchResident(url, client) {
     return new Promise((resolve, reject) => {
       const childCallsign = client
-      thunder
-        .call('org.rdk.RDKShell', 'launch', {
-          callsign: childCallsign,
-          type: GLOBALS.selfClientName,
-          uri: url,
-        })
-        .then((res) => {
-          console.log(`AppAPI launchResident returned: `, JSON.stringify(res));
-          resolve(true)
-        })
-        .catch(err => {
-          console.error('AppAPI launchResident error: ' + JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " +JSON.stringify(err), false, null)
-          reject(false)
-        })
+      RDKShellApis.launch({
+        callsign: childCallsign,
+        type: GLOBALS.selfClientName,
+        uri: url,
+      }).then((res) => {
+        console.log(`AppAPI launchResident returned: `, JSON.stringify(res));
+        resolve(true)
+      }).catch(err => {
+        console.error('AppAPI launchResident error: ' + JSON.stringify(err))
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null)
+        reject(false)
+      })
     })
   }
 
   launchOverlay(url, client) {
     return new Promise((resolve, reject) => {
       const childCallsign = client
-      thunder
-        .call('org.rdk.RDKShell', 'launch', {
-          callsign: childCallsign,
-          type: GLOBALS.selfClientName,
-          uri: url,
-        })
-        .then(res => {
-          thunder.call('org.rdk.RDKShell', 'moveToFront', {
-            client: childCallsign,
-          })
-          console.log(`AppAPI launchOverlay : launched overlay : `, JSON.stringify(res));
-          resolve(res)
-        })
-        .catch(err => {
-          console.error("AppAPI launchOverlay : error ", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " +JSON.stringify(err), false, null)
-          reject(err)
-        })
+      RDKShellApis.launch({
+        callsign: childCallsign,
+        type: GLOBALS.selfClientName,
+        uri: url,
+      }).then(res => {
+        RDKShellApis.moveToFront(childCallsign, childCallsign)
+        console.log(`AppAPI launchOverlay : launched overlay : `, JSON.stringify(res));
+        resolve(res)
+      }).catch(err => {
+        console.error("AppAPI launchOverlay : error ", JSON.stringify(err))
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null)
+        reject(err)
+      })
     })
   }
 
@@ -1057,14 +1027,13 @@ export default class AppApi {
    */
   suspendPremiumApp(appName) {
     return new Promise((resolve) => {
-      thunder.call('org.rdk.RDKShell', 'suspend', { callsign: appName }).then(() => {
+      RDKShellApis.suspend(appName).then(() => {
         resolve(true);
+      }).catch(err => {
+        console.error("AppAPI suspendPremiumApp error: ", JSON.stringify(err));
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null)
+        resolve(false)
       })
-        .catch(err => {
-          console.error("AppAPI suspendPremiumApp error: ", JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " +JSON.stringify(err), false, null)
-          resolve(false)
-        })
     })
   }
 
@@ -1072,14 +1041,14 @@ export default class AppApi {
    * Function to deactivate html app.
    */
   deactivateWeb() {
-    thunder.call('org.rdk.RDKShell', 'destroy', { callsign: 'HtmlApp' })
+    RDKShellApis.destroy("HtmlApp")
   }
 
   /**
    * Function to deactivate cobalt app.
    */
   deactivateCobalt(instanceName = 'Cobalt') {
-    thunder.call('org.rdk.RDKShell', 'destroy', { callsign: instanceName })
+    RDKShellApis.destroy(instanceName)
   }
 
   cobaltStateChangeEvent() {
@@ -1091,7 +1060,7 @@ export default class AppApi {
       })
     } catch (e) {
       console.error('AppAPI Failed to register statechange event' + e)
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error while Thunder Controller stateChange " +JSON.stringify(e), false, null)
+      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error while Thunder Controller stateChange " + JSON.stringify(e), false, null)
     }
   }
 
@@ -1099,97 +1068,22 @@ export default class AppApi {
    * Function to deactivate lightning app.
    */
   deactivateLightning() {
-    thunder.call('org.rdk.RDKShell', 'destroy', { callsign: 'Lightning' })
+    RDKShellApis.destroy("Lightning")
   }
 
   /**
    * Function to deactivate resident app.
    */
   deactivateResidentApp(client) {
-    thunder.call('org.rdk.RDKShell', 'destroy', { callsign: client })
-  }
-
-  /**
-   * Function to set visibility to client apps.
-   * @param {client} client client app.
-   * @param {visible} visible value of visibility.
-   */
-  setVisibility(client, visible) {
-    return new Promise((resolve, reject) => {
-      thunder.call('org.rdk.RDKShell', 'setVisibility', {
-        client: client,
-        visible: visible,
-      })
-      if (visible) {
-        thunder.call('org.rdk.RDKShell', 'setFocus', { client: client })
-          .then(() => {
-            resolve(true)
-          })
-          .catch(err => {
-            console.error('AppAPI Set focus error', JSON.stringify(err))
-            Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " +JSON.stringify(err), false, null)
-            reject(false)
-          })
-      }
-    })
-  }
-
-  visible(client, visible) {
-    return new Promise(() => {
-      thunder.call('org.rdk.RDKShell', 'setVisibility', {
-        client: client,
-        visible: visible,
-      })
-    })
+    RDKShellApis.destroy(client)
   }
 
   enabledisableinactivityReporting(bool) {
-    return new Promise((resolve, reject) => {
-      thunder
-        .call('org.rdk.RDKShell', 'enableInactivityReporting', {
-          "enable": bool
-        })
-        .then(result => {
-          resolve(result)
-        })
-        .catch(err => {
-          console.error("AppAPI error in getting sound mode:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell enableInactivityReporting " +JSON.stringify(err), false, null)
-          reject(err)
-        });
-    })
+    RDKShellApis.enableInactivityReporting(bool)
   }
 
   setInactivityInterval(duration) {
-    return new Promise((resolve, reject) => {
-      thunder
-        .call('org.rdk.RDKShell', 'setInactivityInterval', {
-          "interval": duration
-        })
-        .then(result => {
-          resolve(result)
-        })
-        .catch(err => {
-          console.error("AppAPI RDKShell setInactivityInterval error." + JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Error in Thunder RDKShell setInactivityInterval " +JSON.stringify(err), false, null)
-          reject(false)
-        });
-    })
-  }
-
-  zorder(cli) {
-    thunder.call('org.rdk.RDKShell', 'moveToFront', { client: cli, callsign: cli })
-  }
-
-  setFocus(cli) {
-    thunder.call('org.rdk.RDKShell', 'setFocus', { client: cli })
-  }
-
-  moveToBack(cli) {
-    thunder.call('org.rdk.RDKShell', 'moveToBack', { client: cli })
-  }
-  setOpacity(cli, opacity) {
-    thunder.call('org.rdk.RDKShell', 'setOpacity', { client: cli, opacity: opacity })
+    RDKShellApis.setInactivityInterval(duration)
   }
 
   /**
@@ -1226,7 +1120,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI System setPowerState failed: ", JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System setPowerState " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System setPowerState " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1241,7 +1135,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI System getPowerState failed: ", JSON.stringify(err));
-          Metrics.error(Metrics.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getPowerState " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getPowerState " + JSON.stringify(err), false, null)
           reject(err)
         })
     })
@@ -1256,7 +1150,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.log("org.rdk.System: getWakeupReason: Error in getting wake up reason: ", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getWakeupReason " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getWakeupReason " + JSON.stringify(err), false, null)
           reject(err)
         })
     })
@@ -1271,7 +1165,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI activate DisplaySettings error: ', JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "AppError", "Error while Thunder Controller displaySettings activate " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "AppError", "Error while Thunder Controller displaySettings activate " + JSON.stringify(err), false, null)
           reject(err)
         })
     })
@@ -1288,7 +1182,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings getSoundMode error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSoundMode " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSoundMode " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1309,7 +1203,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings setSoundMode error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setSoundMode " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setSoundMode " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1326,7 +1220,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings getSupportedAudioModes error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Error in Thunder DisplaySettings getSupportedAudioModes " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioModes " + JSON.stringify(err), false, null)
           reject(false)
         })
     })
@@ -1344,7 +1238,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings setEnableAudioPort error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setEnableAudioPort " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setEnableAudioPort " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1359,7 +1253,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings getDRCMode error:", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getDRCMode " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getDRCMode " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1376,7 +1270,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings setDRCMode error:", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Error in Thunder DisplaySettings setDRCMode " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setDRCMode " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1391,7 +1285,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings getZoomSetting error:", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Error in Thunder DisplaySettings getZoomSetting " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getZoomSetting " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1406,7 +1300,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings setZoomSetting error:", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setZoomSetting " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setZoomSetting " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1421,7 +1315,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings getEnableAudioPort error:", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getEnableAudioPort " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getEnableAudioPort " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1436,7 +1330,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI DisplaySettings getSupportedAudioPorts error:", JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioPorts " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioPorts " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1460,7 +1354,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI TextToSpeech speak error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech Speak " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech Speak " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1478,7 +1372,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI TextToSpeech resume error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech resume " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech resume " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1496,7 +1390,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI TextToSpeech pause error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech pause " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech pause " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1514,7 +1408,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI TextToSpeech listvoices error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech listVoices " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech listVoices " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1530,7 +1424,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI LocationSync sync error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync sync " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync sync " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1545,7 +1439,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI LocationSync location error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync location " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync location " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1562,7 +1456,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI System getFirmwareUpdateInfo error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateInfo " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateInfo " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1578,7 +1472,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error(" AppAPI System getFirmwareUpdateState error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateState " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateState " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1594,7 +1488,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI System getDownloadedFirmwareInfo error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getDownloadedFirmwareInfo " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getDownloadedFirmwareInfo " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1606,7 +1500,7 @@ export default class AppApi {
         resolve(result.model)
       }).catch(err => {
         console.error("AppAPI DeviceInfo modelname failed:", err);
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo modelname " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo modelname " + JSON.stringify(err), false, null)
         resolve("RDK-VA")
       })
     })
@@ -1618,7 +1512,7 @@ export default class AppApi {
         resolve(result.serialnumber)
       }).catch(err => {
         console.error("AppAPI DeviceInfo serialnumber error:", JSON.stringify(err, 3, null));
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo serialnumber " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo serialnumber " + JSON.stringify(err), false, null)
         resolve('0123456789')
       })
     })
@@ -1635,7 +1529,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI System getSystemVersions error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getSystemVersions " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getSystemVersions " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1651,7 +1545,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI System updateFirmware error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system updateFirmware " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system updateFirmware " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1667,7 +1561,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getFirmwareDownloadPercent error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareDownloadPercent " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareDownloadPercent " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1699,7 +1593,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI systeminfo error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo systeminfo " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo systeminfo " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1732,7 +1626,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI reboot error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER,"PluginError", "Error in Thunder system reboot " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system reboot " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1756,7 +1650,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getPreferredStandbyMode error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.NETWORK, "PluginError", "Error in Thunder system getPreferredStandbyMode " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "PluginError", "Error in Thunder system getPreferredStandbyMode " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1773,7 +1667,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI setPreferredStandbyMode error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.NETWORK, "PluginError", "Error in Thunder system setPreferredStandbyMode " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "PluginError", "Error in Thunder system setPreferredStandbyMode " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1785,7 +1679,7 @@ export default class AppApi {
         resolve(result)
       }).catch(err => {
         console.error("AppAPI getNetworkStandbyMode error:", JSON.stringify(err, 3, null))
-        Metrics.error(Metrics.ErrorType.NETWORK, "PluginError", "Error in Thunder system getNetworkStandbyMode " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.NETWORK, "PluginError", "Error in Thunder system getNetworkStandbyMode " + JSON.stringify(err), false, null)
         reject(err)
       })
     })
@@ -1798,7 +1692,7 @@ export default class AppApi {
         reject(false)
       }).catch(err => {
         console.error("AppAPI getRFCConfig error:", JSON.stringify(err, 3, null))
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getRFCConfig " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system getRFCConfig " + JSON.stringify(err), false, null)
         reject(err)
       })
     })
@@ -1810,7 +1704,7 @@ export default class AppApi {
         resolve(result.success)
       }).catch(err => {
         console.error("AppAPI setNetworkStandbyMode error:", JSON.stringify(err, 3, null))
-        Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError","Error in Thunder system setNetworkStandbyMode " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder system setNetworkStandbyMode " + JSON.stringify(err), false, null)
         reject(err)
       })
     })
@@ -1823,7 +1717,7 @@ export default class AppApi {
         resolve(result.success)
       }).catch(err => {
         console.error("AppAPI setWakeupSrcConfiguration error:", JSON.stringify(err, 3, null))
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system setWakeupSrcConfiguration " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder system setWakeupSrcConfiguration " + JSON.stringify(err), false, null)
         reject(err)
       })
     })
@@ -1838,7 +1732,7 @@ export default class AppApi {
         })
       }).catch(err => {
         console.error(err)
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder locationchange of LocationSync " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder locationchange of LocationSync " + JSON.stringify(err), false, null)
       })
   }
 
@@ -1872,7 +1766,7 @@ export default class AppApi {
         resolve(result)
       }).catch(err => {
         console.error("AppAPI getIPSetting error:", JSON.stringify(err, 3, null))
-        Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getIPSettings of Network " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getIPSettings of Network " + JSON.stringify(err), false, null)
         resolve(false)
       })
     })
@@ -1888,7 +1782,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getDefaultInterface error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getDefaultInterface of Network " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getDefaultInterface of Network " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1906,7 +1800,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI isInterfaceEnabled error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder isInterfaceEnabled of Network " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder isInterfaceEnabled of Network " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1922,7 +1816,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getInterfaces error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getInterfaces of Network " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getInterfaces of Network " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1938,7 +1832,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getConnectedSSID error:", JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getConnectedSSID of WIFI " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.NETWORK, "NetworkError", "Error in Thunder getConnectedSSID of WIFI " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -1954,7 +1848,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI getConnectedAudioPorts error:', JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  "Error in Thunder getConnectedAudioPorts of DisplaySettings " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder getConnectedAudioPorts of DisplaySettings " + JSON.stringify(err), false, null)
           reject(false)
         })
     })
@@ -1966,7 +1860,7 @@ export default class AppApi {
         resolve(result)
       }).catch(err => {
         console.error('AppAPI getVolumeLevel error:', JSON.stringify(err, 3, null))
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  "Error in Thunder getVolumeLevel of DisplaySettings " +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder getVolumeLevel of DisplaySettings " + JSON.stringify(err), false, null)
         reject(false)
       })
     })
@@ -1983,7 +1877,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI getMuted error:', JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  "Error in Thunder getMuted of DisplaySettings " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder getMuted of DisplaySettings " + JSON.stringify(err), false, null)
           reject(false)
         })
     })
@@ -2002,7 +1896,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI setVolumeLevel error:', JSON.stringify(err))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  "Error in Thunder setVolumeLevel of DisplaySettings " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder setVolumeLevel of DisplaySettings " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -2020,7 +1914,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI audio_mute setMuted error:', JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  "Error in Thunder setMuted of DisplaySettings " +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder setMuted of DisplaySettings " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -2036,7 +1930,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getPluginStatusParams error: ", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  `Error in fetching Thunder status@${plugin} of Thunder Controller ${JSON.stringify(err)}`, false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", `Error in fetching Thunder status@${plugin} of Thunder Controller ${JSON.stringify(err)}`, false, null)
           reject(err)
         })
     })
@@ -2055,7 +1949,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error('AppAPI activateAutoPairing error:', JSON.stringify(err, 3, null))
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder startPairing of RemoteControl "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder startPairing of RemoteControl " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -2072,7 +1966,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI resetBassEnhancer error: ", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetBassEnhancer of DisplaySettings "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetBassEnhancer of DisplaySettings " + JSON.stringify(err), false, null)
           resolve(false)
         });
     })
@@ -2089,7 +1983,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI resetDialogEnhancement error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetDialogEnhancement of DisplaySettings "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetDialogEnhancement of DisplaySettings " + JSON.stringify(err), false, null)
           resolve(false)
         });
     })
@@ -2106,7 +2000,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI resetSoundVitualizer error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetSurroundVirtualizer of DisplaySettings "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetSurroundVirtualizer of DisplaySettings " + JSON.stringify(err), false, null)
           resolve(false)
         });
     })
@@ -2123,7 +2017,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI resetvolumeLevel error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetVolumeLeveller of DisplaySettings "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetVolumeLeveller of DisplaySettings " + JSON.stringify(err), false, null)
           resolve(false)
         });
     })
@@ -2138,7 +2032,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI resetInactivityTime error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetInactivityTime of RDKShell "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetInactivityTime of RDKShell " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -2154,7 +2048,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI clearLastDeepSleepReason error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder clearLastDeepSleepReason of system "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder clearLastDeepSleepReason of system " + JSON.stringify(err), false, null)
           resolve(false)
         })
     })
@@ -2171,7 +2065,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI monitorStatus error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder fetching resetstats of Monitor "+JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Error in Thunder fetching resetstats of Monitor " + JSON.stringify(err), false, null)
           resolve(false)
         });
     })
@@ -2186,7 +2080,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI deletecache error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER,  "PluginError", `Error in Thunder delete of ${systemcCallsign} ${JSON.stringify(err)}`, false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", `Error in Thunder delete of ${systemcCallsign} ${JSON.stringify(err)}`, false, null)
           resolve(false)
         });
     })
@@ -2202,7 +2096,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI activateController error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", `Error while Thunder Controller activate ${callsign} ${JSON.stringify(err)}`,false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", `Error while Thunder Controller activate ${callsign} ${JSON.stringify(err)}`, false, null)
           resolve(false)
         });
     })
@@ -2215,7 +2109,7 @@ export default class AppApi {
         resolve(res)
       }).catch(err => {
         console.error("AppAPI checkStatus error:", err)
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError",  `Error while Thunder Controller fetching status@${plugin} ${JSON.stringify(err)}`, false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", `Error while Thunder Controller fetching status@${plugin} ${JSON.stringify(err)}`, false, null)
         resolve(false)
       });
     })
@@ -2229,7 +2123,7 @@ export default class AppApi {
         resolve(res)
       }).catch(err => {
         console.error("AppAPI configStatus error:", err)
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError",`Error while Thunder Controller fetching status ${JSON.stringify(err)}`, false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", `Error while Thunder Controller fetching status ${JSON.stringify(err)}`, false, null)
         resolve(false)
       });
     })
@@ -2244,7 +2138,7 @@ export default class AppApi {
         })
         .catch(err => {
           console.error("AppAPI getAvCodeStatus error:", err)
-          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in Thunder fetching getAVDecoderStatus of DeviceDiagnostics' +JSON.stringify(err), false, null)
+          Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in Thunder fetching getAVDecoderStatus of DeviceDiagnostics' + JSON.stringify(err), false, null)
           resolve(false)
         });
     })
@@ -2256,7 +2150,7 @@ export default class AppApi {
         resolve(result)
       }).catch(err => {
         console.error('AppAPI setUILanguage failed:' + JSON.stringify(err))
-        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in Thunder setUILanguage of UserPreferences' +JSON.stringify(err), false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "PluginError", 'Error in Thunder setUILanguage of UserPreferences' + JSON.stringify(err), false, null)
         resolve(false)
       })
     })

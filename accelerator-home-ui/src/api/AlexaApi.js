@@ -21,6 +21,7 @@ import { Storage } from '@lightningjs/sdk';
 import { AlexaLauncherKeyMap, errorPayload, PlaybackStateReport, VolumePayload, ApplicationStateReporter } from '../Config/AlexaConfig';
 import VoiceApi from './VoiceApi';
 import AppApi from './AppApi';
+import RDKShellApis from './RDKShellApis';
 import { CONFIG } from '../Config/Config';
 import { Metrics } from '@firebolt-js/sdk';
 
@@ -72,11 +73,10 @@ export default class AlexaApi extends VoiceApi {
   }
 
   displaySmartScreenOverlay(focused = false, opacity = 100, visible = true) {
-    let appApi = new AppApi();
-    appApi.zorder("SmartScreen");
-    appApi.setOpacity("SmartScreen", opacity);
-    appApi.visible("SmartScreen", visible);
-    if (focused) { appApi.setFocus("SmartScreen") }
+    RDKShellApis.moveToFront("SmartScreen");
+    RDKShellApis.setOpacity("SmartScreen", opacity);
+    RDKShellApis.setVisibility("SmartScreen", visible);
+    if (focused) { RDKShellApis.setFocus("SmartScreen") }
   }
 
   reportApplicationState(app = "menu", isRoute = false) {
@@ -178,7 +178,7 @@ export default class AlexaApi extends VoiceApi {
         resolve(result)
       }).catch(err => {
         console.error("AlexaAPI: resetAVSCredentials ERROR!: " + JSON.stringify(err))
-        Metrics.error(Metrics.ErrorType.OTHER, "AlexaAPIError",`Thunder Controller AlexaAPI: resetAVSCredentials Activate ERROR!: ${JSON.stringify(err)}` , false, null)
+        Metrics.error(Metrics.ErrorType.OTHER, "AlexaAPIError", `Thunder Controller AlexaAPI: resetAVSCredentials Activate ERROR!: ${JSON.stringify(err)}`, false, null)
         resolve(false)
       })
     });

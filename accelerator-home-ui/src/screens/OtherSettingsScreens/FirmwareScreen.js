@@ -100,6 +100,7 @@ export default class FirmwareScreen extends Lightning.Component {
                     },
                 },
                 FirmwareUpdate: {
+                    alpha:0,
                     RectangleDefault: {
                         x: 110, y: 200, w: 300, mountX: 0.5, h: 50, rect: true, color: CONFIG.theme.hex,
                         Update: {
@@ -118,34 +119,6 @@ export default class FirmwareScreen extends Lightning.Component {
         }
     }
 
-    _firstEnable() {
-        let state = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'DownLoad Complete', 'Validation Complete', 'Preparing to Reboot']
-
-        thunder.Controller.activate({ callsign: "org.rdk.System" })
-            .then(res => {
-                thunder.on(callsign, "onFirmwareUpdateStateChange", notification => {
-                    console.log(`Tanjirou's notification : on Firmware update state changed notifcation = ${JSON.stringify(notification)}`);
-
-                    if (state[notification.firmwareUpdateStateChange] == "Downloading") {
-                        this.downloadInterval = setInterval(() => {
-                            console.log(`Downloading...`);
-                            this.getDownloadPercent();
-                        }, 1000)
-                    } else if (state[notification.firmwareUpdateStateChange] != "Downloading" && this.downloadInterval) {
-                        clearInterval(this.downloadInterval);
-                        this.downloadInterval = null
-                    }
-                }, err => {
-                    Metrics.error(Metrics.ErrorType.OTHER,"pluginError", "Thunder Error while fetching onFirmwareUpdateStateChange Notification " +JSON.stringify(err), false, null)
-                    console.error(`error while fetching notification ie. ${err}`)
-                })
-            })
-            .catch(err => { 
-                console.error(`error while activating the system plugin`)
-                Metrics.error(Metrics.ErrorType.OTHER,"pluginError", "Thunder Controller.activate System Error" +JSON.stringify(err), false, null)
-            })
-    }
-
     _unfocus() {
         if (this.downloadInterval) {
             clearInterval(this.downloadInterval);
@@ -153,18 +126,26 @@ export default class FirmwareScreen extends Lightning.Component {
         }
     }
 
+    _init() {
+        this._appApi = new AppApi();
+    }
+
     _active() {
-        let state = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'DownLoad Complete', 'Validation Complete', 'Preparing to Reboot']
         this.onFirmwareUpdateStateChangeCB = thunder.on('org.rdk.System', 'onFirmwareUpdateStateChange', notification => {
-            this.tag('State.Title').text.text = Language.translate("Firmware State: ") + state[notification.firmwareUpdateStateChange]
+            this.tag('State.Title').text.text = Language.translate("Firmware State: ") + FirmwareScreen.STATES[notification.firmwareUpdateStateChange]
             console.log('onFirmwareUpdateStateChange:' + JSON.stringify(notification));
-            if (state[notification.firmwareUpdateStateChange] === "Downloading") {
+            if (FirmwareScreen.STATES[notification.firmwareUpdateStateChange] === "Downloading") {
+                this.showUpdateButton(notification.firmwareUpdateStateChange)
                 this.downloadInterval = setInterval(() => {
                     console.log(`Downloading...`);
                     this.getDownloadPercent();
                 }, 1000)
-            } else if (state[notification.firmwareUpdateStateChange] != "Downloading") {
+            } else if (notification.firmwareUpdateStateChange > 3) {
+                this.showUpdateButton(notification.firmwareUpdateStateChange)
+                this.getDownloadFirmwareInfo()
+            } else if (FirmwareScreen.STATES[notification.firmwareUpdateStateChange] != "Downloading") {
                 this.tag('DownloadedPercent.Title').visible = false;
+                this.showUpdateButton(notification.firmwareUpdateStateChange)
                 if (this.downloadInterval) {
                     console.log("");
                     clearInterval(this.downloadInterval);
@@ -174,17 +155,18 @@ export default class FirmwareScreen extends Lightning.Component {
         });
         // TODO: This need to be in _init() as it should be system wide.
         this.onFirmwareUpdateInfoReceivedCB = thunder.on('org.rdk.System', 'onFirmwareUpdateInfoReceived', params => {
+            console.log("onFirmwareUpdateInfoReceived", JSON.stringify(params))
             if (params.success) {
-                console.log("onFirmwareUpdateInfoReceived: ", JSON.stringify(params));
                 if (params.updateAvailable) {
                     switch(params.updateAvailableEnum) {
                         case 0: // A new firmware version is available.
+                            this.showUpdateButton(params.updateAvailable)
                             break;
                         case 1: // The firmware version is at the current version.
-                            break;
                         case 2: // XCONF did not return a firmware version (timeout or other XCONF error).
-                            break;
                         case 3: // The device is configured not to update the firmware (swupdate.conf exists on the device).
+                            this.tag("FirmwareUpdate").alpha = 0
+                            this._setState('Idle')
                             break;
                     }
                 }
@@ -197,9 +179,18 @@ export default class FirmwareScreen extends Lightning.Component {
 
     showDownloadPercentage() {
         this.downloadInterval = setInterval(() => {
-            console.log(`showDownloadPercentage Downloading...`);
             this.getDownloadPercent();
         }, 1000)
+    }
+
+    showUpdateButton(state){
+        if(state > 3 || state === 2) {
+            this.tag("FirmwareUpdate").alpha = 0
+            this._setState('Idle')
+        } else {
+            this.tag("FirmwareUpdate").alpha = 1
+            this._setState('FirmwareUpdate')
+        }
     }
 
     _disable() {
@@ -208,29 +199,25 @@ export default class FirmwareScreen extends Lightning.Component {
 
     async _focus() {
         this.downloadInterval = null;
-        this._appApi = new AppApi();
-        const downloadState = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'DownLoad Complete', 'Validation Complete', 'Preparing to Reboot']
         await this._appApi.getFirmwareUpdateState().then(res => {
             if (res.success) {
                 console.log("getFirmwareUpdateState from firmware screen " + JSON.stringify(res))
-                this.tag('State.Title').text.text = Language.translate("Firmware State: ") + downloadState[res.firmwareUpdateState]
+                this.tag('State.Title').text.text = Language.translate("Firmware State: ") + FirmwareScreen.STATES[res.firmwareUpdateState]
+                this.showUpdateButton(res.firmwareUpdateState)
                 if (res.firmwareUpdateState === "Downloading") {
                     this.showDownloadPercentage();
                 }
             }
         })
-
         this._appApi.getDownloadFirmwareInfo().then(res => {
-            console.log("getDownloadFirmwareInfo from firmware screen " + JSON.stringify(res))
+            console.log(`getDownloadFirmwareInfo : ${JSON.stringify(res)}`);
             this.tag('Version.Title').text.text = Language.translate("Firmware Versions: ") + res.currentFWVersion
+            this.tag('DownloadedVersion.Title').text.text = Language.translate('Downloaded Firmware Version: ') + `${res.downloadedFWVersion ? res.downloadedFWVersion : 'NA'}`
         })
-        this._setState('FirmwareUpdate')
     }
 
     getDownloadPercent() {
-        this._appApi = new AppApi();
         this._appApi.getFirmwareDownloadPercent().then(res => {
-            console.log(`getFirmwareDownloadPercent : ${JSON.stringify(res)}`);
             if (res.downloadPercent < 0) {
                 this.tag('DownloadedPercent.Title').visible = false;
                 this.tag('DownloadedPercent.Title').text.text = "";
@@ -239,9 +226,7 @@ export default class FirmwareScreen extends Lightning.Component {
                 this.tag('DownloadedPercent.Title').visible = true;
                 this.tag('DownloadedPercent.Title').text.text = Language.translate("Download Progress: ") + res.downloadPercent + "%";
                 if (this.downloadInterval === null) {
-                    this.downloadInterval = setInterval(() => {
-                        this.getDownloadPercent();
-                    }, 1000);
+                    this.showDownloadPercentage()
                 }
             }
         }).catch(err => {
@@ -250,11 +235,11 @@ export default class FirmwareScreen extends Lightning.Component {
     }
 
     getDownloadFirmwareInfo() {
-        this._appApi = new AppApi();
         this._appApi.updateFirmware().then(res => {
             this._appApi.getDownloadFirmwareInfo().then(result => {
-                console.log(`getDownloadFirmwareInfo : ${JSON.stringify(result.downloadFWVersion)}`);
-                this.tag('DownloadedVersion.Title').text.text = Language.translate('Downloaded Firmware Version: ') + `${result.downloadFWVersion ? result.downloadFWVersion : 'NA'}`
+                console.log(`getDownloadFirmwareInfo : ${JSON.stringify(result.downloadedFWVersion)}`);
+                this.tag('DownloadedVersion.Title').text.text = Language.translate('Downloaded Firmware Version: ') + `${result.downloadedFWVersion ? result.downloadedFWVersion :"" }`
+                this.tag('Version.Title').text.text = Language.translate("Firmware Versions: ") + result.currentFWVersion
             }).catch(err => {
                 console.error(err);
             })
@@ -276,7 +261,11 @@ export default class FirmwareScreen extends Lightning.Component {
                     this.getDownloadFirmwareInfo()
                     this.getDownloadPercent()
                 }
+            },
+            class Idle extends this {
+                //
             }
         ]
     }
 }
+FirmwareScreen.STATES = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'Download Complete', 'Validation Complete', 'Preparing to Reboot']

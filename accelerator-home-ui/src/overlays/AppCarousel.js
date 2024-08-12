@@ -3,6 +3,7 @@ import ListItem from "../items/ListItem";
 import { List } from '@lightningjs/ui'
 import HomeApi from "../api/HomeApi";
 import AppApi from "../api/AppApi";
+import RDKShellApis from "../api/RDKShellApis.js";
 import { GLOBALS } from "../Config/Config.js";
 
 export default class AppCarousel extends Lightning.Component {
@@ -150,9 +151,9 @@ export default class AppCarousel extends Lightning.Component {
   _handleBack() {
     let self = this;
     if (GLOBALS.topmostApp !== GLOBALS.selfClientName) { // if a non-resident app is on focus
-      self.appApi.zorder(GLOBALS.topmostApp)
-      self.appApi.setFocus(GLOBALS.topmostApp)
-      self.appApi.setVisibility(GLOBALS.topmostApp, true)
+      RDKShellApis.moveToFront(GLOBALS.topmostApp)
+      RDKShellApis.setFocus(GLOBALS.topmostApp)
+      RDKShellApis.setVisibility(GLOBALS.topmostApp, true)
     }
     Router.focusPage();
   }
@@ -186,7 +187,6 @@ export default class AppCarousel extends Lightning.Component {
           }).catch(err => {
             console.log("ApplaunchError: ", err)
           });
-
         }
       },
     ]

@@ -130,6 +130,10 @@ export default class LightningPlayerControls extends Lightning.Component {
     this._setState('Hidden')
     clearTimeout(timeout)
   }
+
+  reset(){
+    this.toggle = false
+  }
   /**
    * Function to set the duration of the video.
    * @param {String} duration video duration to be set.

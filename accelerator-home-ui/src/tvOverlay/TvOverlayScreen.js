@@ -19,6 +19,7 @@
 
 import { Lightning, Storage, Router, Registry } from "@lightningjs/sdk";
 import AppApi from "../api/AppApi";
+import RDKShellApis from "../api/RDKShellApis";
 import ThunderJS from "ThunderJS";
 import TvOverlaySettingsScreen from "./components/TvOverlaySettingsScreen";
 import TvOverlayInputScreen from "./components/TvOverlayInputScreen";
@@ -103,21 +104,13 @@ export default class TvOverlayScreen extends Lightning.Component {
     console.log("currentApp: ", GLOBALS.topmostApp);
     setTimeout(() => {
       if (GLOBALS.topmostApp !== GLOBALS.selfClientName) {
-        this.appApi.setVisibility(GLOBALS.selfClientName, false);
-        thunder
-          .call("org.rdk.RDKShell", "moveToFront", {
-            client: GLOBALS.topmostApp,
-          })
-          .then(() => {
-            thunder
-              .call("org.rdk.RDKShell", "setFocus", {
-                client: GLOBALS.topmostApp,
-              })
-              .catch((err) => {
-                console.log("Error", err);
-                Metrics.error(Metrics.ErrorType.OTHER, 'pluginError', `Thunder RDKShell setfocus error ${JSON.stringify(err)}`, false, null)
-              });
+        RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
+        RDKShellApis.moveToFront(GLOBALS.topmostApp).then(() => {
+          RDKShellApis.setFocus(GLOBALS.topmostApp).catch((err) => {
+            console.log("Error", err);
+            Metrics.error(Metrics.ErrorType.OTHER, 'pluginError', `Thunder RDKShell setfocus error ${JSON.stringify(err)}`, false, null)
           });
+        });
       } else {
         if (Router.getActiveHash() === "dtvplayer") { //don't navigate to menu if route is dtvplayer
           Router.focusPage();

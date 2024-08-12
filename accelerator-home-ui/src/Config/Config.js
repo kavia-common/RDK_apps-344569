@@ -79,5 +79,11 @@ export const GLOBALS = {
   set topmostApp(value) {
     this._currentTopMostApp = value;
     console.log('Setting current topmostApp as:' + this._currentTopMostApp);
+  },
+  set powerState(state){
+    this._currentPowerState = state
+  },
+  get powerState() {
+    return this._currentPowerState
   }
 }

@@ -19,6 +19,7 @@
 import { Language, Lightning, Router, Storage } from '@lightningjs/sdk'
 import SettingsItem from '../items/SettingsItem'
 import AppApi from '../api/AppApi';
+import RDKShellApis from '../api/RDKShellApis';
 import ThunderJS from 'ThunderJS';
 import { CONFIG, GLOBALS } from '../Config/Config'
 import PersistentStoreApi from '../api/PersistentStore'
@@ -138,13 +139,13 @@ export default class SreenSaverScreen extends Lightning.Component {
 
     setTimerValue(time) {
         if (time === "Off" || time === undefined || time === null) {
-            appApi.enabledisableinactivityReporting(false).then(resp => console.log(resp))
+            RDKShellApis.enableInactivityReporting(false).then(resp => console.log(resp))
             Storage.remove('ScreenSaverTimeoutInterval')
         }
         else {
             // 10
-            appApi.enabledisableinactivityReporting(true).then(() => {
-                appApi.setInactivityInterval(parseInt(time)).then(res => {
+            RDKShellApis.enableInactivityReporting(true).then(() => {
+                RDKShellApis.setInactivityInterval(parseInt(time)).then(res => {
                     console.log("setinactivityres", res)
                     Storage.set('ScreenSaverTimeoutInterval', time)
                     console.log(`successfully set the timer to ${time} minutes`)

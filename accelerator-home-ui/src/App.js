@@ -49,7 +49,7 @@ import KeyboardUIProvider from './api/firebolt/provider/KeyboardUIProvider';
 import { AcknowledgeChallenge, Keyboard, PinChallenge } from '@firebolt-js/manage-sdk'
 import PersistentStoreApi from './api/PersistentStore.js';
 import { Localization, Metrics } from '@firebolt-js/sdk';
-
+import RDKShellApis from './api/RDKShellApis.js';
 
 
 var powerState = 'ON';
@@ -170,8 +170,16 @@ export default class App extends Router.App {
   }
 
   _captureKey(key) {
-    let self = this;
     console.log("Got keycode : " + JSON.stringify(key.keyCode))
+    console.log("powerState ===>", GLOBALS.powerState)
+    if(GLOBALS.powerState !=="ON") {
+      appApi.setPowerState("ON").then(res => {
+        res.success ? console.log("successfully set the power state to ON from ", GLOBALS.powerState) : console.log("Failure while turning ON the device")
+      })
+      return true
+    }
+
+    let self = this;
     this.$hideImage(0);
     if (key.keyCode == Keymap.Home && !Router.isNavigating()) {
       if (GLOBALS.topmostApp.includes("dac.native")) {
@@ -189,22 +197,15 @@ export default class App extends Router.App {
           Router.navigate("tv-overlay/inputs", false);
         }
         // appApi.setVisibility('ResidentApp', true);
-        thunder.call('org.rdk.RDKShell', 'moveToFront', {
-          client: GLOBALS.selfClientName
-        }).then(() => {
-          appApi.setVisibility(GLOBALS.selfClientName, true); //#requiredChange
+        RDKShellApis.moveToFront(GLOBALS.selfClientName).then(() => {
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true);
           console.log('App: ResidentApp moveToFront Success');
-          thunder
-            .call("org.rdk.RDKShell", "setFocus", {
-              client: GLOBALS.selfClientName
-            })
-            .then(() => {
-              console.log("App: residentApp setFocus Success");
-            })
-            .catch((err) => {
-              console.log("App: Error", err);
-              Metrics.error(Metrics.ErrorType.OTHER, 'APPError', "RDKShell setFocus error"+ err, false, null)
-            });
+          RDKShellApis.setFocus(GLOBALS.selfClientName).then(() => {
+            console.log("App: residentApp setFocus Success");
+          }).catch((err) => {
+            console.log("App: Error", err);
+            Metrics.error(Metrics.ErrorType.OTHER, 'APPError', "RDKShell setFocus error" + err, false, null)
+          });
         });
       } else {
         if (Router.getActiveHash() === "dtvplayer") {
@@ -221,23 +222,15 @@ export default class App extends Router.App {
         } else {
           Router.navigate("tv-overlay/settings", false);
         }
-        // appApi.setVisibility('ResidentApp', true);
-        thunder.call('org.rdk.RDKShell', 'moveToFront', {
-          client: GLOBALS.selfClientName
-        }).then(() => {
-          appApi.setVisibility(GLOBALS.selfClientName, true); //#requiredChange
+        RDKShellApis.moveToFront(GLOBALS.selfClientName).then(() => {
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true);
           console.log('App: ResidentApp moveToFront Success');
-          thunder
-            .call("org.rdk.RDKShell", "setFocus", {
-              client: GLOBALS.selfClientName
-            })
-            .then(() => {
-              console.log("App: Resident App setFocus Success");
-            })
-            .catch((err) => {
-              console.log("App: Error", err);
-              Metrics.error(Metrics.ErrorType.OTHER, 'AppError', "RDKShell setFocus error"+ err, false, null)
-            });
+          RDKShellApis.setFocus(GLOBALS.selfClientName).then(() => {
+            console.log("App: Resident App setFocus Success");
+          }).catch((err) => {
+            console.log("App: Error", err);
+            Metrics.error(Metrics.ErrorType.OTHER, 'AppError', "RDKShell setFocus error" + err, false, null)
+          });
         });
       } else {
         if (Router.getActiveHash() === "dtvplayer") {
@@ -265,20 +258,20 @@ export default class App extends Router.App {
           if (Router.getActiveWidget() && Router.getActiveWidget().__ref === "SettingsOverlay") { //currently focused on settings overlay, so hide it
             Router.focusPage();
             let currentApp = GLOBALS.topmostApp
-            appApi.zorder(currentApp)
-            appApi.setFocus(currentApp)
-            appApi.setVisibility(currentApp, true)
+            RDKShellApis.moveToFront(currentApp)
+            RDKShellApis.setFocus(currentApp)
+            RDKShellApis.setVisibility(currentApp, true)
           }
           else { //launch the settings overlay
-            appApi.zorder(GLOBALS.selfClientName)
-            appApi.setFocus(GLOBALS.selfClientName)
-            appApi.setVisibility(GLOBALS.selfClientName, true)
+            RDKShellApis.moveToFront(GLOBALS.selfClientName)
+            RDKShellApis.setFocus(GLOBALS.selfClientName)
+            RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
             Router.focusWidget('SettingsOverlay');
           }
         } else { //if on some other route while on an application, route to applauncher before launching the settings overlay
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.setFocus(GLOBALS.selfClientName)
-          appApi.setVisibility(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setFocus(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           Router.navigate("applauncher");
           Router.focusWidget('SettingsOverlay');
         }
@@ -334,20 +327,20 @@ export default class App extends Router.App {
         if (Router.getActiveHash() === "applauncher") { //if route is applauncher just focus the overlay widget
           if (Router.getActiveWidget() && Router.getActiveWidget().__ref === "AppCarousel") { //currently focused on settings overlay, so hide it
             Router.focusPage();
-            appApi.zorder(GLOBALS.topmostApp)
-            appApi.setFocus(GLOBALS.topmostApp)
-            appApi.setVisibility(GLOBALS.topmostApp, true)
+            RDKShellApis.moveToFront(GLOBALS.topmostApp)
+            RDKShellApis.setFocus(GLOBALS.topmostApp)
+            RDKShellApis.setVisibility(GLOBALS.topmostApp, true)
           }
           else { //launch the settings overlay
-            appApi.zorder(GLOBALS.selfClientName)
-            appApi.setFocus(GLOBALS.selfClientName)
-            appApi.setVisibility(GLOBALS.selfClientName, true)
+            RDKShellApis.moveToFront(GLOBALS.selfClientName)
+            RDKShellApis.setFocus(GLOBALS.selfClientName)
+            RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
             Router.focusWidget('AppCarousel');
           }
         } else { //if on some other route while on an application, route to applauncher before launching the settings overlay
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.setFocus(GLOBALS.selfClientName)
-          appApi.setVisibility(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setFocus(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           Router.navigate("applauncher");
           Router.focusWidget('AppCarousel');
         }
@@ -392,13 +385,13 @@ export default class App extends Router.App {
         console.log("muting on some app")
         if (Router.getActiveHash() === "applauncher") {
           console.log("muting on some app while route is app launcher")
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.visible(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           this.tag("Volume").onVolumeMute();
         } else {
           console.log("muting on some app while route is NOT app launcher")
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.visible(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           Router.navigate("applauncher");
           this.tag("Volume").onVolumeMute();
         }
@@ -411,13 +404,13 @@ export default class App extends Router.App {
         console.log("muting on some app")
         if (Router.getActiveHash() === "applauncher") {
           console.log("muting on some app while route is app launcher")
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.visible(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           this.tag("Volume").onVolumeKeyUp();
         } else {
           console.log("muting on some app while route is NOT app launcher")
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.visible(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           Router.navigate("applauncher");
           this.tag("Volume").onVolumeKeyUp();
         }
@@ -430,25 +423,21 @@ export default class App extends Router.App {
         console.log("muting on some app")
         if (Router.getActiveHash() === "applauncher") {
           console.log("muting on some app while route is app launcher")
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.visible(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           this.tag("Volume").onVolumeKeyDown();
         } else {
           console.log("muting on some app while route is NOT app launcher")
-          appApi.zorder(GLOBALS.selfClientName)
-          appApi.visible(GLOBALS.selfClientName, true)
+          RDKShellApis.moveToFront(GLOBALS.selfClientName)
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
           Router.navigate("applauncher");
           this.tag("Volume").onVolumeKeyDown();
         }
       }
       return true
+    } else {
+      return false
     }
-    return false
-  }
-
-  _moveToFront() {
-    appApi.setVisibility(GLOBALS.selfClientName, true)
-    appApi.zorder(GLOBALS.selfClientName)
   }
 
   AvDecodernotificationcall() {
@@ -463,8 +452,8 @@ export default class App extends Router.App {
         // check if result has value property and if it is not undefined^M
         if (result && result.value && result.value !== undefined && result.value !== "Off") {
           console.log("App PersistentStoreApi screensaver timer value is: " + result.value);
-          appApi.enabledisableinactivityReporting(true).then(() => {
-            appApi.setInactivityInterval(result.value).then(() => {
+          RDKShellApis.enableInactivityReporting(true).then(() => {
+            RDKShellApis.setInactivityInterval(result.value).then(() => {
               this.userInactivity = thunder.on('org.rdk.RDKShell', 'onUserInactivity', notification => {
                 console.log("UserInactivityStatusNotification: ", JSON.stringify(notification))
                 appApi.getAvCodeStatus().then(result => {
@@ -478,13 +467,13 @@ export default class App extends Router.App {
           });
         } else {
           console.warn("App PersistentStoreApi screensaver timer value is not set or is Off.")
-          appApi.enabledisableinactivityReporting(false).then(() => {
+          RDKShellApis.enableInactivityReporting(false).then(() => {
             this.userInactivity.dispose();
           })
         }
       }).catch(err => {
         console.error("App PersistentStoreApi getValue error: " + JSON.stringify(err));
-        appApi.enabledisableinactivityReporting(false).then(() => {
+        RDKShellApis.enableInactivityReporting(false).then(() => {
           this.userInactivity.dispose();
         })
       });
@@ -517,6 +506,9 @@ export default class App extends Router.App {
       "Amazon": "n:2",
       "Prime": "n:2"
     }
+    appApi.getPowerState().then(res =>{
+      GLOBALS.powerState = res.success ? res.powerState : "ON"
+    })
     keyIntercept(GLOBALS.selfClientName).catch(err => {
       console.error("App _init keyIntercept err:", JSON.stringify(err));
     });
@@ -736,7 +728,7 @@ export default class App extends Router.App {
         if ((data.client != GLOBALS.selfClientName)
           && ((GLOBALS.topmostApp === "ResidentApp")
             || (GLOBALS.topmostApp === GLOBALS.selfClientName))) {
-          appApi.setVisibility(GLOBALS.selfClientName, false);
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
         }
         if (((GLOBALS.topmostApp != "ResidentApp")
           || (GLOBALS.topmostApp != GLOBALS.selfClientName))
@@ -802,7 +794,7 @@ export default class App extends Router.App {
             if (res[0].state !== "deactivated") {
               thunder.Controller.deactivate({ callsign: appInfo.applicationType }).catch(err => {
                 console.error("App Controller.deactivate " + appInfo.applicationType + " failed. It may not work.", err);
-                Metrics.error(Metrics.ErrorType.OTHER, "pluginError",`App Controller.deactivate failed for ${appInfo.applicationType} with ${err}`, false, null)
+                Metrics.error(Metrics.ErrorType.OTHER, "pluginError", `App Controller.deactivate failed for ${appInfo.applicationType} with ${err}`, false, null)
               })
             }
             /* Do not change YouTube's configuration as Page-visibility test runs on that. */
@@ -814,11 +806,11 @@ export default class App extends Router.App {
                   Storage.set(appInfo.applicationType + "DefaultURL", appInfo.uri + "?"); // Make sure that appListInfo.js has only base url.
                 }).catch(err => {
                   console.error("App Controller.configuration@" + appInfo.applicationType + " set failed. It may not work." + JSON.stringify(err));
-                  Metrics.error(Metrics.ErrorType.OTHER, "pluginError",`App Controller.configuration for ${appInfo.applicationType} set failed. It may not work. ${JSON.stringify(err)}`, false, null)
+                  Metrics.error(Metrics.ErrorType.OTHER, "pluginError", `App Controller.configuration for ${appInfo.applicationType} set failed. It may not work. ${JSON.stringify(err)}`, false, null)
                 })
               }).catch(err => {
                 console.error("App Controller.configuration@" + appInfo.applicationType + " get failed. It may not work." + JSON.stringify(err));
-                Metrics.error(Metrics.ErrorType.OTHER, "pluginError",`App Controller.configuration@ for ${appInfo.applicationType} failed with ${JSON.stringify(err)}`, false, null)
+                Metrics.error(Metrics.ErrorType.OTHER, "pluginError", `App Controller.configuration@ for ${appInfo.applicationType} failed with ${JSON.stringify(err)}`, false, null)
               })
             } else {
               /* Just store the plugin configured url as default url and ensure '?' is appended. */
@@ -931,7 +923,7 @@ export default class App extends Router.App {
             }
           })
         } else {
-          appApi.setFocus(notification.callsign) //required in case app launch happens using curl command.
+          RDKShellApis.setFocus(notification.callsign) //required in case app launch happens using curl command.
         }
       }
     });
@@ -1076,13 +1068,13 @@ export default class App extends Router.App {
     })
     //need to verify
     if ("ResidentApp" === GLOBALS.selfClientName) {
-      if(Language.get().length) {
+      if (Language.get().length) {
         appApi.setUILanguage(availableLanguageCodes[Language.get()])
         localStorage.setItem('Language',Language.get())
       }
     } else {
       FireBoltApi.get().localization.language().then(lang => {
-        if(lang) {
+        if (lang) {
           FireBoltApi.get().localization.language(lang).then(res => console.log(`language ${lang} set succesfully`))
           localStorage.setItem('Language',lang)
         }
@@ -1093,6 +1085,9 @@ export default class App extends Router.App {
   _firstEnable() {
     thunder.on("org.rdk.System", "onSystemPowerStateChanged", notification => {
       console.log(new Date().toISOString() + " onSystemPowerStateChanged Notification: ", notification);
+      appApi.getPowerState().then(res =>{
+        GLOBALS.powerState = res.success ? res.powerState : notification.powerState
+      }).catch( e => GLOBALS.powerState = notification.powerState)
       if (notification.powerState !== "ON" && notification.currentPowerState === "ON") {
         console.log("onSystemPowerStateChanged Notification: power state was changed from ON to " + notification.powerState)
 
@@ -1116,15 +1111,14 @@ export default class App extends Router.App {
     this.listenToVoiceControl();
     // need to verify
     if ("ResidentApp" === GLOBALS.selfClientName) {
-      if(availableLanguageCodes[Language.get()].length) {
+      if (availableLanguageCodes[Language.get()].length) {
         appApi.setUILanguage(availableLanguageCodes[Language.get()])
         localStorage.setItem('Language',Language.get())
       }
     } else {
       FireBoltApi.get().localization.language().then(lang => {
-        if(lang) {
-          FireBoltApi.get().localization.language(lang).then(res => console.log(`language ${lang} set succesfully`))
-          localStorage.setItem('Language',lang)
+        if (lang) {
+          FireBoltApi.get().localization.language(lang).then(`language ${lang} set succesfully`)
         }
       })
     }
@@ -1266,13 +1260,13 @@ export default class App extends Router.App {
         if ((AlexaApi.get().checkAlexaAuthStatus() != "AlexaUserDenied") && notification.xr_speech_avs.state) {
           if (notification.xr_speech_avs.state.guiAPL === "ACTIVATED") {
             AlexaApi.get().displaySmartScreenOverlay();
-            appApi.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
+            RDKShellApis.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
           }
           if (notification.xr_speech_avs.state.dialogUX === "idle" && notification.xr_speech_avs.state.audio === "stopped") {
             console.log("App current AlexaAudioplayerActive state:" + AlexaAudioplayerActive);
             if (AlexaAudioplayerActive && notification.xr_speech_avs.state.guiManager === "DEACTIVATED" || !AlexaAudioplayerActive) {
               AlexaAudioplayerActive = false;
-              appApi.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
+              RDKShellApis.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
             }
           }
           if (notification.xr_speech_avs.state.dialogUX === "idle" && notification.xr_speech_avs.state.audio === "playing") {
@@ -1599,17 +1593,9 @@ export default class App extends Router.App {
       case "Netflix":
         appApi.suspendPremiumApp("Netflix").then((res) => {
           Router.navigate(Storage.get("lastVisitedRoute"));
-          thunder.call("org.rdk.RDKShell", "setFocus", {
-            client: GLOBALS.selfClientName,
-          });
-          thunder.call("org.rdk.RDKShell", "setVisibility", {
-            client: GLOBALS.selfClientName,
-            visible: true,
-          });
-          thunder.call("org.rdk.RDKShell", "moveToFront", {
-            client: GLOBALS.selfClientName,
-            callsign: GLOBALS.selfClientName,
-          });
+          RDKShellApis.setFocus(GLOBALS.selfClientName);
+          RDKShellApis.setVisibility(GLOBALS.selfClientName, true);
+          RDKShellApis.moveToFront(GLOBALS.selfClientName);
           if (res) {
             let params = { applicationName: "NetflixApp", state: "suspended" };
             this.xcastApi.onApplicationStateChanged(params);
@@ -1638,7 +1624,7 @@ export default class App extends Router.App {
             if (url) {
               appApi.configureApplication('Netflix', url).then(() => {
                 appApi.launchPremiumApp("Netflix").then(() => {
-                  appApi.setVisibility(GLOBALS.selfClientName, false);
+                  RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
                   resolve(true)
                 }).catch(() => { reject(false) });// ie. org.rdk.RDKShell.launch
               }).catch(err => {
@@ -1649,11 +1635,10 @@ export default class App extends Router.App {
             }
             else {
               appApi.launchPremiumApp("Netflix").then(() => {
-                appApi.setVisibility(GLOBALS.selfClientName, false);
+                RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
                 resolve(true)
               }).catch(() => { reject(false) });// ie. org.rdk.RDKShell.launch
             }
-
           }
           else {
             /* Not in deactivated; could be suspended */
@@ -1668,14 +1653,14 @@ export default class App extends Router.App {
                     Metrics.error(Metrics.ErrorType.OTHER, 'AppError', `Netflix : error while sending systemcommand : ${JSON.stringify(err)}`, false, null)
                     reject(false);
                   });
-                appApi.setVisibility(GLOBALS.selfClientName, false);
+                RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
                 resolve(true)
               }).catch(() => { reject(false) });// ie. org.rdk.RDKShell.launch
             }
             else {
               appApi.launchPremiumApp("Netflix").then(res => {
                 console.log(`Netflix : launch premium app resulted in `, JSON.stringify(res));
-                appApi.setVisibility(GLOBALS.selfClientName, false);
+                RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
                 resolve(true)
               });
             }
@@ -1896,7 +1881,7 @@ export default class App extends Router.App {
       var temp = arr[1].substring(0, 1);
       if (temp === 'H') {
         let temp1 = parseFloat(arr[0]) * 60;
-        appApi.setInactivityInterval(temp1).then(() => {
+        RDKShellApis.setInactivityInterval(temp1).then(() => {
           Storage.set('TimeoutInterval', t)
           console.log(`successfully set the timer to ${t} hours`)
         }).catch(err => {
@@ -1905,7 +1890,7 @@ export default class App extends Router.App {
       } else if (temp === 'M') {
         console.log(`minutes`);
         let temp1 = parseFloat(arr[0]);
-        appApi.setInactivityInterval(temp1).then(() => {
+        RDKShellApis.setInactivityInterval(temp1).then(() => {
           Storage.set('TimeoutInterval', t)
           console.log(`successfully set the timer to ${t} minutes`);
         }).catch(err => {
@@ -1915,7 +1900,7 @@ export default class App extends Router.App {
     }
 
     if (arr.length < 2) {
-      appApi.enabledisableinactivityReporting(false).then(res => {
+      RDKShellApis.enableInactivityReporting(false).then(() => {
         if (res.success === true) {
           Storage.set('TimeoutInterval', false)
           console.log(`Disabled inactivity reporting`);
@@ -1925,7 +1910,7 @@ export default class App extends Router.App {
         console.error(`error : unable to set the reset; error = ${err}`)
       });
     } else {
-      appApi.enabledisableinactivityReporting(true).then(res => {
+      RDKShellApis.enableInactivityReporting(true).then(res => {
         if (res.success === true) {
           console.log(`Enabled inactivity reporting; trying to set the timer to ${t}`);
           // this.timerIsOff = false;

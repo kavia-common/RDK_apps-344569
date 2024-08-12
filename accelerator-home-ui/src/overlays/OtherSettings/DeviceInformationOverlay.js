@@ -255,7 +255,7 @@ export default class DeviceInformationScreen extends Lightning.Component {
 
         this._setState('DeviceInformationScreen')
         this.appApi.getSerialNumber().then(result => {
-            this.tag("SerialNumber.Value").text.text = `${result.serialNumber}`;
+            this.tag("SerialNumber.Value").text.text = `${result}`;
         })
 
         if ("ResidentApp" === GLOBALS.selfClientName) {
@@ -265,7 +265,7 @@ export default class DeviceInformationScreen extends Lightning.Component {
                 console.error(`error while getting the system versions` + JSON.stringify(err))
             })
             this._network.isConnectedToInternet().then((result) => {
-                if (result.connectedToInternet === true) {
+                if (result === true) {
                     this.appApi.getLocation().then(result => {
                         console.log("getLocation from device info " + JSON.stringify(result))
                         let locationInfo = ""

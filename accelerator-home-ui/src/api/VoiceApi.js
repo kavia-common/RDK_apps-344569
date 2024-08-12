@@ -183,7 +183,7 @@ export default class VoiceApi {
     return new Promise((resolve) => {
       this.INFO("VoiceApi: voiceSessionAudioStreamStart params:", params);
       this.thunder.call('org.rdk.VoiceControl', 'voiceSessionAudioStreamStart', params).then(result => {
-        this.INFO("VoiceApi: voiceSessionAudioStreamStart : " + "Error in Thunder VoiceApi voiceSessionRequest "+JSON.stringify(params) + " result: ", JSON.stringify(result))
+        this.INFO("VoiceApi: voiceSessionAudioStreamStart : " + JSON.stringify(params) + " result: ", JSON.stringify(result))
         resolve(result);
       }).catch(err => {
         this.ERR("VoiceApi: voiceSessionAudioStreamStart error:", err);
@@ -196,7 +196,7 @@ export default class VoiceApi {
     return new Promise((resolve) => {
       this.INFO("VoiceApi: voiceStatus");
       this.thunder.call('org.rdk.VoiceControl', 'voiceStatus').then(result => {
-        this.INFO("VoiceApi: voiceStatus result: ", "Error in Thunder VoiceApi voiceSessionRequest "+JSON.stringify(result))
+        this.INFO("VoiceApi: voiceStatus result: ", JSON.stringify(result))
         resolve(result);
       }).catch(err => {
         this.ERR("VoiceApi: voiceStatus error:", err);

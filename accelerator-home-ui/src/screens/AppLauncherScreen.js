@@ -20,6 +20,7 @@
 import { Lightning, Registry, Router, Storage, Utils, Settings } from "@lightningjs/sdk";
 import ThunderJS from "ThunderJS";
 import AppApi from "../api/AppApi";
+import RDKShellApis from "../api/RDKShellApis";
 import { CONFIG, GLOBALS } from '../Config/Config'
 import { Metrics } from "@firebolt-js/sdk";
 
@@ -68,22 +69,11 @@ export default class AppLauncherScreen extends Lightning.Component {
         console.log("timeout triggered hiding splash image");
         this.tag("SplashImage").src = ""
         this.tag("SplashImage").visible = false;
-        this.moveApptoFront(callsign);
+        RDKShellApis.moveToFront(callsign);
         this.firstFrameListener.dispose(); //dispose the event listener incase event did not trigger till 30s
       }, 30000)
 
     }
-  }
-
-  moveApptoFront(callsign) { //moving the launched app to front.
-    console.log("moveToFront: ", callsign, "from applauncher")
-    this._thunder.call("org.rdk.RDKShell", "moveToFront", {
-      "client": callsign,
-      "callsign": callsign
-    }).catch(err => {
-      console.error("failed to moveToFront : ", callsign, " ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front")
-      Metrics.error(Metrics.ErrorType.OTHER, "PluginError", "Thunder RDKShell failed to moveToFront"+JSON.stringify(err), false, null)
-    })
   }
 
   _firstEnable() {
@@ -92,7 +82,6 @@ export default class AppLauncherScreen extends Lightning.Component {
       "Netflix": 'images/apps/App_Netflix_Splash.png'
     }; //mapping between callsigns and splash images
     this._thunder = ThunderJS(CONFIG.thunderConfig);
-    this.appApi = new AppApi();
   }
 
   _focus() {
@@ -102,14 +91,14 @@ export default class AppLauncherScreen extends Lightning.Component {
   _handleKey() {
     console.log("AppLauncherScreen is in focus, returning focus to corresponding app")
     if (GLOBALS.topmostApp === GLOBALS.selfClientName) { //if appLauncher screen is in focus while on residentApp
-      this.appApi.zorder(GLOBALS.selfClientName);
-      this.appApi.setFocus(GLOBALS.selfClientName);
-      this.appApi.visible(GLOBALS.selfClientName, true);
+      RDKShellApis.moveToFront(GLOBALS.selfClientName);
+      RDKShellApis.setFocus(GLOBALS.selfClientName);
+      RDKShellApis.setVisibility(GLOBALS.selfClientName, true);
       Router.navigate(Storage.get("lastVisitedRoute"));
-    } else { //when appLauncher screen is in focus while on other apps
-      this.appApi.zorder(GLOBALS.topmostApp);
-      this.appApi.setFocus(GLOBALS.topmostApp);
-      this.appApi.visible(GLOBALS.topmostApp, true);
+    } else {
+      RDKShellApis.moveToFront(GLOBALS.topmostApp);
+      RDKShellApis.setFocus(GLOBALS.topmostApp);
+      RDKShellApis.setVisibility(GLOBALS.topmostApp, true);
     }
   }
 }

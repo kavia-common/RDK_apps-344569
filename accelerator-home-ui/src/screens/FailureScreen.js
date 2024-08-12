@@ -20,6 +20,7 @@ import { Lightning, Router, Utils, Language, Storage } from '@lightningjs/sdk'
 import { CONFIG, GLOBALS } from '../Config/Config'
 import AlexaApi from '../api/AlexaApi'
 import AppApi from '../api/AppApi';
+import RDKShellApis from '../api/RDKShellApis';
 import ThunderJS from "ThunderJS";
 import { Metrics } from '@firebolt-js/sdk';
 
@@ -112,21 +113,10 @@ export default class FailureScreen extends Lightning.Component {
                             console.log("avs credentials reseted")
                         })
                         console.log("Current app: " + GLOBALS.topmostApp + ", moving the app to front")
-                        this.appApi.setVisibility(GLOBALS.selfClientName, false);
-                        thunder
-                            .call("org.rdk.RDKShell", "moveToFront", {
-                                client: GLOBALS.topmostApp,
-                            })
-                            .then(() => {
-                                thunder
-                                    .call("org.rdk.RDKShell", "setFocus", {
-                                        client: GLOBALS.topmostApp,
-                                    })
-                                    .catch((err) => {
-                                        console.log("Error", err);
-                                        Metrics.error(Metrics.ErrorType.OTHER, 'PluginError', "Thunder RDKshell set focus error"+JSON.stringify(err), false, null)
-                                    });
-                            });
+                        RDKShellApis.moveToFront(GLOBALS.topmostApp)
+                        RDKShellApis.setFocus(GLOBALS.topmostApp).catch((err) => {
+                            Metrics.error(Metrics.ErrorType.OTHER, 'PluginError', "Thunder RDKshell set focus error" + JSON.stringify(err), false, null)
+                        });
                     }
                     else {
                         AlexaApi.get().resetAVSCredentials().then(async () => {

@@ -22,6 +22,7 @@ import { CONFIG, GLOBALS } from '../../Config/Config'
 import LanguageItem from '../../items/LanguageItem'
 import { availableLanguages, availableLanguageCodes } from '../../Config/Config'
 import AppApi from '../../api/AppApi'
+import RDKShellApis from '../../api/RDKShellApis'
 import FireBoltApi from '../../api/firebolt/FireBoltApi'
 
 const appApi = new AppApi()
@@ -161,7 +162,7 @@ export default class LanguageScreen extends Lightning.Component {
             let notification_url = location.origin + path + url
             console.log(notification_url)
             appApi.launchResident(notification_url, loader).catch(err => { })
-            appApi.setVisibility(GLOBALS.selfClientName, false)
+            RDKShellApis.setVisibility(GLOBALS.selfClientName, false)
             location.reload();
           }
         }

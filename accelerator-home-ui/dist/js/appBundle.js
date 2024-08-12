@@ -3,7 +3,7 @@
  * SDK version: 4.8.3
  * CLI version: 2.14.2
  * 
- * Generated: Wed, 03 Jul 2024 12:36:59 GMT
+ * Generated: Mon, 12 Aug 2024 15:32:10 GMT
  */
 
 var APP_accelerator_home_ui = (function () {
@@ -6156,11 +6156,11 @@ var APP_accelerator_home_ui = (function () {
       options.token = window.thunder.token();
     }
     return wrapper({
-      ...thunder$o(options),
+      ...thunder$l(options),
       ...plugins
     });
   };
-  const resolve = (result, args) => {
+  const resolve$1 = (result, args) => {
     if (typeof result !== 'object' || typeof result === 'object' && (!result.then || typeof result.then !== 'function')) {
       result = new Promise((resolve, reject) => {
         result instanceof Error === false ? resolve(result) : reject(result);
@@ -6173,7 +6173,7 @@ var APP_accelerator_home_ui = (function () {
       return result;
     }
   };
-  const thunder$o = options => ({
+  const thunder$l = options => ({
     options,
     api: API(options),
     plugin: false,
@@ -6192,7 +6192,7 @@ var APP_accelerator_home_ui = (function () {
       return this.api.request.apply(this, args);
     },
     registerPlugin(name, plugin) {
-      this[name] = wrapper(Object.assign(Object.create(thunder$o), plugin, {
+      this[name] = wrapper(Object.assign(Object.create(thunder$l), plugin, {
         plugin: name
       }));
     },
@@ -6235,18 +6235,18 @@ var APP_accelerator_home_ui = (function () {
               for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
                 args[_key2] = arguments[_key2];
               }
-              return resolve(prop.apply(this, args), args);
+              return resolve$1(prop.apply(this, args), args);
             };
           }
           if (typeof prop === 'object') {
-            return wrapper(Object.assign(Object.create(thunder$o(target.options)), prop, {
+            return wrapper(Object.assign(Object.create(thunder$l(target.options)), prop, {
               plugin: propKey
             }));
           }
           return prop;
         } else {
           if (target.plugin === false) {
-            return wrapper(Object.assign(Object.create(thunder$o(target.options)), {}, {
+            return wrapper(Object.assign(Object.create(thunder$l(target.options)), {}, {
               plugin: propKey
             }));
           }
@@ -6326,6 +6326,12 @@ var APP_accelerator_home_ui = (function () {
     set topmostApp(value) {
       this._currentTopMostApp = value;
       console.log('Setting current topmostApp as:' + this._currentTopMostApp);
+    },
+    set powerState(state) {
+      this._currentPowerState = state;
+    },
+    get powerState() {
+      return this._currentPowerState;
     }
   };
 
@@ -9951,7 +9957,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       return new Promise(resolve => {
         this.INFO("VoiceApi: voiceSessionAudioStreamStart params:", params);
         this.thunder.call('org.rdk.VoiceControl', 'voiceSessionAudioStreamStart', params).then(result => {
-          this.INFO("VoiceApi: voiceSessionAudioStreamStart : " + "Error in Thunder VoiceApi voiceSessionRequest " + JSON.stringify(params) + " result: ", JSON.stringify(result));
+          this.INFO("VoiceApi: voiceSessionAudioStreamStart : " + JSON.stringify(params) + " result: ", JSON.stringify(result));
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceSessionAudioStreamStart error:", err);
@@ -9964,7 +9970,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       return new Promise(resolve => {
         this.INFO("VoiceApi: voiceStatus");
         this.thunder.call('org.rdk.VoiceControl', 'voiceStatus').then(result => {
-          this.INFO("VoiceApi: voiceStatus result: ", "Error in Thunder VoiceApi voiceSessionRequest " + JSON.stringify(result));
+          this.INFO("VoiceApi: voiceStatus result: ", JSON.stringify(result));
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceStatus error:", err);
@@ -9974,6 +9980,341 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
   }
+
+  function _defineProperty$1(e, r, t) {
+    return (r = _toPropertyKey$1(r)) in e ? Object.defineProperty(e, r, {
+      value: t,
+      enumerable: !0,
+      configurable: !0,
+      writable: !0
+    }) : e[r] = t, e;
+  }
+  function _toPrimitive$1(t, r) {
+    if ("object" != typeof t || !t) return t;
+    var e = t[Symbol.toPrimitive];
+    if (void 0 !== e) {
+      var i = e.call(t, r || "default");
+      if ("object" != typeof i) return i;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return ("string" === r ? String : Number)(t);
+  }
+  function _toPropertyKey$1(t) {
+    var i = _toPrimitive$1(t, "string");
+    return "symbol" == typeof i ? i : i + "";
+  }
+
+  class RDKShellApis {
+    constructor() {
+      var _this = this;
+      _defineProperty$1(this, "registerEvent", (eventId, callback) => {
+        this._events.set(eventId, callback);
+      });
+      _defineProperty$1(this, "thunderCall", function (infoMessage, method) {
+        let params = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        let property = arguments.length > 3 ? arguments[3] : undefined;
+        return new Promise((resolve, reject) => {
+          _this.INFO('info', "RDKShellApi: ".concat(infoMessage, "."));
+          _this.thunder.call(_this.callsign, method, params).then(result => {
+            _this.LOG('info', "RDKShellApi: ".concat(infoMessage, ": ").concat(JSON.stringify(params), " result: ").concat(JSON.stringify(result)));
+            if (result.success) {
+              if (property === 'result') {
+                resolve(result);
+              } else {
+                resolve(property ? result[property] : result.success);
+              }
+            } else {
+              _this.ERR('error', "RDKShellApi: Error ".concat(infoMessage, " ").concat(JSON.stringify(params), " result: ").concat(JSON.stringify(result)));
+              Metrics$2.error(Metrics$2.ErrorType.OTHER, "RDKShellApiError", "Error ".concat(infoMessage, " ").concat(JSON.stringify(params), " result: ").concat(JSON.stringify(result)), false, null);
+              reject(result.success);
+            }
+          }).catch(err => {
+            _this.ERR('error', "RDKShellApi: Error ".concat(infoMessage, " ").concat(err));
+            reject(err);
+          });
+        });
+      });
+      _defineProperty$1(this, "getKeyRepeatsEnabled", () => this.thunderCall('getKeyRepeatsEnabled', 'getKeyRepeatsEnabled', {}, 'keyRepeat'));
+      _defineProperty$1(this, "getLastWakeupKey", () => this.thunderCall('getLastWakeupKey', 'getLastWakeupKey', {}, 'result'));
+      _defineProperty$1(this, "getLogLevel", () => this.thunderCall('getLogLevel', 'getLogLevel', {}, 'logLevel'));
+      _defineProperty$1(this, "getLogsFlushingEnabled", () => this.thunderCall('getLogsFlushingEnabled', 'getLogsFlushingEnabled', {}, 'enabled'));
+      _defineProperty$1(this, "getOpacity", client => this.thunderCall('getOpacity', 'getOpacity', {
+        client
+      }, 'opacity'));
+      _defineProperty$1(this, "getScale", client => this.thunderCall('getScale', 'getScale', {
+        client
+      }, 'result'));
+      _defineProperty$1(this, "getVirtualDisplayEnabled", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('getVirtualDisplayEnabled', 'getVirtualDisplayEnabled', {
+          client,
+          callsign
+        }, 'enabled');
+      });
+      _defineProperty$1(this, "getVirtualResolution", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('getVirtualResolution', 'getVirtualResolution', {
+          client,
+          callsign
+        }, 'result');
+      });
+      _defineProperty$1(this, "getVisibility", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('getVisibility', 'getVisibility', {
+          client,
+          callsign
+        }, 'visible');
+      });
+      _defineProperty$1(this, "getZOrder", () => this.thunderCall('getZOrder', 'getZOrder', {}, 'clients'));
+      _defineProperty$1(this, "getGraphicsFrameRate", () => this.thunderCall('getGraphicsFrameRate', 'getGraphicsFrameRate', {}, 'frameRate'));
+      _defineProperty$1(this, "launch", params => this.thunderCall('launch', 'launch', params, 'result'));
+      _defineProperty$1(this, "getBlockedAVApplications", () => this.thunderCall('getBlockedAVApplications', 'getBlockedAVApplications'));
+      _defineProperty$1(this, "activate", () => this.thunderCall('activate', 'Controller.activate', {}));
+      _defineProperty$1(this, "deactivate", () => this.thunderCall('deactivate', 'Controller.deactivate', {}));
+      _defineProperty$1(this, "addAnimation", params => this.thunderCall('addAnimation', 'addAnimation', params));
+      _defineProperty$1(this, "addKeyIntercept", params => this.thunderCall('addKeyIntercept', 'addKeyIntercept', params));
+      _defineProperty$1(this, "addKeyIntercepts", params => this.thunderCall('addKeyIntercepts', 'addKeyIntercepts', params));
+      _defineProperty$1(this, "addKeyListener", params => this.thunderCall('addKeyListener', 'addKeyListener', params));
+      _defineProperty$1(this, "addKeyMetadataListener", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('addKeyMetadataListener', 'addKeyMetadataListener', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "createDisplay", params => this.thunderCall('createDisplay', 'createDisplay', params));
+      _defineProperty$1(this, "destroy", callsign => this.thunderCall('destroy', 'destroy', {
+        callsign
+      }));
+      _defineProperty$1(this, "enableInactivityReporting", function () {
+        let enable = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        return _this.thunderCall('enableInactivityReporting', 'enableInactivityReporting', {
+          enable
+        });
+      });
+      _defineProperty$1(this, "enableKeyRepeats", function () {
+        let enable = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        return _this.thunderCall('enableKeyRepeats', 'enableKeyRepeats', {
+          enable
+        });
+      });
+      _defineProperty$1(this, "enableLogsFlushing", function () {
+        let enable = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        return _this.thunderCall('enableLogsFlushing', 'enableLogsFlushing', {
+          enable
+        });
+      });
+      _defineProperty$1(this, "enableVirtualDisplay", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        let enable = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+        return _this.thunderCall('enableVirtualDisplay', 'enableVirtualDisplay', {
+          client,
+          callsign,
+          enable
+        });
+      });
+      _defineProperty$1(this, "generateKey", params => this.thunderCall('generateKey', 'generateKey', params));
+      _defineProperty$1(this, "getAvailableTypes", () => this.thunderCall('getAvailableTypes', 'getAvailableTypes', {}, "types"));
+      _defineProperty$1(this, "getBounds", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('getBounds', 'getBounds', {
+          client,
+          callsign
+        }, 'bounds');
+      });
+      _defineProperty$1(this, "getClients", () => this.thunderCall('getClients', 'getClients', {}, 'clients'));
+      _defineProperty$1(this, "getCursorSize", () => this.thunderCall('getCursorSize', 'getCursorSize', {}, 'result'));
+      _defineProperty$1(this, "getHolePunch", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('getHolePunch', 'getHolePunch', {
+          client,
+          callsign
+        }, 'holePunch');
+      });
+      _defineProperty$1(this, "hideAllClients", function () {
+        let hide = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        return _this.thunderCall('hideAllClients', 'hideAllClients', {
+          hide
+        });
+      });
+      _defineProperty$1(this, "hideCursor", () => this.thunderCall('hideCursor', 'hideCursor', {}));
+      _defineProperty$1(this, "hideFullScreenImage", () => this.thunderCall('hideFullScreenImage', 'hideFullScreenImage', {}));
+      _defineProperty$1(this, "hideSplashLogo", () => this.thunderCall('hideSplashLogo', 'hideSplashLogo', {}));
+      _defineProperty$1(this, "ignoreKeyInputs", function () {
+        let ignore = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        return _this.thunderCall('ignoreKeyInputs', 'ignoreKeyInputs', {
+          ignore
+        });
+      });
+      _defineProperty$1(this, "injectKey", params => this.thunderCall('injectKey', 'injectKey', params));
+      _defineProperty$1(this, "kill", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('kill', 'kill', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "launchApplication", params => this.thunderCall('launchApplication', 'launchApplication', params));
+      _defineProperty$1(this, "launchResidentApp", () => this.thunderCall('launchResidentApp', 'launchResidentApp', {}));
+      _defineProperty$1(this, "moveBehind", (client, target) => this.thunderCall('moveBehind', 'moveBehind', {
+        client,
+        target
+      }));
+      _defineProperty$1(this, "moveToBack", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('moveToBack', 'moveToBack', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "moveToFront", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('moveToFront', 'moveToFront', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "removeAllKeyIntercepts", () => this.thunderCall('removeAllKeyIntercepts', 'removeAllKeyIntercepts', {}));
+      _defineProperty$1(this, "removeAllKeyListeners", () => this.thunderCall('removeAllKeyListeners', 'removeAllKeyListeners', {}));
+      _defineProperty$1(this, "removeAnimation", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('removeAnimation', 'removeAnimation', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "removeKeyIntercept", params => this.thunderCall('removeKeyIntercept', 'removeKeyIntercept', params));
+      _defineProperty$1(this, "removeKeyListener", params => this.thunderCall('removeKeyListener', 'removeKeyListener', params));
+      _defineProperty$1(this, "removeKeyMetadataListener", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('removeKeyMetadataListener', 'removeKeyMetadataListener', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "resetInactivityTime", () => this.thunderCall('resetInactivityTime', 'resetInactivityTime', {}));
+      _defineProperty$1(this, "resumeApplication", client => this.thunderCall('resumeApplication', 'resumeApplication', {
+        client
+      }));
+      _defineProperty$1(this, "scaleToFit", params => this.thunderCall('scaleToFit', 'scaleToFit', params));
+      _defineProperty$1(this, "setBounds", params => this.thunderCall('setBounds', 'setBounds', params));
+      _defineProperty$1(this, "setCursorSize", (width, height) => this.thunderCall('setCursorSize', 'setCursorSize', {
+        width,
+        height
+      }));
+      _defineProperty$1(this, "setFocus", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        return _this.thunderCall('setFocus', 'setFocus', {
+          client,
+          callsign
+        });
+      });
+      _defineProperty$1(this, "setHolePunch", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        let holePunch = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+        return _this.thunderCall('setHolePunch', 'setHolePunch', {
+          client,
+          callsign,
+          holePunch
+        });
+      });
+      _defineProperty$1(this, "setInactivityInterval", interval => this.thunderCall('setInactivityInterval', 'setInactivityInterval', {
+        interval
+      }));
+      _defineProperty$1(this, "setLogLevel", function () {
+        let logLevel = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "INFO";
+        return _this.thunderCall('setLogLevel', 'setLogLevel', {
+          logLevel
+        });
+      });
+      _defineProperty$1(this, "setOpacity", (client, opacity) => this.thunderCall('setOpacity', 'setOpacity', {
+        client,
+        opacity
+      }));
+      _defineProperty$1(this, "setScale", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        let xScale = arguments.length > 2 ? arguments[2] : undefined;
+        let yScale = arguments.length > 3 ? arguments[3] : undefined;
+        return _this.thunderCall('setScale', 'setScale', {
+          client,
+          callsign,
+          xScale,
+          yScale
+        });
+      });
+      _defineProperty$1(this, "setScreenResolution", (w, h) => this.thunderCall('setScreenResolution', 'setScreenResolution', {
+        w,
+        h
+      }));
+      _defineProperty$1(this, "setTopmost", function (client) {
+        let topmost = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+        let focus = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+        return _this.thunderCall('setTopmost', 'setTopmost', {
+          client,
+          topmost,
+          focus
+        });
+      });
+      _defineProperty$1(this, "setVisibility", function (client) {
+        let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : client;
+        let visible = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+        return _this.thunderCall('setVisibility', 'setVisibility', {
+          client,
+          callsign,
+          visible
+        });
+      });
+      _defineProperty$1(this, "setGraphicsFrameRate", frameRate => this.thunderCall('setGraphicsFrameRate', 'setGraphicsFrameRate', {
+        frameRate
+      }));
+      _defineProperty$1(this, "showCursor", () => this.thunderCall('showCursor', 'showCursor', {}));
+      _defineProperty$1(this, "showFullScreenImage", path => this.thunderCall('showFullScreenImage', 'showFullScreenImage', {
+        path
+      }));
+      _defineProperty$1(this, "showSplashLogo", displayTime => this.thunderCall('showSplashLogo', 'showSplashLogo', {
+        displayTime
+      }));
+      _defineProperty$1(this, "showWatermark", function () {
+        let show = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        return _this.thunderCall('showWatermark', 'showWatermark', {
+          show
+        });
+      });
+      _defineProperty$1(this, "suspend", callsign => this.thunderCall('suspend', 'suspend', {
+        callsign
+      }));
+      _defineProperty$1(this, "suspendApplication", client => this.thunderCall('suspendApplication', 'suspendApplication', {
+        client
+      }));
+      _defineProperty$1(this, "keyRepeatConfig", params => this.thunderCall('keyRepeatConfig', 'keyRepeatConfig', params));
+      _defineProperty$1(this, "setAVBlocked", function (callsign) {
+        let blocked = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+        return _this.thunderCall('setAVBlocked', 'setAVBlocked', {
+          callsign,
+          blocked
+        });
+      });
+      _defineProperty$1(this, "restore", callsign => this.thunderCall('restore', 'restore', {
+        callsign
+      }));
+      _defineProperty$1(this, "hibernate", function (callsign) {
+        let timeout = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1000;
+        let procsequence = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+        return _this.thunderCall('hibernate', 'hibernate', {
+          callsign,
+          timeout,
+          procsequence
+        });
+      });
+      this._events = new Map();
+      this.thunder = thunderJS$1(CONFIG.thunderConfig);
+      this.callsign = 'org.rdk.RDKShell';
+      this.INFO = console.info;
+      this.LOG = console.log;
+      this.ERR = console.error;
+    }
+  }
+  const rdkShellApisInstance = new RDKShellApis();
 
   /**
    * If not stated otherwise in this file or this component's LICENSE
@@ -9993,7 +10334,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$n = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$k = thunderJS$1(CONFIG.thunderConfig);
   let instance$5 = null;
   class AlexaApi extends VoiceApi {
     static get() {
@@ -10022,7 +10363,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
     enableSmartScreen() {
-      thunder$n.Controller.activate({
+      thunder$k.Controller.activate({
         callsign: 'SmartScreen'
       }).then(res => {
         console.log("AlexaAPI: Activate SmartScreen result: " + res);
@@ -10032,7 +10373,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
     disableSmartScreen() {
-      thunder$n.Controller.deactivate({
+      thunder$k.Controller.deactivate({
         callsign: 'SmartScreen'
       }).then(res => {
         console.log("AlexaAPI: Deactivate SmartScreen result: " + res);
@@ -10045,12 +10386,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       let focused = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       let opacity = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 100;
       let visible = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
-      let appApi = new AppApi();
-      appApi.zorder("SmartScreen");
-      appApi.setOpacity("SmartScreen", opacity);
-      appApi.visible("SmartScreen", visible);
+      rdkShellApisInstance.moveToFront("SmartScreen");
+      rdkShellApisInstance.setOpacity("SmartScreen", opacity);
+      rdkShellApisInstance.setVisibility("SmartScreen", visible);
       if (focused) {
-        appApi.setFocus("SmartScreen");
+        rdkShellApisInstance.setFocus("SmartScreen");
       }
     }
     reportApplicationState() {
@@ -10162,7 +10502,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     resetAVSCredentials() {
       return new Promise(resolve => {
         Storage$1.set("AlexaVoiceAssitantState", "AlexaAuthPending");
-        thunder$n.Controller.activate({
+        thunder$k.Controller.activate({
           callsign: 'SmartScreen'
         }).then(() => {
           console.log("AlexaAPI: resetAVSCredentials activating SmartScreen instance.");
@@ -10200,7 +10540,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           "enable": false
         });
         /* Free up Smartscreen resources */
-        thunder$n.Controller.deactivate({
+        thunder$k.Controller.deactivate({
           callsign: 'SmartScreen'
         }).then(() => {
           console.log("AlexaAPI: deactivated SmartScreen instance.");
@@ -10248,7 +10588,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$m = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$j = thunderJS$1(CONFIG.thunderConfig);
 
   /**
    * Class that contains functions which commuicates with thunder API's
@@ -10270,7 +10610,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     fetchTimeZone() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getTimeZones').then(result => {
+        thunder$j.call('org.rdk.System', 'getTimeZones').then(result => {
           resolve(result.zoneinfo);
         }).catch(err => {
           console.error('AppAPI Cannot fetch time zone', err);
@@ -10286,10 +10626,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getIP() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'org.rdk.System'
         }).then(() => {
-          thunder$m.call('org.rdk.System', 'getDeviceInfo', {
+          thunder$j.call('org.rdk.System', 'getDeviceInfo', {
             params: 'estb_ip'
           }).then(result => {
             resolve(result.success);
@@ -10309,7 +10649,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     */
     getZone() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getTimeZoneDST').then(result => {
+        thunder$j.call('org.rdk.System', 'getTimeZoneDST').then(result => {
           resolve(result.timeZone);
         }).catch(err => {
           console.error('AppAPI System plugin getTimeZoneDST failed.' + JSON.stringify(err));
@@ -10321,7 +10661,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     setZone(zone) {
       console.log(zone);
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'setTimeZoneDST', {
+        thunder$j.call('org.rdk.System', 'setTimeZoneDST', {
           timeZone: zone
         }).then(result => {
           resolve(result.success);
@@ -10337,7 +10677,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getPluginStatus(plugin) {
       return new Promise((resolve, reject) => {
-        thunder$m.call('Controller', "status@".concat(plugin)).then(result => {
+        thunder$j.call('Controller', "status@".concat(plugin)).then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI Controller plugin '" + plugin + "' status check failed.");
@@ -10352,7 +10692,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getResolution() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getCurrentResolution', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getCurrentResolution', {
           "videoDisplay": "HDMI0"
         }).then(result => {
           resolve(result.resolution);
@@ -10366,22 +10706,22 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     activateDisplaySettings() {
       return new Promise(resolve => {
         const systemcCallsign = "org.rdk.DisplaySettings";
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: systemcCallsign
         }).then(res => {
           resolve(res);
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings failed.' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null); // change from here on monday 
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null); // change from here on monday
         });
       });
     }
     getSupportedResolutions() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'org.rdk.DisplaySettings'
         }).then(() => {
-          thunder$m.call('org.rdk.DisplaySettings', 'getSupportedResolutions', {
+          thunder$j.call('org.rdk.DisplaySettings', 'getSupportedResolutions', {
             params: 'HDMI0'
           }).then(result => {
             resolve(result.supportedResolutions);
@@ -10402,10 +10742,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     setResolution(res) {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'org.rdk.DisplaySettings'
         }).then(() => {
-          thunder$m.call('org.rdk.DisplaySettings', 'setCurrentResolution', {
+          thunder$j.call('org.rdk.DisplaySettings', 'setCurrentResolution', {
             videoDisplay: 'HDMI0',
             resolution: res,
             persist: true
@@ -10428,10 +10768,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getHDCPStatus() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'org.rdk.HdcpProfile'
         }).then(() => {
-          thunder$m.call('org.rdk.HdcpProfile', 'getHDCPStatus').then(result => {
+          thunder$j.call('org.rdk.HdcpProfile', 'getHDCPStatus').then(result => {
             console.log("AppAPI HdcpProfile getHDCPStatus : " + JSON.stringify(result.HDCPStatus));
             resolve(result.HDCPStatus);
           }).catch(err => {
@@ -10451,10 +10791,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getTvHDRSupport() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'org.rdk.DisplaySettings'
         }).then(() => {
-          thunder$m.call('org.rdk.DisplaySettings', 'getTvHDRSupport').then(result => {
+          thunder$j.call('org.rdk.DisplaySettings', 'getTvHDRSupport').then(result => {
             console.log("AppAPI DisplaySettings getTvHDRSupport : " + JSON.stringify(result));
             resolve(result);
           }).catch(err => {
@@ -10474,10 +10814,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getSettopHDRSupport() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'org.rdk.DisplaySettings'
         }).then(() => {
-          thunder$m.call('org.rdk.DisplaySettings', 'getSettopHDRSupport').then(result => {
+          thunder$j.call('org.rdk.DisplaySettings', 'getSettopHDRSupport').then(result => {
             console.log("AppAPI DisplaySettings getSettopHDRSupport : " + JSON.stringify(result));
             resolve(result);
           }).catch(err => {
@@ -10497,10 +10837,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getHDRSetting() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'DisplayInfo'
         }).then(() => {
-          thunder$m.call('DisplayInfo', 'hdrsetting').then(result => {
+          thunder$j.call('DisplayInfo', 'hdrsetting').then(result => {
             console.log("AppAPI DisplayInfo hdrsetting : " + JSON.stringify(result));
             resolve(result);
           }).catch(err => {
@@ -10520,10 +10860,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     getDRMS() {
       return new Promise(resolve => {
-        thunder$m.Controller.activate({
+        thunder$j.Controller.activate({
           callsign: 'OCDM'
         }).then(() => {
-          thunder$m.call('OCDM', 'drms').then(result => {
+          thunder$j.call('OCDM', 'drms').then(result => {
             console.log("AppAPI OCDM supported drms: " + JSON.stringify(result));
             resolve(result);
           }).catch(err => {
@@ -10543,7 +10883,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     clearCache() {
       return new Promise(resolve => {
-        thunder$m.call(GLOBALS.selfClientName, 'delete', {
+        thunder$j.call(GLOBALS.selfClientName, 'delete', {
           path: ".cache"
         }).then(result => {
           resolve(result);
@@ -10555,17 +10895,14 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
     async getAvailableTypes() {
-      return new Promise(resolve => {
-        thunder$m.call('org.rdk.RDKShell', 'getAvailableTypes', {}).then(result => {
-          // Include NativeApp as well as its not being included from backend.
-          if (!result.types.includes("NativeApp")) result.types.push("NativeApp");
-          console.log("RDKShell.getAvailableTypes:", JSON.stringify(result));
-          resolve(result.types);
-        }).catch(err => {
-          console.error("AppAPI ResidentApp delete cache failed.", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "Cache failure", 'Error in fetching Thunder RDKShell getAvailableTypes ' + JSON.stringify(err), false, null);
-          resolve(false);
-        });
+      return rdkShellApisInstance.getAvailableTypes().then(types => {
+        // Include NativeApp as well as its not being included from backend.
+        if (!types.includes("NativeApp")) types.push("NativeApp");
+        console.log("RDKShell.getAvailableTypes:", JSON.stringify(types));
+        resolve(types);
+      }).catch(err => {
+        Metrics$2.error(Metrics$2.ErrorType.OTHER, "Cache failure", 'Error in fetching Thunder RDKShell getAvailableTypes ' + JSON.stringify(err), false, null);
+        resolve(false);
       });
     }
 
@@ -10664,7 +11001,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.warn("AppAPI launchLocation(IID) not specified while launching netflix");
         }
       }
-      const availableCallsigns = await this.getAvailableTypes();
+      const availableCallsigns = await rdkShellApisInstance.getAvailableTypes();
       if (!availableCallsigns.includes(callsign)) {
         Storage$1.set("appSwitchingInProgress", false);
         Router.navigate(Storage$1.get("lastVisitedRoute"));
@@ -10695,7 +11032,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       console.log("AppAPI " + callsign + " : pluginStatus: " + JSON.stringify(pluginStatus) + " pluginState: ", JSON.stringify(pluginState));
       if (callsign.startsWith("Amazon") || callsign.startsWith("Netflix") || callsign.startsWith("YouTube")) {
         if (pluginState === 'hibernated') {
-          thunder$m.call('org.rdk.RDKShell.1', 'restore', {
+          thunder$j.call('org.rdk.RDKShell.1', 'restore', {
             "callsign": callsign
           }).then(res => {
             console.log(JSON.stringify(res));
@@ -10730,7 +11067,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (url) {
             try {
               console.log("AppAPI Netflix HotLaunch passing netflix url & IIDqueryString using systemcommand method: ", url, IIDqueryString);
-              await thunder$m.call("Netflix", "systemcommand", {
+              await thunder$j.call("Netflix", "systemcommand", {
                 command: url + IIDqueryString
               });
             } catch (err) {
@@ -10740,7 +11077,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           } else {
             try {
               console.log("AppAPI Netflix HotLaunch passing netflix IIDqueryString using systemcommand method: ", IIDqueryString);
-              await thunder$m.call("Netflix", "systemcommand", {
+              await thunder$j.call("Netflix", "systemcommand", {
                 command: IIDqueryString
               });
             } catch (err) {
@@ -10823,10 +11160,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       }
       if (currentApp === GLOBALS.selfClientName && callsign !== "Netflix") {
         //currentApp==="" means currently on residentApp | make currentApp = "residentApp" in the cache and stack | for netflix keep the splash screen visible till it launches
-        thunder$m.call('org.rdk.RDKShell', 'setVisibility', {
-          "client": GLOBALS.selfClientName,
-          "visible": false
-        });
+        rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
       }
       if (callsign === "Netflix") {
         //special case for netflix to show splash screen
@@ -10841,7 +11175,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           // Could be coming from PartnerApp.
           params.client = callsign;
           params.mimeType = "application/native";
-          thunder$m.call("org.rdk.RDKShell", "launchApplication", params).then(res => {
+          rdkShellApisInstance.launchApplication(params).then(res => {
             console.log("AppAPI ".concat(callsign, " : Launch results in ").concat(JSON.stringify(res)));
             if (res.success) {
               AlexaApi.get().reportApplicationState(callsign);
@@ -10871,9 +11205,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
           }).catch(err => {
             console.error("AppAPI failed to launchApp: ", callsign, " ERROR: ", JSON.stringify(err), " | Launching residentApp back");
-            thunder$m.call('org.rdk.RDKShell', 'kill', {
-              "client": callsign
-            });
+            rdkShellApisInstance.kill(callsign);
             this.launchResidentApp(GLOBALS.selfClientName);
             Storage$1.set("appSwitchingInProgress", false);
             Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(err), false, null);
@@ -10881,7 +11213,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             reject(err);
           });
         } else {
-          thunder$m.call("org.rdk.RDKShell", "launch", params).then(res => {
+          rdkShellApisInstance.launch(params).then(res => {
             console.log("AppAPI ".concat(callsign, " : Launch results in ").concat(JSON.stringify(res)));
             if (res.success) {
               if (callsign === "HtmlApp" || callsign === "LightningApp") {
@@ -10905,34 +11237,31 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               }
               if (callsign !== "Netflix") {
                 //if app is not netflix, move it to front(netflix will be moved to front from applauncherScreen.)
-                thunder$m.call("org.rdk.RDKShell", "moveToFront", {
-                  "client": callsign,
-                  "callsign": callsign
+                rdkShellApisInstance.getZOrder().then(res => {
+                  console.warn("AppAPI zOrder:" + JSON.stringify(res));
                 }).catch(err => {
+                  console.error("AppAPI failed to zOrder : ", callsign, " ERROR: ", JSON.stringify(err));
+                  Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell zOrder " + JSON.stringify(err), false, null);
+                });
+                rdkShellApisInstance.moveToFront(callsign, callsign).catch(err => {
                   console.error("AppAPI failed to moveToFront : ", callsign, " ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front");
                   Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null);
                 });
               }
-              thunder$m.call("org.rdk.RDKShell", "setFocus", {
-                "client": callsign,
-                "callsign": callsign
-              }).catch(err => {
+              rdkShellApisInstance.setFocus(callsign, callsign).catch(err => {
                 console.error("AppAPI failed to setFocus : ", callsign, " ERROR: ", JSON.stringify(err));
                 Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null);
               });
-              thunder$m.call("org.rdk.RDKShell", "setVisibility", {
-                "client": callsign,
-                "visible": true
-              }).catch(err => {
+              rdkShellApisInstance.setVisibility(callsign, true).catch(err => {
                 console.error("AppAPI failed to setVisibility : ", callsign, " ERROR: ", JSON.stringify(err));
                 Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
               });
               if (callsign === "Netflix") {
                 console.log("AppAPI Netflix launched: hiding residentApp");
-                thunder$m.call('org.rdk.RDKShell', 'setVisibility', {
-                  "client": GLOBALS.selfClientName,
-                  "visible": false
-                }); //if netflix splash screen was launched resident app was kept visible Netflix until app launched.
+                //if netflix splash screen was launched resident app was kept visible Netflix until app launched.
+                rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false).catch(err => {
+                  console.error("AppAPI failed to setVisibility : ", GLOBALS.selfClientName, " ERROR: ", JSON.stringify(err));
+                });
               }
               if (callsign.startsWith("YouTube") && (res.launchType === "resume" || gracenoteUrl != null)) {
                 // Page visibility requirement; 'launch' need to be 'deeplink'ed when app is 'resumed'.
@@ -10942,7 +11271,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                   url = params.configuration.url;
                 }
                 console.log("AppAPI Calling " + callsign + ".deeplink with url: " + url);
-                thunder$m.call(callsign, 'deeplink', url);
+                thunder$j.call(callsign, 'deeplink', url);
               }
               Storage$1.set("appSwitchingInProgress", false);
               GLOBALS.topmostApp = callsign;
@@ -10959,8 +11288,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
 
             //destroying the app incase it's stuck in launching | if taking care of ResidentApp as callsign, make sure to prevent destroying it
-            thunder$m.call('org.rdk.RDKShell', 'destroy', {
-              "callsign": callsign
+            rdkShellApisInstance.destroy(callsign).catch(err => {
+              console.error("AppAPI failed to destroy : ", callsign, " ERROR: ", JSON.stringify(err));
+              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell destroy " + JSON.stringify(err), false, null);
             });
             this.launchResidentApp(GLOBALS.selfClientName);
             Storage$1.set("appSwitchingInProgress", false);
@@ -11024,10 +11354,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
 
       //to hide the current app
       console.log("AppAPI setting visibility of " + callsign + " to false");
-      await thunder$m.call("org.rdk.RDKShell", "setVisibility", {
-        "client": callsign,
-        "visible": false
-      }).catch(err => {
+      await rdkShellApisInstance.setVisibility(callsign, false).catch(err => {
         console.error("AppAPI failed to setVisibility : " + callsign + " ERROR: ", JSON.stringify(err));
         Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
       });
@@ -11035,17 +11362,15 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         if (pluginState != undefined) {
           // App is a Plugin
           console.log("AppAPI Force Destroying the app: ", callsign);
-          await thunder$m.call('org.rdk.RDKShell', 'destroy', {
-            "callsign": callsign
+          await rdkShellApisInstance.destroy(callsign).catch(err => {
+            console.error("AppAPI Error in destroying app: " + callsign + " " + JSON.stringify(err));
+            rdkShellApisInstance.kill(callsign).catch(err => {
+              console.error("AppAPI Error in killing app: " + callsign + " " + JSON.stringify(err));
+            });
           });
           return Promise.resolve(true);
         } else if (callsign === "NativeApp" || callsign.includes('application/dac.native')) {
-          await thunder$m.call('org.rdk.RDKShell', 'kill', {
-            "client": callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign
-          }).then(res => {
-            console.log("AppAPI RDKShell kill: " + callsign + " RESPONSE: ", JSON.stringify(res));
-            return Promise.resolve(true);
-          }).catch(err => {
+          await rdkShellApisInstance.kill(callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign).catch(err => {
             console.error("AppAPI RDKShell kill: " + callsign + " ERROR: ", JSON.stringify(err));
             Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null);
             return Promise.resolve(false);
@@ -11057,33 +11382,23 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         if (Settings$2.get("platform", "enableAppSuspended")) {
           if (pluginState != undefined) {
             // App is a Plugin
-            await thunder$m.call('org.rdk.RDKShell', 'suspend', {
-              "callsign": callsign
-            }).catch(err => {
+            await rdkShellApisInstance.suspend(callsign).catch(err => {
               console.error("AppAPI Error in suspending app: ", callsign, " | trying to destroy the app" + JSON.stringify(err));
               Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null);
-              thunder$m.call('org.rdk.RDKShell', 'destroy', {
-                "callsign": callsign
-              });
+              rdkShellApisInstance.destroy(callsign);
             });
             return Promise.resolve(true);
           } else if (callsign === "NativeApp" || callsign.includes('application/dac.native')) {
             // DAC Demo WorkAround; TODO: use suspendApplication instead of kill
-            await thunder$m.call('org.rdk.RDKShell', 'kill', {
-              "client": callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign
-            }).catch(err => {
+            await rdkShellApisInstance.kill(callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign).catch(err => {
               console.error("AppAPI Error in kill app: ", callsign, " | trying to destroy the app" + JSON.stringify(err));
               Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null);
-              thunder$m.call('org.rdk.RDKShell', 'destroy', {
-                "callsign": callsign
-              });
+              rdkShellApisInstance.destroy(callsign);
             });
             return Promise.resolve(true);
           }
         } else {
-          await thunder$m.call('org.rdk.RDKShell', 'destroy', {
-            "callsign": callsign
-          });
+          await rdkShellApisInstance.destroy(callsign);
           return Promise.resolve(true);
         }
       }
@@ -11097,24 +11412,15 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       let client = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : GLOBALS.selfClientName;
       let callsign = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : GLOBALS.selfClientName;
       console.log("AppAPI launchResidentApp got Called: setting visibility, focus and moving to front the client: " + client);
-      await thunder$m.call("org.rdk.RDKShell", "moveToFront", {
-        "client": client,
-        "callsign": callsign
-      }).catch(err => {
+      await rdkShellApisInstance.moveToFront(client, callsign).catch(err => {
         console.error("AppAPI failed to moveToFront : ResidentApp ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front");
         Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null);
       });
-      await thunder$m.call("org.rdk.RDKShell", "setFocus", {
-        "client": client,
-        "callsign": callsign
-      }).catch(err => {
+      await rdkShellApisInstance.setFocus(client, callsign).catch(err => {
         console.error("AppAPI failed to setFocus : ResidentApp ERROR: ", JSON.stringify(err));
         Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null);
       });
-      await thunder$m.call("org.rdk.RDKShell", "setVisibility", {
-        "client": client,
-        "visible": true
-      }).catch(err => {
+      await rdkShellApisInstance.setVisibility(client, true).catch(err => {
         console.error("AppAPI failed to setVisibility : ResidentApp ERROR: ", JSON.stringify(err));
         Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
       });
@@ -11151,7 +11457,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     launchPremiumAppInSuspendMode(childCallsign) {
       return new Promise((resolve, reject) => {
-        thunder$m.call("org.rdk.RDKShell", "launch", {
+        rdkShellApisInstance.launch({
           callsign: childCallsign,
           type: childCallsign,
           suspend: true,
@@ -11181,7 +11487,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     launchPremiumApp(childCallsign) {
       return new Promise((resolve, reject) => {
-        thunder$m.call("org.rdk.RDKShell", "launch", {
+        rdkShellApisInstance.launch({
           callsign: childCallsign,
           type: childCallsign,
           visible: true,
@@ -11192,8 +11498,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           } else {
             console.log("AppAPI launchPremiumApp : launch amazon results in :", res);
           }
-          this.setVisibility(childCallsign, true);
-          this.zorder(childCallsign);
+          rdkShellApisInstance.setVisibility(childCallsign, true);
+          rdkShellApisInstance.setFocus(childCallsign);
+          rdkShellApisInstance.moveToFront(childCallsign);
           GLOBALS.topmostApp = childCallsign;
           console.log("AppAPI launchPremiumApp the current application Type : ", GLOBALS.topmostApp);
           resolve(true);
@@ -11216,7 +11523,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     launchResident(url, client) {
       return new Promise((resolve, reject) => {
         const childCallsign = client;
-        thunder$m.call('org.rdk.RDKShell', 'launch', {
+        rdkShellApisInstance.launch({
           callsign: childCallsign,
           type: GLOBALS.selfClientName,
           uri: url
@@ -11233,14 +11540,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     launchOverlay(url, client) {
       return new Promise((resolve, reject) => {
         const childCallsign = client;
-        thunder$m.call('org.rdk.RDKShell', 'launch', {
+        rdkShellApisInstance.launch({
           callsign: childCallsign,
           type: GLOBALS.selfClientName,
           uri: url
         }).then(res => {
-          thunder$m.call('org.rdk.RDKShell', 'moveToFront', {
-            client: childCallsign
-          });
+          rdkShellApisInstance.moveToFront(childCallsign, childCallsign);
           console.log("AppAPI launchOverlay : launched overlay : ", JSON.stringify(res));
           resolve(res);
         }).catch(err => {
@@ -11256,9 +11561,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     suspendPremiumApp(appName) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.RDKShell', 'suspend', {
-          callsign: appName
-        }).then(() => {
+        rdkShellApisInstance.suspend(appName).then(() => {
           resolve(true);
         }).catch(err => {
           console.error("AppAPI suspendPremiumApp error: ", JSON.stringify(err));
@@ -11272,9 +11575,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      * Function to deactivate html app.
      */
     deactivateWeb() {
-      thunder$m.call('org.rdk.RDKShell', 'destroy', {
-        callsign: 'HtmlApp'
-      });
+      rdkShellApisInstance.destroy("HtmlApp");
     }
 
     /**
@@ -11282,13 +11583,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     deactivateCobalt() {
       let instanceName = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'Cobalt';
-      thunder$m.call('org.rdk.RDKShell', 'destroy', {
-        callsign: instanceName
-      });
+      rdkShellApisInstance.destroy(instanceName);
     }
     cobaltStateChangeEvent() {
       try {
-        thunder$m.on('Controller', 'statechange', notification => {
+        thunder$j.on('Controller', 'statechange', notification => {
           if (this._events.has('statechange')) {
             this._events.get('statechange')(notification);
           }
@@ -11303,99 +11602,20 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      * Function to deactivate lightning app.
      */
     deactivateLightning() {
-      thunder$m.call('org.rdk.RDKShell', 'destroy', {
-        callsign: 'Lightning'
-      });
+      rdkShellApisInstance.destroy("Lightning");
     }
 
     /**
      * Function to deactivate resident app.
      */
     deactivateResidentApp(client) {
-      thunder$m.call('org.rdk.RDKShell', 'destroy', {
-        callsign: client
-      });
-    }
-
-    /**
-     * Function to set visibility to client apps.
-     * @param {client} client client app.
-     * @param {visible} visible value of visibility.
-     */
-    setVisibility(client, visible) {
-      return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.RDKShell', 'setVisibility', {
-          client: client,
-          visible: visible
-        });
-        if (visible) {
-          thunder$m.call('org.rdk.RDKShell', 'setFocus', {
-            client: client
-          }).then(() => {
-            resolve(true);
-          }).catch(err => {
-            console.error('AppAPI Set focus error', JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
-            reject(false);
-          });
-        }
-      });
-    }
-    visible(client, visible) {
-      return new Promise(() => {
-        thunder$m.call('org.rdk.RDKShell', 'setVisibility', {
-          client: client,
-          visible: visible
-        });
-      });
+      rdkShellApisInstance.destroy(client);
     }
     enabledisableinactivityReporting(bool) {
-      return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.RDKShell', 'enableInactivityReporting', {
-          "enable": bool
-        }).then(result => {
-          resolve(result);
-        }).catch(err => {
-          console.error("AppAPI error in getting sound mode:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell enableInactivityReporting " + JSON.stringify(err), false, null);
-          reject(err);
-        });
-      });
+      rdkShellApisInstance.enableInactivityReporting(bool);
     }
     setInactivityInterval(duration) {
-      return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.RDKShell', 'setInactivityInterval', {
-          "interval": duration
-        }).then(result => {
-          resolve(result);
-        }).catch(err => {
-          console.error("AppAPI RDKShell setInactivityInterval error." + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setInactivityInterval " + JSON.stringify(err), false, null);
-          reject(false);
-        });
-      });
-    }
-    zorder(cli) {
-      thunder$m.call('org.rdk.RDKShell', 'moveToFront', {
-        client: cli,
-        callsign: cli
-      });
-    }
-    setFocus(cli) {
-      thunder$m.call('org.rdk.RDKShell', 'setFocus', {
-        client: cli
-      });
-    }
-    moveToBack(cli) {
-      thunder$m.call('org.rdk.RDKShell', 'moveToBack', {
-        client: cli
-      });
-    }
-    setOpacity(cli, opacity) {
-      thunder$m.call('org.rdk.RDKShell', 'setOpacity', {
-        client: cli,
-        opacity: opacity
-      });
+      rdkShellApisInstance.setInactivityInterval(duration);
     }
 
     /**
@@ -11407,9 +11627,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       let plugin = 'Controller';
       let method = 'configuration@' + appName;
       return new Promise((resolve, reject) => {
-        thunder$m.call(plugin, method).then(res => {
+        thunder$j.call(plugin, method).then(res => {
           res.querystring = config_data;
-          thunder$m.call(plugin, method, res).then(resp => {
+          thunder$j.call(plugin, method, res).then(resp => {
             console.log("AppAPI ".concat(appName, " : updating configuration with object ").concat(res, " results in ").concat(resp));
             resolve(true);
           }).catch(err => {
@@ -11424,7 +11644,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setPowerState(value) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'setPowerState', {
+        thunder$j.call('org.rdk.System', 'setPowerState', {
           "powerState": value,
           "standbyReason": "ResidentApp User Requested"
         }).then(result => {
@@ -11438,7 +11658,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getPowerState() {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.System', 'getPowerState').then(result => {
+        thunder$j.call('org.rdk.System', 'getPowerState').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getPowerState failed: ", JSON.stringify(err));
@@ -11449,7 +11669,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getWakeupReason() {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.System', 'getWakeupReason').then(result => {
+        thunder$j.call('org.rdk.System', 'getWakeupReason').then(result => {
           resolve(result);
         }).catch(err => {
           console.log("org.rdk.System: getWakeupReason: Error in getting wake up reason: ", err);
@@ -11460,7 +11680,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     enableDisplaySettings() {
       return new Promise((resolve, reject) => {
-        thunder$m.call('Controller', 'activate', {
+        thunder$j.call('Controller', 'activate', {
           callsign: 'org.rdk.DisplaySettings'
         }).then(result => {
           console.log('AppAPI activate DisplaySettings success.');
@@ -11474,7 +11694,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getSoundMode() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getSoundMode', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getSoundMode', {
           "audioPort": "HDMI0"
         }).then(result => {
           resolve(result);
@@ -11489,7 +11709,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       mode = mode.startsWith("AUTO") ? "AUTO" : mode;
       console.log("mode", mode);
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'setSoundMode', {
+        thunder$j.call('org.rdk.DisplaySettings', 'setSoundMode', {
           "audioPort": "HDMI0",
           "soundMode": mode,
           "persist": true
@@ -11504,7 +11724,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getSupportedAudioModes() {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getSupportedAudioModes', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getSupportedAudioModes', {
           "audioPort": "HDMI0"
         }).then(result => {
           resolve(result);
@@ -11519,7 +11739,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Enable or disable the specified audio port based on the input audio port ID.
     setEnableAudioPort(port) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'setEnableAudioPort', {
+        thunder$j.call('org.rdk.DisplaySettings', 'setEnableAudioPort', {
           "audioPort": port,
           "enable": true
         }).then(result => {
@@ -11533,7 +11753,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getDRCMode() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getDRCMode', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getDRCMode', {
           "audioPort": "HDMI0"
         }).then(result => {
           resolve(result);
@@ -11546,7 +11766,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setDRCMode(DRCNum) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'setDRCMode', {
+        thunder$j.call('org.rdk.DisplaySettings', 'setDRCMode', {
           "DRCMode": DRCNum
         }).then(result => {
           resolve(result);
@@ -11559,7 +11779,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getZoomSetting() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getZoomSetting').then(result => {
+        thunder$j.call('org.rdk.DisplaySettings', 'getZoomSetting').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getZoomSetting error:", JSON.stringify(err));
@@ -11570,7 +11790,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setZoomSetting(zoom) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'setZoomSetting', {
+        thunder$j.call('org.rdk.DisplaySettings', 'setZoomSetting', {
           "zoomSetting": zoom
         }).then(result => {
           resolve(result);
@@ -11583,7 +11803,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getEnableAudioPort(audioPort) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getEnableAudioPort', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getEnableAudioPort', {
           "audioPort": audioPort
         }).then(result => {
           resolve(result);
@@ -11596,7 +11816,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getSupportedAudioPorts() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getSupportedAudioPorts').then(result => {
+        thunder$j.call('org.rdk.DisplaySettings', 'getSupportedAudioPorts').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getSupportedAudioPorts error:", JSON.stringify(err));
@@ -11615,7 +11835,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Start a speech
     ttsSpeak() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.TextToSpeech', 'speak', {
+        thunder$j.call('org.rdk.TextToSpeech', 'speak', {
           "text": "speech_1"
         }).then(result => {
           resolve(result);
@@ -11630,7 +11850,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Resume a speech
     ttsResume() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.TextToSpeech', 'resume', {
+        thunder$j.call('org.rdk.TextToSpeech', 'resume', {
           "speechid": 1
         }).then(result => {
           resolve(result);
@@ -11645,7 +11865,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Pause a speech
     ttsPause() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.TextToSpeech', 'pause', {
+        thunder$j.call('org.rdk.TextToSpeech', 'pause', {
           "speechid": 1
         }).then(result => {
           resolve(result);
@@ -11660,7 +11880,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // 2. TTS Options
     ttsGetListVoices() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.TextToSpeech', 'listvoices', {
+        thunder$j.call('org.rdk.TextToSpeech', 'listvoices', {
           "language": "en-US"
         }).then(result => {
           resolve(result);
@@ -11675,7 +11895,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // 3. Sync Location
     syncLocation() {
       return new Promise(resolve => {
-        thunder$m.call('LocationSync', 'sync').then(result => {
+        thunder$j.call('LocationSync', 'sync').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI LocationSync sync error:", JSON.stringify(err, 3, null));
@@ -11686,7 +11906,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getLocation() {
       return new Promise(resolve => {
-        thunder$m.call('LocationSync', 'location').then(result => {
+        thunder$j.call('LocationSync', 'location').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI LocationSync location error:", JSON.stringify(err, 3, null));
@@ -11700,7 +11920,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Get Firmware Update Info
     getFirmwareUpdateInfo() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getFirmwareUpdateInfo').then(result => {
+        thunder$j.call('org.rdk.System', 'getFirmwareUpdateInfo').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getFirmwareUpdateInfo error:", JSON.stringify(err, 3, null));
@@ -11713,7 +11933,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // Get Firmware Update State
     getFirmwareUpdateState() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getFirmwareUpdateState').then(result => {
+        thunder$j.call('org.rdk.System', 'getFirmwareUpdateState').then(result => {
           resolve(result);
         }).catch(err => {
           console.error(" AppAPI System getFirmwareUpdateState error:", JSON.stringify(err, 3, null));
@@ -11726,7 +11946,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // Get Firmware download info
     getDownloadFirmwareInfo() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getDownloadedFirmwareInfo').then(result => {
+        thunder$j.call('org.rdk.System', 'getDownloadedFirmwareInfo').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getDownloadedFirmwareInfo error:", JSON.stringify(err, 3, null));
@@ -11737,7 +11957,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getModelName() {
       return new Promise(resolve => {
-        thunder$m.call('DeviceInfo', 'modelname').then(result => {
+        thunder$j.call('DeviceInfo', 'modelname').then(result => {
           resolve(result.model);
         }).catch(err => {
           console.error("AppAPI DeviceInfo modelname failed:", err);
@@ -11748,7 +11968,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getSerialNumber() {
       return new Promise(resolve => {
-        thunder$m.call('DeviceInfo', 'serialnumber').then(result => {
+        thunder$j.call('DeviceInfo', 'serialnumber').then(result => {
           resolve(result.serialnumber);
         }).catch(err => {
           console.error("AppAPI DeviceInfo serialnumber error:", JSON.stringify(err, 3, null));
@@ -11761,7 +11981,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Get system versions
     getSystemVersions() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getSystemVersions').then(result => {
+        thunder$j.call('org.rdk.System', 'getSystemVersions').then(result => {
           console.log(JSON.stringify(result, 3, null));
           resolve(result);
         }).catch(err => {
@@ -11775,7 +11995,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Update firmware
     updateFirmware() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'updateFirmware').then(result => {
+        thunder$j.call('org.rdk.System', 'updateFirmware').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System updateFirmware error:", JSON.stringify(err, 3, null));
@@ -11788,7 +12008,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //Get download percentage
     getFirmwareDownloadPercent() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getFirmwareDownloadPercent').then(result => {
+        thunder$j.call('org.rdk.System', 'getFirmwareDownloadPercent').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getFirmwareDownloadPercent error:", JSON.stringify(err, 3, null));
@@ -11801,7 +12021,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // device Identification
     getDeviceIdentification() {
       return new Promise(resolve => {
-        thunder$m.call('DeviceIdentification', 'deviceidentification').then(result => {
+        thunder$j.call('DeviceIdentification', 'deviceidentification').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getDeviceIdentification error:", JSON.stringify(err, 3, null));
@@ -11814,7 +12034,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // 5. Device Info
     systeminfo() {
       return new Promise(resolve => {
-        thunder$m.call('DeviceInfo', 'systeminfo').then(result => {
+        thunder$j.call('DeviceInfo', 'systeminfo').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI systeminfo error:", JSON.stringify(err, 3, null));
@@ -11825,7 +12045,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     deviceType() {
       return new Promise(resolve => {
-        thunder$m.call('DeviceInfo', 'devicetype').then(result => {
+        thunder$j.call('DeviceInfo', 'devicetype').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI devicetype error:", JSON.stringify(err, 3, null));
@@ -11838,7 +12058,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // 6. Reboot
     reboot() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'reboot', {
+        thunder$j.call('org.rdk.System', 'reboot', {
           "rebootReason": "FIRMWARE_FAILURE"
         }).then(result => {
           resolve(result);
@@ -11851,7 +12071,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getNetflixESN() {
       return new Promise(resolve => {
-        thunder$m.call('Netflix', 'esn').then(res => {
+        thunder$j.call('Netflix', 'esn').then(res => {
           resolve(res);
         });
       });
@@ -11860,7 +12080,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // get prefered standby mode
     getPreferredStandbyMode() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'getPreferredStandbyMode').then(result => {
+        thunder$j.call('org.rdk.System', 'getPreferredStandbyMode').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getPreferredStandbyMode error:", JSON.stringify(err, 3, null));
@@ -11872,7 +12092,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     setPreferredStandbyMode(standbyMode) {
       console.log("setPreferredStandbyMode called : " + standbyMode);
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'setPreferredStandbyMode', {
+        thunder$j.call('org.rdk.System', 'setPreferredStandbyMode', {
           "standbyMode": standbyMode
         }).then(result => {
           resolve(result);
@@ -11885,7 +12105,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getNetworkStandbyMode() {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.System', 'getNetworkStandbyMode').then(result => {
+        thunder$j.call('org.rdk.System', 'getNetworkStandbyMode').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getNetworkStandbyMode error:", JSON.stringify(err, 3, null));
@@ -11896,7 +12116,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getRFCConfig(rfcParamsList) {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.System', 'getRFCConfig', rfcParamsList).then(result => {
+        thunder$j.call('org.rdk.System', 'getRFCConfig', rfcParamsList).then(result => {
           if (result.success) resolve(result);
           reject(false);
         }).catch(err => {
@@ -11909,7 +12129,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     setNetworkStandbyMode() {
       let nwStandby = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.System', 'setNetworkStandbyMode', {
+        thunder$j.call('org.rdk.System', 'setNetworkStandbyMode', {
           nwStandby: nwStandby
         }).then(result => {
           resolve(result.success);
@@ -11923,7 +12143,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     setWakeupSrcConfiguration(params) {
       console.log("AppAPI: setWakeupSrcConfiguration params:", JSON.stringify(params));
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.System', 'setWakeupSrcConfiguration', params).then(result => {
+        thunder$j.call('org.rdk.System', 'setWakeupSrcConfiguration', params).then(result => {
           resolve(result.success);
         }).catch(err => {
           console.error("AppAPI setWakeupSrcConfiguration error:", JSON.stringify(err, 3, null));
@@ -11933,10 +12153,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
     registerChangeLocation() {
-      thunder$m.call('Controller', 'activate', {
+      thunder$j.call('Controller', 'activate', {
         callsign: "LocationSync"
       }).then(() => {
-        thunder$m.on("LocationSync", "locationchange", notification => {
+        thunder$j.on("LocationSync", "locationchange", notification => {
           console.log("AppAPI locationchange notification :", notification);
         });
       }).catch(err => {
@@ -11945,7 +12165,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
     async sendAppState(value) {
-      const state = await thunder$m.call('org.rdk.RDKShell', 'getState', {}).then(result => result.state);
+      const state = await thunder$j.call('org.rdk.RDKShell', 'getState', {}).then(result => result.state);
       this.state = state;
       let params = {
         applicationName: value,
@@ -11962,7 +12182,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }
       }
-      await thunder$m.call('org.rdk.Xcast', 'onApplicationStateChanged', params).then(result => result.success);
+      await thunder$j.call('org.rdk.Xcast', 'onApplicationStateChanged', params).then(result => result.success);
     }
     //NETWORK INFO APIS
 
@@ -11970,7 +12190,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     getIPSetting(defaultInterface) {
       let ipversion = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "IPv4";
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.Network', 'getIPSettings', {
+        thunder$j.call('org.rdk.Network', 'getIPSettings', {
           "interface": defaultInterface,
           "ipversion": ipversion
         }).then(result => {
@@ -11986,7 +12206,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //2. Get default interface
     getDefaultInterface() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.Network', 'getDefaultInterface').then(result => {
+        thunder$j.call('org.rdk.Network', 'getDefaultInterface').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getDefaultInterface error:", JSON.stringify(err, 3, null));
@@ -11999,7 +12219,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //3. Is interface enabled
     isInterfaceEnabled() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.Network', 'isInterfaceEnabled', {
+        thunder$j.call('org.rdk.Network', 'isInterfaceEnabled', {
           "interface": "WIFI"
         }).then(result => {
           resolve(result);
@@ -12014,7 +12234,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //4. Get interfaces
     getInterfaces() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.Network', 'getInterfaces').then(result => {
+        thunder$j.call('org.rdk.Network', 'getInterfaces').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getInterfaces error:", JSON.stringify(err, 3, null));
@@ -12027,7 +12247,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //5. getConnectedSSID
     getConnectedSSID() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.Wifi', 'getConnectedSSID').then(result => {
+        thunder$j.call('org.rdk.Wifi', 'getConnectedSSID').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getConnectedSSID error:", JSON.stringify(err, 3, null));
@@ -12040,7 +12260,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // Volume Apis
     getConnectedAudioPorts() {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getConnectedAudioPorts', {}).then(result => {
+        thunder$j.call('org.rdk.DisplaySettings', 'getConnectedAudioPorts', {}).then(result => {
           resolve(result);
         }).catch(err => {
           console.error('AppAPI getConnectedAudioPorts error:', JSON.stringify(err, 3, null));
@@ -12051,7 +12271,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getVolumeLevel(port) {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getVolumeLevel', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getVolumeLevel', {
           audioPort: port
         }).then(result => {
           resolve(result);
@@ -12064,7 +12284,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getMuted(port) {
       return new Promise((resolve, reject) => {
-        thunder$m.call('org.rdk.DisplaySettings', 'getMuted', {
+        thunder$j.call('org.rdk.DisplaySettings', 'getMuted', {
           audioPort: port
         }).then(result => {
           resolve(result);
@@ -12077,7 +12297,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setVolumeLevel(port, volume) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'setVolumeLevel', {
+        thunder$j.call('org.rdk.DisplaySettings', 'setVolumeLevel', {
           audioPort: port,
           volumeLevel: volume
         }).then(result => {
@@ -12092,7 +12312,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     audio_mute(audio_source, value) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'setMuted', {
+        thunder$j.call('org.rdk.DisplaySettings', 'setMuted', {
           audioPort: audio_source,
           muted: value
         }).then(result => {
@@ -12107,7 +12327,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //created only to get the required params
     getPluginStatusParams(plugin) {
       return new Promise((resolve, reject) => {
-        thunder$m.call('Controller', "status@".concat(plugin)).then(result => {
+        thunder$j.call('Controller', "status@".concat(plugin)).then(result => {
           console.log("pluginstatus", result);
           let pluginParams = [result[0].callsign, result[0].state];
           resolve(pluginParams);
@@ -12121,7 +12341,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //activate autopairing for stack
     activateAutoPairing() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.RemoteControl', 'startPairing', {
+        thunder$j.call('org.rdk.RemoteControl', 'startPairing', {
           "netType": '1',
           "timeout": '30'
         }).then(result => {
@@ -12137,7 +12357,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     resetBassEnhancer(port) {
       console.log("portname", port);
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'resetBassEnhancer', {
+        thunder$j.call('org.rdk.DisplaySettings', 'resetBassEnhancer', {
           "audioPort": port
         }).then(result => {
           resolve(result);
@@ -12150,7 +12370,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     resetDialogEnhancement(port) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'resetDialogEnhancement', {
+        thunder$j.call('org.rdk.DisplaySettings', 'resetDialogEnhancement', {
           "audioPort": port
         }).then(result => {
           resolve(result);
@@ -12164,7 +12384,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //resetSurroundVirtualizer
     resetSurroundVirtualizer(port) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'resetSurroundVirtualizer', {
+        thunder$j.call('org.rdk.DisplaySettings', 'resetSurroundVirtualizer', {
           "audioPort": port
         }).then(result => {
           resolve(result);
@@ -12178,7 +12398,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //resetVolumeLeveller
     resetVolumeLeveller(port) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DisplaySettings', 'resetVolumeLeveller', {
+        thunder$j.call('org.rdk.DisplaySettings', 'resetVolumeLeveller', {
           "audioPort": port
         }).then(result => {
           resolve(result);
@@ -12192,7 +12412,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //resetInactivityTime
     resetInactivityTime() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.RDKShell', 'resetInactivityTime').then(result => {
+        thunder$j.call('org.rdk.RDKShell', 'resetInactivityTime').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI resetInactivityTime error:", err);
@@ -12205,7 +12425,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //clearLastDeepSleepReason
     clearLastDeepSleepReason() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.System', 'clearLastDeepSleepReason').then(result => {
+        thunder$j.call('org.rdk.System', 'clearLastDeepSleepReason').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI clearLastDeepSleepReason error:", err);
@@ -12216,7 +12436,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     monitorStatus(callsign) {
       return new Promise(resolve => {
-        thunder$m.call('Monitor', 'resetstats', {
+        thunder$j.call('Monitor', 'resetstats', {
           "callsign": callsign
         }).then(result => {
           resolve(result);
@@ -12231,7 +12451,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //{ path: ".cache" }
     deletecache(systemcCallsign, path) {
       return new Promise(resolve => {
-        thunder$m.call(systemcCallsign, 'delete', {
+        thunder$j.call(systemcCallsign, 'delete', {
           path: path
         }).then(result => {
           resolve(result);
@@ -12246,7 +12466,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     // activate controller plugin
     activateController(callsign) {
       return new Promise(resolve => {
-        thunder$m.call('Controller', 'activate', {
+        thunder$j.call('Controller', 'activate', {
           callsign: callsign
         }).then(result => {
           resolve(result);
@@ -12259,7 +12479,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     checkStatus(plugin) {
       return new Promise(resolve => {
-        thunder$m.call('Controller', 'status@' + plugin).then(res => {
+        thunder$j.call('Controller', 'status@' + plugin).then(res => {
           //console.log("AppAPI checkStatus ", JSON.stringify(res))
           resolve(res);
         }).catch(err => {
@@ -12272,7 +12492,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     configStatus() {
       //controller.1.configuration
       return new Promise(resolve => {
-        thunder$m.call('Controller', 'status').then(res => {
+        thunder$j.call('Controller', 'status').then(res => {
           //console.log("AppAPI configStatus ",JSON.stringify(res))
           resolve(res);
         }).catch(err => {
@@ -12284,7 +12504,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getAvCodeStatus() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.DeviceDiagnostics', 'getAVDecoderStatus').then(result => {
+        thunder$j.call('org.rdk.DeviceDiagnostics', 'getAVDecoderStatus').then(result => {
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getAvCodeStatus error:", err);
@@ -12295,7 +12515,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setUILanguage(updatedLanguage) {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.UserPreferences', 'setUILanguage', {
+        thunder$j.call('org.rdk.UserPreferences', 'setUILanguage', {
           "ui_language": updatedLanguage
         }).then(result => {
           resolve(result);
@@ -12308,7 +12528,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getUILanguage() {
       return new Promise(resolve => {
-        thunder$m.call('org.rdk.UserPreferences', 'getUILanguage').then(result => {
+        thunder$j.call('org.rdk.UserPreferences', 'getUILanguage').then(result => {
           resolve(result.ui_language);
         }).catch(err => {
           console.error('AppAPI getUILanguage failed:' + JSON.stringify(err));
@@ -12361,7 +12581,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
           }
           console.info("AppApi: deeplinkToApp " + app + " url - " + url);
-          thunder$m.call(app, 'deeplink', url);
+          thunder$j.call(app, 'deeplink', url);
         } else if (app === "Amazon") {
           // TODO: no deeplink format support.
           console.error("AppApi: deeplinkToApp '" + app + "' not supported.");
@@ -13636,7 +13856,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$l = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$i = thunderJS$1(CONFIG.thunderConfig);
   let playerID = -1; //set to -1 to indicate nothing is currently playing
 
   let customServiceList = []; //list containing all channel details
@@ -13660,7 +13880,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
   class DTVApi {
     activate() {
       return new Promise((resolve, reject) => {
-        thunder$l.Controller.activate({
+        thunder$i.Controller.activate({
           callsign: "DTV"
         }).then(() => {
           resolve(true);
@@ -13673,7 +13893,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     deactivate() {
       return new Promise((resolve, reject) => {
-        thunder$l.Controller.deactivate({
+        thunder$i.Controller.deactivate({
           callsign: "DTV"
         }).then(() => {
           resolve(true);
@@ -13687,7 +13907,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //gets the number of available countries
     noOfCountries() {
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", "numberOfCountries").then(result => {
+        thunder$i.call("DTV", "numberOfCountries").then(result => {
           resolve(result);
         }).catch(err => {
           console.log("Error: noOfCountries: ", JSON.stringify(err));
@@ -13699,7 +13919,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //returns the list of the available countries
     countryList() {
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", "countryList").then(result => {
+        thunder$i.call("DTV", "countryList").then(result => {
           resolve(result);
         }).catch(err => {
           console.log("Error: countryList: ", JSON.stringify(err));
@@ -13741,7 +13961,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       }
       console.log("arr from serviceList: ", arr);
       return new Promise(resolve => {
-        thunder$l.call("DTV", "serviceList@dvbs").then(result => {
+        thunder$i.call("DTV", "serviceList@dvbs").then(result => {
           arr = arr.concat(result);
           console.log("serviceListResult: ", JSON.stringify(arr));
           resolve(arr);
@@ -13776,7 +13996,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve([]);
           }
         } else {
-          thunder$l.call("DTV", method).then(result => {
+          thunder$i.call("DTV", method).then(result => {
             console.log("scheduleEventsResult: ", JSON.stringify(result));
             for (let show of result) {
               show.starttime *= 1000;
@@ -13796,7 +14016,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     satelliteList() {
       return new Promise((resolve, reject) => {
         // resolve([{name: "Satellite 1",longitude: 282,lnb: "Universal" },{name: "Satellite 2",longitude: 282,lnb: "Universal" }]) //#forTesting
-        thunder$l.call("DTV", "satelliteList").then(result => {
+        thunder$i.call("DTV", "satelliteList").then(result => {
           if (result.length === 0) {
             result = [{
               "name": "Astra 28.2E",
@@ -13846,7 +14066,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //initiates a service search for the provided params
     startServiceSearch(params) {
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", "startServiceSearch", params).then(result => {
+        thunder$i.call("DTV", "startServiceSearch", params).then(result => {
           //console.log("serviceSearchResult: ", JSON.stringify(result));
           resolve(result);
         }).catch(err => {
@@ -13859,7 +14079,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     //returns the number of available services(channels)
     noOfServices() {
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", "numberOfServices").then(result => {
+        thunder$i.call("DTV", "numberOfServices").then(result => {
           //console.log("numberOfServicesResult: ", JSON.stringify(result));
           resolve(result);
         }).catch(err => {
@@ -13874,7 +14094,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     nowNextEvents(dvburi) {
       let method = "nowNextEvents@" + dvburi;
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", method).then(result => {
+        thunder$i.call("DTV", method).then(result => {
           //console.log("nowNextEventsResult: ", JSON.stringify(result));
           resolve(result);
         }).catch(err => {
@@ -13892,7 +14112,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         return Promise.reject("something is still playing Please retry");
       }
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", "startPlaying", params).then(result => {
+        thunder$i.call("DTV", "startPlaying", params).then(result => {
           console.log("RESULT: startPlaying: ", JSON.stringify(result));
           if (result === -1) {
             reject("Can't be played");
@@ -13909,7 +14129,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     stopPlaying() {
       return new Promise((resolve, reject) => {
-        thunder$l.call("DTV", "stopPlaying", playerID).then(result => {
+        thunder$i.call("DTV", "stopPlaying", playerID).then(result => {
           //playerID is retuned from startPlaying method
           console.log("RESULT: stopPlaying: ", JSON.stringify(result)); //result is always null
           playerID = -1; //to set that nothing is being played currently
@@ -14012,7 +14232,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  var thunder$k = thunderJS$1(CONFIG.thunderConfig);
+  var thunder$h = thunderJS$1(CONFIG.thunderConfig);
 
   /**
    * Class for settings screen.
@@ -14363,7 +14583,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           //handle Switch
           let self = this;
           if (Storage$1.get("NFRStatus")) {
-            thunder$k.call("Netflix.1", "nfrstatus", {
+            thunder$h.call("Netflix.1", "nfrstatus", {
               "params": "disable"
             }).then(nr => {
               self.tag("NFRStatus.Button").src = "static/images/settings/ToggleOffWhite.png";
@@ -14375,7 +14595,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder Netflix.1 nfrstatus disabling error" + JSON.stringify(nerr), false, null);
             });
           } else {
-            thunder$k.call("Netflix.1", "nfrstatus", {
+            thunder$h.call("Netflix.1", "nfrstatus", {
               "params": "enable"
             }).then(nr => {
               self.tag("NFRStatus.Button").src = "static/images/settings/ToggleOnOrange.png";
@@ -14719,7 +14939,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  let thunder$j = thunderJS$1(CONFIG.thunderConfig);
+  let thunder$g = thunderJS$1(CONFIG.thunderConfig);
 
   /**
    * Class that contains functions which commuicates with thunder API's
@@ -14731,7 +14951,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     activate() {
       return new Promise((resolve, reject) => {
         const systemcCallsign = 'org.rdk.UsbAccess';
-        thunder$j.Controller.activate({
+        thunder$g.Controller.activate({
           callsign: systemcCallsign
         }).then(res => {
           resolve(res);
@@ -14749,7 +14969,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     deactivate() {
       return new Promise((resolve, reject) => {
         const systemcCallsign = 'org.rdk.UsbAccess';
-        thunder$j.Controller.deactivate({
+        thunder$g.Controller.deactivate({
           callsign: systemcCallsign
         }).then(res => {
           resolve(res);
@@ -14767,7 +14987,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     clearLink() {
       return new Promise(resolve => {
         const systemcCallsign = 'org.rdk.UsbAccess';
-        thunder$j.call(systemcCallsign, 'clearLink').then(result => {
+        thunder$g.call(systemcCallsign, 'clearLink').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('UsbAccess Plugin ClearLink Failed: ' + JSON.stringify(err));
@@ -14783,7 +15003,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     createLink() {
       return new Promise(resolve => {
         const systemcCallsign = 'org.rdk.UsbAccess';
-        thunder$j.call(systemcCallsign, 'createLink').then(result => {
+        thunder$g.call(systemcCallsign, 'createLink').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('UsbAccess Plugin CreateLink Failed: ' + JSON.stringify(err));
@@ -14800,7 +15020,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       if (arguments.length === 0) {
         return new Promise(resolve => {
           const systemcCallsign = 'org.rdk.UsbAccess';
-          thunder$j.call(systemcCallsign, 'getFileList').then(result => {
+          thunder$g.call(systemcCallsign, 'getFileList').then(result => {
             resolve(result.contents);
           }).catch(err => {
             console.error('UsbAccess Plugin getFileList Failed: ' + JSON.stringify(err));
@@ -14811,7 +15031,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       } else {
         return new Promise(resolve => {
           const systemcCallsign = 'org.rdk.UsbAccess';
-          thunder$j.call(systemcCallsign, 'getFileList', {
+          thunder$g.call(systemcCallsign, 'getFileList', {
             "path": arguments[0]
           }).then(result => {
             resolve(result.contents);
@@ -14865,7 +15085,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     getMountedDevices() {
       return new Promise((resolve, reject) => {
         const systemcCallsign = "org.rdk.UsbAccess";
-        thunder$j.call(systemcCallsign, 'getMounted').then(result => {
+        thunder$g.call(systemcCallsign, 'getMounted').then(result => {
           resolve(result);
         }).catch(err => {
           reject(err);
@@ -22725,7 +22945,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.fireAncestors("$hideImage", 0);
           console.log('onSignalChanged ', JSON.stringify(notification));
           if (notification.signalStatus !== 'stableSignal') {
-            this.appApi.setVisibility(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             this.widgets.fail.notify({
               title: this.tag('Inputs.Slider').items[this.tag('Inputs.Slider').index].data.displayName,
               msg: Language$1.translate("Input disconnected")
@@ -23108,7 +23328,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               id: currentInput.id,
               locator: currentInput.locator
             });
-            this.appApi.setVisibility(GLOBALS.selfClientName, false);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
           }).catch(err => {
             console.log('failed', err);
             this.widgets.fail.notify({
@@ -30868,6 +31088,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       this._setState('Hidden');
       clearTimeout(timeout);
     }
+    reset() {
+      this.toggle = false;
+    }
     /**
      * Function to set the duration of the video.
      * @param {String} duration video duration to be set.
@@ -31623,14 +31846,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
      */
     _mediaPlaybackStarted() {
       this.tag('PlayerControls').reset();
-      this.tag('PlayerControlsWrapper').setSmooth('alpha', 1);
-      this.tag('PlayerControlsWrapper').setSmooth('y', 750, {
-        duration: 1
-      });
+      this.showPlayerControls();
       if (this.isUSB) {
         this.tag("InfoOverlay").setSmooth('alpha', 1);
       }
-      this.timeout = setTimeout(this.hidePlayerControls.bind(this), 5000);
     }
 
     /**
@@ -31883,6 +32102,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       this.tag('InfoOverlay').alpha = 0;
       this.isUSB = false;
       this.isChannel = false;
+      this.tag('PlayerControls').reset();
       this.stop();
       this.destroy();
     }
@@ -32847,7 +33067,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * limitations under the License.
    **/
   const appApi$a = new AppApi();
-  const thunder$i = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$f = thunderJS$1(CONFIG.thunderConfig);
   const loader$2 = 'Loader';
   class LanguageScreen$2 extends lng$1.Component {
     _onChanged() {
@@ -32883,7 +33103,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       };
     }
-    _init() {
+    _active() {
+      if ("ResidentApp" !== GLOBALS.selfClientName) {
+        this.OnLanguageChangedfirebolt = FireBoltApi.get().localization.listen("languageChanged", value => {
+          console.log('language changed successfully', value);
+        });
+      }
       this._Languages = this.tag('LanguageScreenContents.Languages');
       this._Languages.h = availableLanguages.length * 90;
       this._Languages.tag('List').h = availableLanguages.length * 90;
@@ -32897,16 +33122,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         };
       });
       appApi$a.deactivateResidentApp(loader$2);
-      appApi$a.setVisibility(GLOBALS.selfClientName, true);
-      thunder$i.call('org.rdk.RDKShell', 'moveToFront', {
-        client: GLOBALS.selfClientName
-      }).then(result => {
+      rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+      rdkShellApisInstance.setFocus(GLOBALS.selfClientName).then(result => {
         console.log('LanguageScreen: ResidentApp moveToFront Success');
-      });
-      thunder$i.call('org.rdk.RDKShell', 'setFocus', {
-        client: GLOBALS.selfClientName
-      }).then(result => {
-        console.log('LanguageScreen: ResidentApp setFocus Success');
       }).catch(err => {
         console.log('LanguageScreen: Error', err);
         Metrics$1.error(Metrics$1.ErrorType.OTHER, "AppLangugaeError", 'Thunder RDKShell setFocus Error' + JSON.stringify(err), false, null);
@@ -32937,7 +33155,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             let updatedLanguage = availableLanguageCodes[availableLanguages[this._Languages.tag('List').index]];
             if (AlexaApi.get().checkAlexaAuthStatus() === "AlexaHandleError") {
               AlexaApi.get().getAlexaDeviceSettings();
-              thunder$i.on('org.rdk.VoiceControl', 'onServerMessage', notification => {
+              thunder$f.on('org.rdk.VoiceControl', 'onServerMessage', notification => {
                 if (notification.xr_speech_avs.deviceSettings.currentLocale.toString() != updatedLanguage) {
                   for (let i = 0; i < notification.xr_speech_avs.deviceSettings.supportedLocales.length; i++) {
                     if (updatedLanguage === notification.xr_speech_avs.deviceSettings.supportedLocales[i].toString()) {
@@ -32959,7 +33177,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             appApi$a.launchResident(notification_url, loader$2).catch(err => {
               console.error("error while launching loader url in resident app", err);
             });
-            appApi$a.setVisibility(GLOBALS.selfClientName, false);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
             location.reload();
           }
         }
@@ -33433,11 +33651,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$h = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$e = thunderJS$1(CONFIG.thunderConfig);
   class CECApi {
     activate() {
       return new Promise(resolve => {
-        thunder$h.Controller.activate({
+        thunder$e.Controller.activate({
           callsign: 'org.rdk.HdmiCec_2'
         }).then(() => {
           resolve(true);
@@ -33449,7 +33667,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     deactivate() {
       return new Promise(resolve => {
-        thunder$h.Controller.deactivate({
+        thunder$e.Controller.deactivate({
           callsign: 'org.rdk.HdmiCec_2'
         }).then(() => {
           resolve(true);
@@ -33461,7 +33679,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getEnabled() {
       return new Promise(resolve => {
-        thunder$h.call('org.rdk.HdmiCec_2', 'getEnabled').then(result => {
+        thunder$e.call('org.rdk.HdmiCec_2', 'getEnabled').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('CEC Get Enabled', +JSON.stringify(err));
@@ -33474,7 +33692,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setEnabled() {
       return new Promise(resolve => {
-        thunder$h.call('org.rdk.HdmiCec_2', 'setEnabled', {
+        thunder$e.call('org.rdk.HdmiCec_2', 'setEnabled', {
           enabled: true
         }).then(result => {
           resolve(result);
@@ -33489,7 +33707,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getOSDName() {
       return new Promise(resolve => {
-        thunder$h.call('org.rdk.HdmiCec_2', 'getOSDName').then(result => {
+        thunder$e.call('org.rdk.HdmiCec_2', 'getOSDName').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('getOSDName' + JSON.stringify(err));
@@ -33502,7 +33720,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setOSDName(osdname) {
       return new Promise(resolve => {
-        thunder$h.call('org.rdk.HdmiCec_2', 'setOSDName', {
+        thunder$e.call('org.rdk.HdmiCec_2', 'setOSDName', {
           name: osdname
         }).then(result => {
           resolve(result);
@@ -33517,7 +33735,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     performOTP() {
       return new Promise(resolve => {
-        thunder$h.call('org.rdk.HdmiCec_2', 'performOTPAction').then(result => {
+        thunder$e.call('org.rdk.HdmiCec_2', 'performOTPAction').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('CEC Otp Error', err);
@@ -33530,7 +33748,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getActiveSourceStatus() {
       return new Promise((resolve, reject) => {
-        thunder$h.call('org.rdk.HdmiCec_2', 'getActiveSourceStatus').then(result => {
+        thunder$e.call('org.rdk.HdmiCec_2', 'getActiveSourceStatus').then(result => {
           resolve(result.status);
         }).catch(err => {
           console.error("CECApi HdmiCec_2 getActiveSourceStatus failed." + err);
@@ -34351,7 +34569,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     _focus() {
       this._setState('DeviceInformationScreen');
       this.appApi.getSerialNumber().then(result => {
-        this.tag("SerialNumber.Value").text.text = "".concat(result.serialNumber);
+        this.tag("SerialNumber.Value").text.text = "".concat(result);
       });
       if ("ResidentApp" === GLOBALS.selfClientName) {
         this.appApi.getSystemVersions().then(res => {
@@ -34360,7 +34578,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.error("error while getting the system versions");
         });
         this._network.isConnectedToInternet().then(result => {
-          if (result.connectedToInternet === true) {
+          if (result === true) {
             this.appApi.getLocation().then(result => {
               console.log("getLocation from device info " + JSON.stringify(result));
               let locationInfo = "";
@@ -34495,7 +34713,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * Class for Firmware screen.
    */
 
-  const thunder$g = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$d = thunderJS$1(CONFIG.thunderConfig);
   class FirmwareScreen$1 extends lng$1.Component {
     _onChanged() {
       this.widgets.menu.updateTopPanelText(Language$1.translate('Settings  Other Settings  Advanced Settings  Device  Firmware Update'));
@@ -34565,6 +34783,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
           },
           FirmwareUpdate: {
+            alpha: 0,
             RectangleDefault: {
               x: 110,
               y: 200,
@@ -34588,49 +34807,31 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       };
     }
-    _firstEnable() {
-      let state = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'DownLoad Complete', 'Validation Complete', 'Preparing to Reboot'];
-      thunder$g.Controller.activate({
-        callsign: "org.rdk.System"
-      }).then(res => {
-        thunder$g.on(callsign, "onFirmwareUpdateStateChange", notification => {
-          console.log("Tanjirou's notification : on Firmware update state changed notifcation = ".concat(JSON.stringify(notification)));
-          if (state[notification.firmwareUpdateStateChange] == "Downloading") {
-            this.downloadInterval = setInterval(() => {
-              console.log("Downloading...");
-              this.getDownloadPercent();
-            }, 1000);
-          } else if (state[notification.firmwareUpdateStateChange] != "Downloading" && this.downloadInterval) {
-            clearInterval(this.downloadInterval);
-            this.downloadInterval = null;
-          }
-        }, err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "pluginError", "Thunder Error while fetching onFirmwareUpdateStateChange Notification " + JSON.stringify(err), false, null);
-          console.error("error while fetching notification ie. ".concat(err));
-        });
-      }).catch(err => {
-        console.error("error while activating the system plugin");
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "pluginError", "Thunder Controller.activate System Error" + JSON.stringify(err), false, null);
-      });
-    }
     _unfocus() {
       if (this.downloadInterval) {
         clearInterval(this.downloadInterval);
         this.downloadInterval = null;
       }
     }
+    _init() {
+      this._appApi = new AppApi();
+    }
     _active() {
-      let state = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'DownLoad Complete', 'Validation Complete', 'Preparing to Reboot'];
-      this.onFirmwareUpdateStateChangeCB = thunder$g.on('org.rdk.System', 'onFirmwareUpdateStateChange', notification => {
-        this.tag('State.Title').text.text = Language$1.translate("Firmware State: ") + state[notification.firmwareUpdateStateChange];
+      this.onFirmwareUpdateStateChangeCB = thunder$d.on('org.rdk.System', 'onFirmwareUpdateStateChange', notification => {
+        this.tag('State.Title').text.text = Language$1.translate("Firmware State: ") + FirmwareScreen$1.STATES[notification.firmwareUpdateStateChange];
         console.log('onFirmwareUpdateStateChange:' + JSON.stringify(notification));
-        if (state[notification.firmwareUpdateStateChange] === "Downloading") {
+        if (FirmwareScreen$1.STATES[notification.firmwareUpdateStateChange] === "Downloading") {
+          this.showUpdateButton(notification.firmwareUpdateStateChange);
           this.downloadInterval = setInterval(() => {
             console.log("Downloading...");
             this.getDownloadPercent();
           }, 1000);
-        } else if (state[notification.firmwareUpdateStateChange] != "Downloading") {
+        } else if (notification.firmwareUpdateStateChange > 3) {
+          this.showUpdateButton(notification.firmwareUpdateStateChange);
+          this.getDownloadFirmwareInfo();
+        } else if (FirmwareScreen$1.STATES[notification.firmwareUpdateStateChange] != "Downloading") {
           this.tag('DownloadedPercent.Title').visible = false;
+          this.showUpdateButton(notification.firmwareUpdateStateChange);
           if (this.downloadInterval) {
             console.log("");
             clearInterval(this.downloadInterval);
@@ -34639,12 +34840,23 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       });
       // TODO: This need to be in _init() as it should be system wide.
-      this.onFirmwareUpdateInfoReceivedCB = thunder$g.on('org.rdk.System', 'onFirmwareUpdateInfoReceived', params => {
+      this.onFirmwareUpdateInfoReceivedCB = thunder$d.on('org.rdk.System', 'onFirmwareUpdateInfoReceived', params => {
+        console.log("onFirmwareUpdateInfoReceived", JSON.stringify(params));
         if (params.success) {
-          console.log("onFirmwareUpdateInfoReceived: ", JSON.stringify(params));
           if (params.updateAvailable) {
             switch (params.updateAvailableEnum) {
-                        }
+              case 0:
+                // A new firmware version is available.
+                this.showUpdateButton(params.updateAvailable);
+                break;
+              case 1: // The firmware version is at the current version.
+              case 2: // XCONF did not return a firmware version (timeout or other XCONF error).
+              case 3:
+                // The device is configured not to update the firmware (swupdate.conf exists on the device).
+                this.tag("FirmwareUpdate").alpha = 0;
+                this._setState('Idle');
+                break;
+            }
           }
         }
       });
@@ -34654,36 +34866,41 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     showDownloadPercentage() {
       this.downloadInterval = setInterval(() => {
-        console.log("showDownloadPercentage Downloading...");
         this.getDownloadPercent();
       }, 1000);
+    }
+    showUpdateButton(state) {
+      if (state > 3 || state === 2) {
+        this.tag("FirmwareUpdate").alpha = 0;
+        this._setState('Idle');
+      } else {
+        this.tag("FirmwareUpdate").alpha = 1;
+        this._setState('FirmwareUpdate');
+      }
     }
     _disable() {
       if (this.onFirmwareUpdateStateChangeCB) this.onFirmwareUpdateStateChangeCB.dispose();
     }
     async _focus() {
       this.downloadInterval = null;
-      this._appApi = new AppApi();
-      const downloadState = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'DownLoad Complete', 'Validation Complete', 'Preparing to Reboot'];
       await this._appApi.getFirmwareUpdateState().then(res => {
         if (res.success) {
           console.log("getFirmwareUpdateState from firmware screen " + JSON.stringify(res));
-          this.tag('State.Title').text.text = Language$1.translate("Firmware State: ") + downloadState[res.firmwareUpdateState];
+          this.tag('State.Title').text.text = Language$1.translate("Firmware State: ") + FirmwareScreen$1.STATES[res.firmwareUpdateState];
+          this.showUpdateButton(res.firmwareUpdateState);
           if (res.firmwareUpdateState === "Downloading") {
             this.showDownloadPercentage();
           }
         }
       });
       this._appApi.getDownloadFirmwareInfo().then(res => {
-        console.log("getDownloadFirmwareInfo from firmware screen " + JSON.stringify(res));
+        console.log("getDownloadFirmwareInfo : ".concat(JSON.stringify(res)));
         this.tag('Version.Title').text.text = Language$1.translate("Firmware Versions: ") + res.currentFWVersion;
+        this.tag('DownloadedVersion.Title').text.text = Language$1.translate('Downloaded Firmware Version: ') + "".concat(res.downloadedFWVersion ? res.downloadedFWVersion : 'NA');
       });
-      this._setState('FirmwareUpdate');
     }
     getDownloadPercent() {
-      this._appApi = new AppApi();
       this._appApi.getFirmwareDownloadPercent().then(res => {
-        console.log("getFirmwareDownloadPercent : ".concat(JSON.stringify(res)));
         if (res.downloadPercent < 0) {
           this.tag('DownloadedPercent.Title').visible = false;
           this.tag('DownloadedPercent.Title').text.text = "";
@@ -34691,9 +34908,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.tag('DownloadedPercent.Title').visible = true;
           this.tag('DownloadedPercent.Title').text.text = Language$1.translate("Download Progress: ") + res.downloadPercent + "%";
           if (this.downloadInterval === null) {
-            this.downloadInterval = setInterval(() => {
-              this.getDownloadPercent();
-            }, 1000);
+            this.showDownloadPercentage();
           }
         }
       }).catch(err => {
@@ -34701,11 +34916,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     }
     getDownloadFirmwareInfo() {
-      this._appApi = new AppApi();
       this._appApi.updateFirmware().then(res => {
         this._appApi.getDownloadFirmwareInfo().then(result => {
-          console.log("getDownloadFirmwareInfo : ".concat(JSON.stringify(result.downloadFWVersion)));
-          this.tag('DownloadedVersion.Title').text.text = Language$1.translate('Downloaded Firmware Version: ') + "".concat(result.downloadFWVersion ? result.downloadFWVersion : 'NA');
+          console.log("getDownloadFirmwareInfo : ".concat(JSON.stringify(result.downloadedFWVersion)));
+          this.tag('DownloadedVersion.Title').text.text = Language$1.translate('Downloaded Firmware Version: ') + "".concat(result.downloadedFWVersion ? result.downloadedFWVersion : "");
+          this.tag('Version.Title').text.text = Language$1.translate("Firmware Versions: ") + result.currentFWVersion;
         }).catch(err => {
           console.error(err);
         });
@@ -34724,9 +34939,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.getDownloadFirmwareInfo();
           this.getDownloadPercent();
         }
+      }, class Idle extends this {
+        //
       }];
     }
   }
+  FirmwareScreen$1.STATES = ['Uninitialized', 'Requesting', 'Downloading', 'Failed', 'Download Complete', 'Validation Complete', 'Preparing to Reboot'];
 
   /**
    * If not stated otherwise in this file or this component's LICENSE
@@ -35984,7 +36202,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * limitations under the License.
    **/
   var appApi$7 = new AppApi();
-  var thunder$f = thunderJS$1(CONFIG.thunderConfig);
+  var thunder$c = thunderJS$1(CONFIG.thunderConfig);
   class SreenSaverScreen extends lng$1.Component {
     _onChanged() {
       this.widgets.menu.updateTopPanelText(Language$1.translate('Settings  Other Settings  Screen Saver'));
@@ -36106,16 +36324,16 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setTimerValue(time) {
       if (time === "Off" || time === undefined || time === null) {
-        appApi$7.enabledisableinactivityReporting(false).then(resp => console.log(resp));
+        rdkShellApisInstance.enableInactivityReporting(false).then(resp => console.log(resp));
         Storage$1.remove('ScreenSaverTimeoutInterval');
       } else {
         // 10
-        appApi$7.enabledisableinactivityReporting(true).then(() => {
-          appApi$7.setInactivityInterval(parseInt(time)).then(res => {
+        rdkShellApisInstance.enableInactivityReporting(true).then(() => {
+          rdkShellApisInstance.setInactivityInterval(parseInt(time)).then(res => {
             console.log("setinactivityres", res);
             Storage$1.set('ScreenSaverTimeoutInterval', time);
             console.log("successfully set the timer to ".concat(time, " minutes"));
-            thunder$f.on('org.rdk.RDKShell', 'onUserInactivity', notification => {
+            thunder$c.on('org.rdk.RDKShell', 'onUserInactivity', notification => {
               console.log("UserInactivityStatusNotification: ", JSON.stringify(notification));
               appApi$7.getAvCodeStatus().then(result => {
                 console.log("Avdecoder", result.avDecoderStatus);
@@ -37622,7 +37840,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$e = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$b = thunderJS$1(CONFIG.thunderConfig);
 
   /**
    * Class for Resolution Screen.
@@ -37683,11 +37901,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }]
       });
-      thunder$e.on('org.rdk.DisplaySettings', 'resolutionPreChange', notification => {
+      thunder$b.on('org.rdk.DisplaySettings', 'resolutionPreChange', notification => {
         console.log(new Date().toISOString() + " ResolutionScreen got resolutionPreChange");
         Storage$1.set("ResolutionChangeInProgress", true);
       });
-      thunder$e.on('org.rdk.DisplaySettings', 'resolutionChanged', notification => {
+      thunder$b.on('org.rdk.DisplaySettings', 'resolutionChanged', notification => {
         console.log(new Date().toISOString() + " ResolutionScreen got resolutionChanged");
         const items = this.tag('List').items;
         items.forEach(element => {
@@ -39741,7 +39959,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             let notification_url = location.origin + path + url;
             console.log(notification_url);
             appApi$4.launchResident(notification_url, loader$1).catch(err => {});
-            appApi$4.setVisibility(GLOBALS.selfClientName, false);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
             location.reload();
           }
         }
@@ -40862,7 +41080,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       for (var r = 1; r < arguments.length; r++) {
           var t = null != arguments[r] ? arguments[r] : {};
           r % 2 ? ownKeys(Object(t), !0).forEach((function(r) {
-              _defineProperty$1(e, r, t[r]);
+              _defineProperty(e, r, t[r]);
           })) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach((function(r) {
               Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
           }));
@@ -40870,8 +41088,8 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       return e;
   }
 
-  function _defineProperty$1(obj, key, value) {
-      key = _toPropertyKey$1(key);
+  function _defineProperty(obj, key, value) {
+      key = _toPropertyKey(key);
       if (key in obj) {
           Object.defineProperty(obj, key, {
               value: value,
@@ -40885,12 +41103,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       return obj;
   }
 
-  function _toPropertyKey$1(arg) {
-      var key = _toPrimitive$1(arg, "string");
+  function _toPropertyKey(arg) {
+      var key = _toPrimitive(arg, "string");
       return typeof key === "symbol" ? key : String(key);
   }
 
-  function _toPrimitive$1(input, hint) {
+  function _toPrimitive(input, hint) {
       if (typeof input !== "object" || input === null) return input;
       var prim = input[Symbol.toPrimitive];
       if (prim !== undefined) {
@@ -46476,11 +46694,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * limitations under the License.
    **/
   let platform = null;
-  let thunder$d = null;
+  let thunder$a = null;
   function thunderJS() {
-    if (thunder$d) return thunder$d;
-    thunder$d = thunderJS$1(CONFIG.thunderConfig);
-    return thunder$d;
+    if (thunder$a) return thunder$a;
+    thunder$a = thunderJS$1(CONFIG.thunderConfig);
+    return thunder$a;
   }
   async function registerListener(plugin, eventname, cb) {
     return await LISA.get().thunder.on(plugin, eventname, notification => {
@@ -46698,7 +46916,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               return false;
             } else if (result.success) {
               if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
-                thunder$d.call('org.rdk.RDKShell', 'setVisibility', {
+                thunder$a.call('org.rdk.RDKShell', 'setVisibility', {
                   "client": GLOBALS.selfClientName,
                   "visible": false
                 });
@@ -46709,7 +46927,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     } else if (result.success) {
       if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
-        thunder$d.call('org.rdk.RDKShell', 'setVisibility', {
+        thunder$a.call('org.rdk.RDKShell', 'setVisibility', {
           "client": GLOBALS.selfClientName,
           "visible": false
         });
@@ -49155,7 +49373,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * limitations under the License.
    **/
   const dtvApi$3 = new DTVApi();
-  const thunder$c = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$9 = thunderJS$1(CONFIG.thunderConfig);
   const systemcCallsign = "DTV";
 
   /**
@@ -49575,7 +49793,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       // console.log(this.searchtypeList);
     }
     _firstActive() {
-      thunder$c.on(systemcCallsign, "searchstatus", notification => {
+      thunder$9.on(systemcCallsign, "searchstatus", notification => {
         console.log("SearchStatus Notification: ", JSON.stringify(notification));
         if (notification.finished) {
           console.log("notification.finished: ", notification.finished);
@@ -51537,7 +51755,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  var thunder$b = thunderJS$1(CONFIG.thunderConfig);
+  thunderJS$1(CONFIG.thunderConfig);
   class TvOverlayScreen extends lng$1.Component {
     set params(args) {
       this._type = args.type;
@@ -51621,13 +51839,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       console.log("currentApp: ", GLOBALS.topmostApp);
       setTimeout(() => {
         if (GLOBALS.topmostApp !== GLOBALS.selfClientName) {
-          this.appApi.setVisibility(GLOBALS.selfClientName, false);
-          thunder$b.call("org.rdk.RDKShell", "moveToFront", {
-            client: GLOBALS.topmostApp
-          }).then(() => {
-            thunder$b.call("org.rdk.RDKShell", "setFocus", {
-              client: GLOBALS.topmostApp
-            }).catch(err => {
+          rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
+          rdkShellApisInstance.moveToFront(GLOBALS.topmostApp).then(() => {
+            rdkShellApisInstance.setFocus(GLOBALS.topmostApp).catch(err => {
               console.log("Error", err);
               Metrics$2.error(Metrics$2.ErrorType.OTHER, 'pluginError', "Thunder RDKShell setfocus error ".concat(JSON.stringify(err)), false, null);
             });
@@ -52857,21 +53071,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log("timeout triggered hiding splash image");
           this.tag("SplashImage").src = "";
           this.tag("SplashImage").visible = false;
-          this.moveApptoFront(callsign);
+          rdkShellApisInstance.moveToFront(callsign);
           this.firstFrameListener.dispose(); //dispose the event listener incase event did not trigger till 30s
         }, 30000);
       }
-    }
-    moveApptoFront(callsign) {
-      //moving the launched app to front.
-      console.log("moveToFront: ", callsign, "from applauncher");
-      this._thunder.call("org.rdk.RDKShell", "moveToFront", {
-        "client": callsign,
-        "callsign": callsign
-      }).catch(err => {
-        console.error("failed to moveToFront : ", callsign, " ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front");
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder RDKShell failed to moveToFront" + JSON.stringify(err), false, null);
-      });
     }
     _firstEnable() {
       console.log("AppLauncherScreen is enabled for firstTime");
@@ -52879,7 +53082,6 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         "Netflix": 'images/apps/App_Netflix_Splash.png'
       }; //mapping between callsigns and splash images
       this._thunder = thunderJS$1(CONFIG.thunderConfig);
-      this.appApi = new AppApi();
     }
     _focus() {
       console.log("AppLauncherScreen is focused");
@@ -52888,15 +53090,14 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       console.log("AppLauncherScreen is in focus, returning focus to corresponding app");
       if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
         //if appLauncher screen is in focus while on residentApp
-        this.appApi.zorder(GLOBALS.selfClientName);
-        this.appApi.setFocus(GLOBALS.selfClientName);
-        this.appApi.visible(GLOBALS.selfClientName, true);
+        rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+        rdkShellApisInstance.setFocus(GLOBALS.selfClientName);
+        rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
         Router.navigate(Storage$1.get("lastVisitedRoute"));
       } else {
-        //when appLauncher screen is in focus while on other apps
-        this.appApi.zorder(GLOBALS.topmostApp);
-        this.appApi.setFocus(GLOBALS.topmostApp);
-        this.appApi.visible(GLOBALS.topmostApp, true);
+        rdkShellApisInstance.moveToFront(GLOBALS.topmostApp);
+        rdkShellApisInstance.setFocus(GLOBALS.topmostApp);
+        rdkShellApisInstance.setVisibility(GLOBALS.topmostApp, true);
       }
     }
   }
@@ -52919,7 +53120,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  var thunder$a = thunderJS$1(CONFIG.thunderConfig);
+  var thunder$8 = thunderJS$1(CONFIG.thunderConfig);
   class CodeScreen extends lng$1.Component {
     static _template() {
       return {
@@ -53000,14 +53201,14 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     _focus() {
       if (AlexaApi.get().checkAlexaAuthStatus() !== "AlexaUserDenied") {
-        thunder$a.Controller.activate({
+        thunder$8.Controller.activate({
           callsign: "org.rdk.VoiceControl"
         }).then(res => {
           if (Storage$1.get("alexaOTPReset")) {
             AlexaApi.get().resetAVSCredentials();
             Storage$1.remove("alexaOTPReset");
           }
-          thunder$a.on("org.rdk.VoiceControl", 'onServerMessage', notification => {
+          thunder$8.on("org.rdk.VoiceControl", 'onServerMessage', notification => {
             console.log("VoiceControl.onServerMessage Notification: ", notification);
             this.VoiceControlData = notification;
             if (notification.xr_speech_avs.url != undefined) {
@@ -53492,7 +53693,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  var thunder$9 = thunderJS$1(CONFIG.thunderConfig);
+  thunderJS$1(CONFIG.thunderConfig);
   class FailureScreen extends lng$1.Component {
     static _template() {
       return {
@@ -53583,16 +53784,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.log("avs credentials reseted");
             });
             console.log("Current app: " + GLOBALS.topmostApp + ", moving the app to front");
-            this.appApi.setVisibility(GLOBALS.selfClientName, false);
-            thunder$9.call("org.rdk.RDKShell", "moveToFront", {
-              client: GLOBALS.topmostApp
-            }).then(() => {
-              thunder$9.call("org.rdk.RDKShell", "setFocus", {
-                client: GLOBALS.topmostApp
-              }).catch(err => {
-                console.log("Error", err);
-                Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder RDKshell set focus error" + JSON.stringify(err), false, null);
-              });
+            rdkShellApisInstance.moveToFront(GLOBALS.topmostApp);
+            rdkShellApisInstance.setFocus(GLOBALS.topmostApp).catch(err => {
+              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder RDKshell set focus error" + JSON.stringify(err), false, null);
             });
           } else {
             AlexaApi.get().resetAVSCredentials().then(async () => {
@@ -55072,11 +55266,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$8 = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$7 = thunderJS$1(CONFIG.thunderConfig);
   function keyIntercept() {
     let clientName = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : GLOBALS.selfClientName;
     return new Promise((resolve, reject) => {
-      thunder$8.call('org.rdk.RDKShell', 'addKeyIntercepts', {
+      thunder$7.call('org.rdk.RDKShell', 'addKeyIntercepts', {
         "intercepts": [{
           "client": clientName,
           "keys": [{
@@ -55130,33 +55324,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     });
   }
 
-  function _defineProperty(e, r, t) {
-    return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-      value: t,
-      enumerable: !0,
-      configurable: !0,
-      writable: !0
-    }) : e[r] = t, e;
-  }
-  function _toPrimitive(t, r) {
-    if ("object" != typeof t || !t) return t;
-    var e = t[Symbol.toPrimitive];
-    if (void 0 !== e) {
-      var i = e.call(t, r || "default");
-      if ("object" != typeof i) return i;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return ("string" === r ? String : Number)(t);
-  }
-  function _toPropertyKey(t) {
-    var i = _toPrimitive(t, "string");
-    return "symbol" == typeof i ? i : i + "";
-  }
-
   class Volume extends lng$1.Component {
     constructor() {
       super(...arguments);
-      _defineProperty(this, "setVolume", async val => {
+      _defineProperty$1(this, "setVolume", async val => {
         let audioport = await this.getAudioPorts();
         for (let i = 0; i < audioport.length; i++) {
           if (Storage$1.get("deviceType") == "tv" && audioport[i].startsWith("SPEAKER") || Storage$1.get("deviceType") != "tv" && audioport[i].startsWith("HDMI")) {
@@ -55165,7 +55336,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
         return true;
       });
-      _defineProperty(this, "setMute", async val => {
+      _defineProperty$1(this, "setMute", async val => {
         let audioport = await this.getAudioPorts();
         for (let i = 0; i < audioport.length; i++) {
           if (Storage$1.get("deviceType") == "tv" && audioport[i].startsWith("SPEAKER") || Storage$1.get("deviceType") != "tv" && audioport[i].startsWith("HDMI")) {
@@ -55174,7 +55345,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
         return true;
       });
-      _defineProperty(this, "getMuteStatus", async () => {
+      _defineProperty$1(this, "getMuteStatus", async () => {
         let audioport = await this.getAudioPorts();
         for (let i = 0; i < audioport.length; i++) {
           if (Storage$1.get("deviceType") == "tv" && audioport[i].startsWith("SPEAKER") || Storage$1.get("deviceType") != "tv" && audioport[i].startsWith("HDMI")) {
@@ -55861,7 +56032,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * See the License for the specific language governing permissions and
    * limitations under the License.
    **/
-  const thunder$7 = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$6 = thunderJS$1(CONFIG.thunderConfig);
 
   /**
    * Class for Resolution Screen.
@@ -55912,11 +56083,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }]
       });
-      thunder$7.on('org.rdk.DisplaySettings', 'resolutionPreChange', () => {
+      thunder$6.on('org.rdk.DisplaySettings', 'resolutionPreChange', () => {
         console.log(new Date().toISOString() + " ResolutionOverlay got resolutionPreChange");
         Storage$1.set("ResolutionChangeInProgress", true);
       });
-      thunder$7.on('org.rdk.DisplaySettings', 'resolutionChanged', notification => {
+      thunder$6.on('org.rdk.DisplaySettings', 'resolutionChanged', notification => {
         console.log(new Date().toISOString() + " ResolutionOverlay got resolutionChanged");
         const items = this.tag('List').items;
         items.forEach(element => {
@@ -59498,7 +59669,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * limitations under the License.
    **/
   const dtvApi$1 = new DTVApi();
-  const thunder$6 = thunderJS$1(CONFIG.thunderConfig);
+  const thunder$5 = thunderJS$1(CONFIG.thunderConfig);
 
   /**
    * Class for DVB Scan screen.
@@ -59906,7 +60077,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       // console.log(this.searchtypeList);
     }
     _firstActive() {
-      thunder$6.on("DTV", "searchstatus", notification => {
+      thunder$5.on("DTV", "searchstatus", notification => {
         console.log("SearchStatus Notification: ", JSON.stringify(notification));
         if (notification.finished) {
           console.log("notification.finished: ", notification.finished);
@@ -61036,7 +61207,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
    * limitations under the License.
    **/
   const appApi$2 = new AppApi();
-  const thunder$5 = thunderJS$1(CONFIG.thunderConfig);
+  thunderJS$1(CONFIG.thunderConfig);
   const loader = 'Loader';
   class LanguageScreen extends lng$1.Component {
     static _template() {
@@ -61062,7 +61233,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       };
     }
-    _init() {
+    _active() {
       this._Languages = this.tag('LanguageScreenContents.Languages');
       this._Languages.h = availableLanguages.length * 90;
       this._Languages.tag('List').h = availableLanguages.length * 90;
@@ -61075,16 +61246,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           item: item
         };
       });
-      appApi$2.deactivateResidentApp(loader);
-      appApi$2.setVisibility(GLOBALS.selfClientName, true);
-      thunder$5.call('org.rdk.RDKShell', 'moveToFront', {
-        client: GLOBALS.selfClientName
-      }).then(() => {
-        console.log('LanguageScreenOverlay: ResidentApp moveToFront Success');
+      rdkShellApisInstance.destroy(loader).catch(err => {
+        console.log("LanguageScreenOverlay: Error destroy loader: " + JSON.stringify(err));
       });
-      thunder$5.call('org.rdk.RDKShell', 'setFocus', {
-        client: GLOBALS.selfClientName
-      }).then(() => {
+      rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
+      rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+      rdkShellApisInstance.setFocus(GLOBALS.selfClientName).then(() => {
         console.log('LanguageScreenOverlay: ResidentApp moveToFront Success');
       }).catch(err => {
         console.log('LanguageScreenOverlay: Error', err);
@@ -61123,7 +61290,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             appApi$2.launchResident(notification_url, loader).catch(err => {
               console.log("Error launchResident: " + JSON.stringify(err));
             });
-            appApi$2.setVisibility(GLOBALS.selfClientName, false);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
             location.reload();
           }
         }
@@ -61786,7 +61953,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     _focus() {
       this._setState('DeviceInformationScreen');
       this.appApi.getSerialNumber().then(result => {
-        this.tag("SerialNumber.Value").text.text = "".concat(result.serialNumber);
+        this.tag("SerialNumber.Value").text.text = "".concat(result);
       });
       if ("ResidentApp" === GLOBALS.selfClientName) {
         this.appApi.getSystemVersions().then(res => {
@@ -61795,7 +61962,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.error("error while getting the system versions" + JSON.stringify(err));
         });
         this._network.isConnectedToInternet().then(result => {
-          if (result.connectedToInternet === true) {
+          if (result === true) {
             this.appApi.getLocation().then(result => {
               console.log("getLocation from device info " + JSON.stringify(result));
               let locationInfo = "";
@@ -64143,8 +64310,8 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       } else {
         Router.focusPage();
-        this.appApi.visible(GLOBALS.selfClientName, false);
-        this.appApi.setFocus(GLOBALS.topmostApp);
+        rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
+        rdkShellApisInstance.setFocus(GLOBALS.topmostApp);
       }
     }
     _handleLeft() {
@@ -64551,12 +64718,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       this.close();
     }
     _handleBack() {
-      let self = this;
       if (GLOBALS.topmostApp !== GLOBALS.selfClientName) {
         // if a non-resident app is on focus
-        self.appApi.zorder(GLOBALS.topmostApp);
-        self.appApi.setFocus(GLOBALS.topmostApp);
-        self.appApi.setVisibility(GLOBALS.topmostApp, true);
+        rdkShellApisInstance.moveToFront(GLOBALS.topmostApp);
+        rdkShellApisInstance.setFocus(GLOBALS.topmostApp);
+        rdkShellApisInstance.setVisibility(GLOBALS.topmostApp, true);
       }
       Router.focusPage();
     }
@@ -64987,8 +65153,15 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       this.tag('Menu').updateTimeZone(timezone);
     }
     _captureKey(key) {
-      let self = this;
       console.log("Got keycode : " + JSON.stringify(key.keyCode));
+      console.log("powerState ===>", GLOBALS.powerState);
+      if (GLOBALS.powerState !== "ON") {
+        appApi.setPowerState("ON").then(res => {
+          res.success ? console.log("successfully set the power state to ON from ", GLOBALS.powerState) : console.log("Failure while turning ON the device");
+        });
+        return true;
+      }
+      let self = this;
       this.$hideImage(0);
       if (key.keyCode == keyMap.Home && !Router.isNavigating()) {
         if (GLOBALS.topmostApp.includes("dac.native")) {
@@ -65006,14 +65179,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             Router.navigate("tv-overlay/inputs", false);
           }
           // appApi.setVisibility('ResidentApp', true);
-          thunder.call('org.rdk.RDKShell', 'moveToFront', {
-            client: GLOBALS.selfClientName
-          }).then(() => {
-            appApi.setVisibility(GLOBALS.selfClientName, true); //#requiredChange
+          rdkShellApisInstance.moveToFront(GLOBALS.selfClientName).then(() => {
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             console.log('App: ResidentApp moveToFront Success');
-            thunder.call("org.rdk.RDKShell", "setFocus", {
-              client: GLOBALS.selfClientName
-            }).then(() => {
+            rdkShellApisInstance.setFocus(GLOBALS.selfClientName).then(() => {
               console.log("App: residentApp setFocus Success");
             }).catch(err => {
               console.log("App: Error", err);
@@ -65035,15 +65204,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           } else {
             Router.navigate("tv-overlay/settings", false);
           }
-          // appApi.setVisibility('ResidentApp', true);
-          thunder.call('org.rdk.RDKShell', 'moveToFront', {
-            client: GLOBALS.selfClientName
-          }).then(() => {
-            appApi.setVisibility(GLOBALS.selfClientName, true); //#requiredChange
+          rdkShellApisInstance.moveToFront(GLOBALS.selfClientName).then(() => {
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             console.log('App: ResidentApp moveToFront Success');
-            thunder.call("org.rdk.RDKShell", "setFocus", {
-              client: GLOBALS.selfClientName
-            }).then(() => {
+            rdkShellApisInstance.setFocus(GLOBALS.selfClientName).then(() => {
               console.log("App: Resident App setFocus Success");
             }).catch(err => {
               console.log("App: Error", err);
@@ -65082,21 +65246,21 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               //currently focused on settings overlay, so hide it
               Router.focusPage();
               let currentApp = GLOBALS.topmostApp;
-              appApi.zorder(currentApp);
-              appApi.setFocus(currentApp);
-              appApi.setVisibility(currentApp, true);
+              rdkShellApisInstance.moveToFront(currentApp);
+              rdkShellApisInstance.setFocus(currentApp);
+              rdkShellApisInstance.setVisibility(currentApp, true);
             } else {
               //launch the settings overlay
-              appApi.zorder(GLOBALS.selfClientName);
-              appApi.setFocus(GLOBALS.selfClientName);
-              appApi.setVisibility(GLOBALS.selfClientName, true);
+              rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+              rdkShellApisInstance.setFocus(GLOBALS.selfClientName);
+              rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
               Router.focusWidget('SettingsOverlay');
             }
           } else {
             //if on some other route while on an application, route to applauncher before launching the settings overlay
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.setFocus(GLOBALS.selfClientName);
-            appApi.setVisibility(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setFocus(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             Router.navigate("applauncher");
             Router.focusWidget('SettingsOverlay');
           }
@@ -65152,21 +65316,21 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             if (Router.getActiveWidget() && Router.getActiveWidget().__ref === "AppCarousel") {
               //currently focused on settings overlay, so hide it
               Router.focusPage();
-              appApi.zorder(GLOBALS.topmostApp);
-              appApi.setFocus(GLOBALS.topmostApp);
-              appApi.setVisibility(GLOBALS.topmostApp, true);
+              rdkShellApisInstance.moveToFront(GLOBALS.topmostApp);
+              rdkShellApisInstance.setFocus(GLOBALS.topmostApp);
+              rdkShellApisInstance.setVisibility(GLOBALS.topmostApp, true);
             } else {
               //launch the settings overlay
-              appApi.zorder(GLOBALS.selfClientName);
-              appApi.setFocus(GLOBALS.selfClientName);
-              appApi.setVisibility(GLOBALS.selfClientName, true);
+              rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+              rdkShellApisInstance.setFocus(GLOBALS.selfClientName);
+              rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
               Router.focusWidget('AppCarousel');
             }
           } else {
             //if on some other route while on an application, route to applauncher before launching the settings overlay
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.setFocus(GLOBALS.selfClientName);
-            appApi.setVisibility(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setFocus(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             Router.navigate("applauncher");
             Router.focusWidget('AppCarousel');
           }
@@ -65210,13 +65374,13 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log("muting on some app");
           if (Router.getActiveHash() === "applauncher") {
             console.log("muting on some app while route is app launcher");
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.visible(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             this.tag("Volume").onVolumeMute();
           } else {
             console.log("muting on some app while route is NOT app launcher");
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.visible(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             Router.navigate("applauncher");
             this.tag("Volume").onVolumeMute();
           }
@@ -65229,13 +65393,13 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log("muting on some app");
           if (Router.getActiveHash() === "applauncher") {
             console.log("muting on some app while route is app launcher");
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.visible(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             this.tag("Volume").onVolumeKeyUp();
           } else {
             console.log("muting on some app while route is NOT app launcher");
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.visible(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             Router.navigate("applauncher");
             this.tag("Volume").onVolumeKeyUp();
           }
@@ -65248,24 +65412,21 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log("muting on some app");
           if (Router.getActiveHash() === "applauncher") {
             console.log("muting on some app while route is app launcher");
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.visible(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             this.tag("Volume").onVolumeKeyDown();
           } else {
             console.log("muting on some app while route is NOT app launcher");
-            appApi.zorder(GLOBALS.selfClientName);
-            appApi.visible(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
             Router.navigate("applauncher");
             this.tag("Volume").onVolumeKeyDown();
           }
         }
         return true;
+      } else {
+        return false;
       }
-      return false;
-    }
-    _moveToFront() {
-      appApi.setVisibility(GLOBALS.selfClientName, true);
-      appApi.zorder(GLOBALS.selfClientName);
     }
     AvDecodernotificationcall() {
       thunder.on('org.rdk.DeviceDiagnostics', 'onAVDecoderStatusChanged', notification => {
@@ -65278,8 +65439,8 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           // check if result has value property and if it is not undefined^M
           if (result && result.value && result.value !== undefined && result.value !== "Off") {
             console.log("App PersistentStoreApi screensaver timer value is: " + result.value);
-            appApi.enabledisableinactivityReporting(true).then(() => {
-              appApi.setInactivityInterval(result.value).then(() => {
+            rdkShellApisInstance.enableInactivityReporting(true).then(() => {
+              rdkShellApisInstance.setInactivityInterval(result.value).then(() => {
                 this.userInactivity = thunder.on('org.rdk.RDKShell', 'onUserInactivity', notification => {
                   console.log("UserInactivityStatusNotification: ", JSON.stringify(notification));
                   appApi.getAvCodeStatus().then(result => {
@@ -65293,13 +65454,13 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             });
           } else {
             console.warn("App PersistentStoreApi screensaver timer value is not set or is Off.");
-            appApi.enabledisableinactivityReporting(false).then(() => {
+            rdkShellApisInstance.enableInactivityReporting(false).then(() => {
               this.userInactivity.dispose();
             });
           }
         }).catch(err => {
           console.error("App PersistentStoreApi getValue error: " + JSON.stringify(err));
-          appApi.enabledisableinactivityReporting(false).then(() => {
+          rdkShellApisInstance.enableInactivityReporting(false).then(() => {
             this.userInactivity.dispose();
           });
         });
@@ -65329,6 +65490,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         "Amazon": "n:2",
         "Prime": "n:2"
       };
+      appApi.getPowerState().then(res => {
+        GLOBALS.powerState = res.success ? res.powerState : "ON";
+      });
       keyIntercept(GLOBALS.selfClientName).catch(err => {
         console.error("App _init keyIntercept err:", JSON.stringify(err));
       });
@@ -65550,7 +65714,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         if (data.launchType === "activate" || data.launchType === "resume") {
           // Change (Tracked TopMost) UI's visibility to false only for other apps.
           if (data.client != GLOBALS.selfClientName && (GLOBALS.topmostApp === "ResidentApp" || GLOBALS.topmostApp === GLOBALS.selfClientName)) {
-            appApi.setVisibility(GLOBALS.selfClientName, false);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
           }
           if ((GLOBALS.topmostApp != "ResidentApp" || GLOBALS.topmostApp != GLOBALS.selfClientName) && GLOBALS.topmostApp != data.client) {
             appApi.suspendPremiumApp(GLOBALS.topmostApp);
@@ -65739,7 +65903,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               }
             });
           } else {
-            appApi.setFocus(notification.callsign); //required in case app launch happens using curl command.
+            rdkShellApisInstance.setFocus(notification.callsign); //required in case app launch happens using curl command.
           }
         }
       });
@@ -65896,6 +66060,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     _firstEnable() {
       thunder.on("org.rdk.System", "onSystemPowerStateChanged", notification => {
         console.log(new Date().toISOString() + " onSystemPowerStateChanged Notification: ", notification);
+        appApi.getPowerState().then(res => {
+          GLOBALS.powerState = res.success ? res.powerState : notification.powerState;
+        }).catch(e => GLOBALS.powerState = notification.powerState);
         if (notification.powerState !== "ON" && notification.currentPowerState === "ON") {
           console.log("onSystemPowerStateChanged Notification: power state was changed from ON to " + notification.powerState);
 
@@ -65922,8 +66089,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       } else {
         FireBoltApi.get().localization.language().then(lang => {
           if (lang) {
-            FireBoltApi.get().localization.language(lang).then(res => console.log("language ".concat(lang, " set succesfully")));
-            localStorage.setItem('Language', lang);
+            FireBoltApi.get().localization.language(lang).then("language ".concat(lang, " set succesfully"));
           }
         });
       }
@@ -66064,13 +66230,13 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (AlexaApi.get().checkAlexaAuthStatus() != "AlexaUserDenied" && notification.xr_speech_avs.state) {
             if (notification.xr_speech_avs.state.guiAPL === "ACTIVATED") {
               AlexaApi.get().displaySmartScreenOverlay();
-              appApi.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
+              rdkShellApisInstance.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
             }
             if (notification.xr_speech_avs.state.dialogUX === "idle" && notification.xr_speech_avs.state.audio === "stopped") {
               console.log("App current AlexaAudioplayerActive state:" + AlexaAudioplayerActive);
               if (AlexaAudioplayerActive && notification.xr_speech_avs.state.guiManager === "DEACTIVATED" || !AlexaAudioplayerActive) {
                 AlexaAudioplayerActive = false;
-                appApi.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
+                rdkShellApisInstance.setFocus(GLOBALS.topmostApp === "" ? GLOBALS.selfClientName : GLOBALS.topmostApp);
               }
             }
             if (notification.xr_speech_avs.state.dialogUX === "idle" && notification.xr_speech_avs.state.audio === "playing") {
@@ -66392,17 +66558,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         case "Netflix":
           appApi.suspendPremiumApp("Netflix").then(res => {
             Router.navigate(Storage$1.get("lastVisitedRoute"));
-            thunder.call("org.rdk.RDKShell", "setFocus", {
-              client: GLOBALS.selfClientName
-            });
-            thunder.call("org.rdk.RDKShell", "setVisibility", {
-              client: GLOBALS.selfClientName,
-              visible: true
-            });
-            thunder.call("org.rdk.RDKShell", "moveToFront", {
-              client: GLOBALS.selfClientName,
-              callsign: GLOBALS.selfClientName
-            });
+            rdkShellApisInstance.setFocus(GLOBALS.selfClientName);
+            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
+            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
             if (res) {
               let params = {
                 applicationName: "NetflixApp",
@@ -66430,7 +66588,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             if (url) {
               appApi.configureApplication('Netflix', url).then(() => {
                 appApi.launchPremiumApp("Netflix").then(() => {
-                  appApi.setVisibility(GLOBALS.selfClientName, false);
+                  rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
                   resolve(true);
                 }).catch(() => {
                   reject(false);
@@ -66441,7 +66599,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               }); // gets configuration object and sets configuration
             } else {
               appApi.launchPremiumApp("Netflix").then(() => {
-                appApi.setVisibility(GLOBALS.selfClientName, false);
+                rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
                 resolve(true);
               }).catch(() => {
                 reject(false);
@@ -66458,7 +66616,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                   Metrics$2.error(Metrics$2.ErrorType.OTHER, 'AppError', "Netflix : error while sending systemcommand : ".concat(JSON.stringify(err)), false, null);
                   reject(false);
                 });
-                appApi.setVisibility(GLOBALS.selfClientName, false);
+                rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
                 resolve(true);
               }).catch(() => {
                 reject(false);
@@ -66466,7 +66624,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             } else {
               appApi.launchPremiumApp("Netflix").then(res => {
                 console.log("Netflix : launch premium app resulted in ", JSON.stringify(res));
-                appApi.setVisibility(GLOBALS.selfClientName, false);
+                rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
                 resolve(true);
               });
             }
@@ -66670,7 +66828,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         var temp = arr[1].substring(0, 1);
         if (temp === 'H') {
           let temp1 = parseFloat(arr[0]) * 60;
-          appApi.setInactivityInterval(temp1).then(() => {
+          rdkShellApisInstance.setInactivityInterval(temp1).then(() => {
             Storage$1.set('TimeoutInterval', t);
             console.log("successfully set the timer to ".concat(t, " hours"));
           }).catch(err => {
@@ -66679,7 +66837,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         } else if (temp === 'M') {
           console.log("minutes");
           let temp1 = parseFloat(arr[0]);
-          appApi.setInactivityInterval(temp1).then(() => {
+          rdkShellApisInstance.setInactivityInterval(temp1).then(() => {
             Storage$1.set('TimeoutInterval', t);
             console.log("successfully set the timer to ".concat(t, " minutes"));
           }).catch(err => {
@@ -66688,7 +66846,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       }
       if (arr.length < 2) {
-        appApi.enabledisableinactivityReporting(false).then(res => {
+        rdkShellApisInstance.enableInactivityReporting(false).then(() => {
           if (res.success === true) {
             Storage$1.set('TimeoutInterval', false);
             console.log("Disabled inactivity reporting");
@@ -66698,7 +66856,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.error("error : unable to set the reset; error = ".concat(err));
         });
       } else {
-        appApi.enabledisableinactivityReporting(true).then(res => {
+        rdkShellApisInstance.enableInactivityReporting(true).then(res => {
           if (res.success === true) {
             console.log("Enabled inactivity reporting; trying to set the timer to ".concat(t));
             // this.timerIsOff = false;
