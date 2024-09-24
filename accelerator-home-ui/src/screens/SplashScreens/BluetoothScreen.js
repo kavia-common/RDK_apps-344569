@@ -211,11 +211,10 @@ export default class BluetoothScreen extends Lightning.Component {
                     }
                 })
             } else {
-                switch (cbData.status.pairingState) {
-                    case "IDLE":
-                    case "FAILED":
-                        RCApi.get().startPairing(30);
-                        break;
+                if(cbData.status.pairingState != "SEARCHING" && cbData.status.pairingState != "PAIRING" ) {
+                    RCApi.get().startPairing(30).catch(err => {
+                        console.err("RCInformationScreen startPairing error:", err);
+                    });
                 }
             }
         }

@@ -25,37 +25,37 @@ const thunder = ThunderJS(CONFIG.thunderConfig)
 export default class CECApi {
     activate() {
         return new Promise((resolve) => {
-            thunder.Controller.activate({ callsign: 'org.rdk.HdmiCec_2' })
+            thunder.Controller.activate({ callsign: 'org.rdk.HdmiCecSource' })
                 .then(() => {
                     resolve(true)
                 })
                 .catch(err => {
                     console.log('CEC Error Activation', err)
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error while Thunder Controller HdmiCec_2 activate "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error while Thunder Controller HdmiCecSource activate "+JSON.stringify(err), false, null)
                 })
         })
     }
     deactivate() {
         return new Promise((resolve) => {
-            thunder.Controller.deactivate({ callsign: 'org.rdk.HdmiCec_2' })
+            thunder.Controller.deactivate({ callsign: 'org.rdk.HdmiCecSource' })
                 .then(() => {
                     resolve(true)
                 })
                 .catch(err => {
                     console.log('CEC Error Deactivation', err)
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error while Thunder Controller HdmiCec_2 deactivate "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error while Thunder Controller HdmiCecSource deactivate "+JSON.stringify(err), false, null)
                 })
         })
     }
     getEnabled() {
         return new Promise((resolve) => {
-            thunder.call('org.rdk.HdmiCec_2', 'getEnabled')
+            thunder.call('org.rdk.HdmiCecSource', 'getEnabled')
                 .then(result => {
                     resolve(result)
                 })
                 .catch(err => {
                     console.error('CEC Get Enabled', +JSON.stringify(err))
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 getEnabled "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource getEnabled "+JSON.stringify(err), false, null)
                     resolve({ enabled: false })
                 })
         })
@@ -63,39 +63,39 @@ export default class CECApi {
 
     setEnabled() {
         return new Promise((resolve) => {
-            thunder.call('org.rdk.HdmiCec_2', 'setEnabled', { enabled: true })
+            thunder.call('org.rdk.HdmiCecSource', 'setEnabled', { enabled: true })
                 .then(result => {
                     resolve(result)
                 })
                 .catch(err => {
                     console.error('CEC Set Enabled', err)
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 setEnabled "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource setEnabled "+JSON.stringify(err), false, null)
                     resolve({ success: false })
                 })
         })
     }
     getOSDName() {
         return new Promise((resolve) => {
-            thunder.call('org.rdk.HdmiCec_2', 'getOSDName')
+            thunder.call('org.rdk.HdmiCecSource', 'getOSDName')
                 .then(result => {
                     resolve(result)
                 })
                 .catch(err => {
                     console.error('getOSDName' + JSON.stringify(err))
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 getOSDName "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource getOSDName "+JSON.stringify(err), false, null)
                     resolve({ enabled: false })
                 })
         })
     }
     setOSDName(osdname) {
         return new Promise((resolve) => {
-            thunder.call('org.rdk.HdmiCec_2', 'setOSDName', { name: osdname })
+            thunder.call('org.rdk.HdmiCecSource', 'setOSDName', { name: osdname })
                 .then(result => {
                     resolve(result)
                 })
                 .catch(err => {
                     console.error('setOSDName', err);
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 setOSDName "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource setOSDName "+JSON.stringify(err), false, null)
                     resolve({ success: false })
                 })
         })
@@ -103,13 +103,13 @@ export default class CECApi {
 
     performOTP() {
         return new Promise((resolve) => {
-            thunder.call('org.rdk.HdmiCec_2', 'performOTPAction')
+            thunder.call('org.rdk.HdmiCecSource', 'performOTPAction')
                 .then(result => {
                     resolve(result)
                 })
                 .catch(err => {
                     console.error('CEC Otp Error', err)
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 performOTPAction "+JSON.stringify(err), false, null)
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource performOTPAction "+JSON.stringify(err), false, null)
                     resolve({ success: false })
                 })
         })
@@ -117,13 +117,13 @@ export default class CECApi {
 
     getActiveSourceStatus() {
         return new Promise((resolve, reject) => {
-            thunder.call('org.rdk.HdmiCec_2', 'getActiveSourceStatus')
+            thunder.call('org.rdk.HdmiCecSource', 'getActiveSourceStatus')
                 .then(result => {
                     resolve(result.status)
                 })
                 .catch(err => {
-                    console.error("CECApi HdmiCec_2 getActiveSourceStatus failed." + err);
-                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 getActiveSourceStatus "+JSON.stringify(err), false, null)
+                    console.error("CECApi HdmiCecSource getActiveSourceStatus failed." + err);
+                    Metrics.error(Metrics.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource getActiveSourceStatus "+JSON.stringify(err), false, null)
                     reject(err)
                 })
         })

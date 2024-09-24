@@ -82,7 +82,6 @@ export default class Volume extends Lightning.Component {
         if (this.volume > 0) {
             this.volume -= 5;
             if (this.setVolume(this.volume)) {
-                this._updateIcon((this.mute = false))
                 this._updateText(this.volume)
             }
         }
@@ -100,7 +99,10 @@ export default class Volume extends Lightning.Component {
         if (this.volume < 100) {
             this.volume += 5;
             if (this.setVolume(this.volume)) {
-                this._updateIcon((this.mute = false))
+                if(this.mute) {
+                    this._updateIcon((!this.mute))
+                    this.setMute(!this.mute)
+                }
                 this._updateText(this.volume)
             }
         }
@@ -120,10 +122,14 @@ export default class Volume extends Lightning.Component {
         }
     }
 
-    async onVolumeChanged() {
+    async onVolumeChanged(v= false) {
         this.volume = await this.getVolume();
+        this.getMuteStatus()
         this.focus();
-        this._updateIcon(this.mute)
+        if(v) {
+            this._updateIcon(!v)
+            this.setMute(!v)
+        }
         this._updateText(this.volume);
         this.volTimeout && Registry.clearTimeout(this.volTimeout)
         this.volTimeout = Registry.setTimeout(() => {

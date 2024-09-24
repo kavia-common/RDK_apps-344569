@@ -3,7 +3,7 @@
  * SDK version: 4.8.3
  * CLI version: 2.14.2
  * 
- * Generated: Mon, 12 Aug 2024 15:32:10 GMT
+ * Generated: Tue, 24 Sep 2024 09:45:54 GMT
  */
 
 var APP_accelerator_home_ui = (function () {
@@ -228,7 +228,7 @@ var APP_accelerator_home_ui = (function () {
       }
     });
   };
-  const Metrics$3 = types => {
+  const Metrics$4 = types => {
     return Object.keys(types).reduce((obj, type) => {
       // media metric works a bit different!
       // it's a function that accepts a url and returns an object with the available metrics
@@ -242,7 +242,7 @@ var APP_accelerator_home_ui = (function () {
       event: sendMetric
     });
   };
-  var Metrics$4 = Metrics$3(metrics$1);
+  var Metrics$5 = Metrics$4(metrics$1);
 
   /*
    * If not stated otherwise in this file or this component's LICENSE file the
@@ -775,7 +775,7 @@ var APP_accelerator_home_ui = (function () {
       };
       // prep the media url to play depending on platform (mediaPlayerplugin)
       url = mediaUrl$1(url);
-      this._metrics = Metrics$4.media(url);
+      this._metrics = Metrics$5.media(url);
       Log.info('Playing stream', url);
       if (this.application.noVideo) {
         Log.info('noVideo option set, so ignoring: ' + url);
@@ -2787,7 +2787,7 @@ var APP_accelerator_home_ui = (function () {
         Promise.all([this.loadFonts(App.config && App.config.fonts || App.getFonts && App.getFonts() || []),
         // to be deprecated
         Locale$1.load(App.config && App.config.locale || App.getLocale && App.getLocale()), App.language && this.loadLanguage(App.language()), App.colors && this.loadColors(App.colors())]).then(() => {
-          Metrics$4.app.loaded();
+          Metrics$5.app.loaded();
           AppInstance = this.stage.c({
             ref: 'App',
             type: App,
@@ -5440,7 +5440,7 @@ var APP_accelerator_home_ui = (function () {
     open(url) {
       let config = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       if (!this.canInteract) return;
-      metrics = Metrics$4.media(url);
+      metrics = Metrics$5.media(url);
       this.hide();
       deregisterEventListeners();
       if (this.src == url) {
@@ -8349,7 +8349,7 @@ platform:   platform$1,
     return Transport$1.send('Metrics', 'stopContent', { entityId }, transforms)
   }
 
-  var Metrics$2 = {
+  var Metrics$3 = {
 
   ErrorType: {
       NETWORK: 'network',
@@ -8965,7 +8965,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR(this.callsign + " activate error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error while Thunder Controller Network activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error while Thunder Controller Network activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -8979,7 +8979,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR(this.callsign + " deactivate error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error while Thunder Controller Network deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error while Thunder Controller Network deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -8992,7 +8992,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " getDefaultInterface error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getDefaultInterface " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getDefaultInterface " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9007,7 +9007,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " getInterfaces error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getInterfaces " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getInterfaces " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9026,7 +9026,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getIPSettings] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getIPSettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getIPSettings " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9039,7 +9039,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getNamedEndpoints] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getNamedEndpoints " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getNamedEndpoints " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9060,7 +9060,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getStbIp] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getStbIp result " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getStbIp result " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9078,7 +9078,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getSTBIPFamily] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getSTBIPFamily " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getSTBIPFamily " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9094,7 +9094,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[setConnectivityTestEndpoints] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setConnectivityTestEndpoints " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setConnectivityTestEndpoints " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9107,7 +9107,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(false);
         }).catch(err => {
           this.ERR(this.callsign + "[isConnectedToInternet] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network isConnectedToInternet " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network isConnectedToInternet " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9120,7 +9120,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getinternetconnectionstate] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getInternetConnectionState " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getInternetConnectionState " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9133,7 +9133,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getCaptivePortalURI] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getCaptivePortalURI " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getCaptivePortalURI " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9148,7 +9148,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[startConnectivityMonitoring] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network startConnectivityMonitoring " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network startConnectivityMonitoring " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9160,7 +9160,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[stopConnectivityMonitoring] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network stopConnectivityMonitoring " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network stopConnectivityMonitoring " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9176,7 +9176,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(false);
         }).catch(err => {
           this.ERR(this.callsign + "[isInterfaceEnabled] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network isInterfaceEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network isInterfaceEnabled " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9196,7 +9196,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(false);
         }).catch(err => {
           this.ERR(this.callsign + "[ping] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network ping " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network ping " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9216,7 +9216,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(false);
         }).catch(err => {
           this.ERR(this.callsign + "[pingNamedEndpoint] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network pingNamedEndpoint " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network pingNamedEndpoint " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9233,7 +9233,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[setDefaultInterface] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setDefaultInterface " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setDefaultInterface " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9251,7 +9251,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[setInterfaceEnabled] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setInterfaceEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setInterfaceEnabled " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9263,7 +9263,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[setIPSettings] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setIPSettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setIPSettings " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9281,7 +9281,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(false);
         }).catch(err => {
           this.ERR(this.callsign + "[getPublicIP] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getPublicIP " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network getPublicIP " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9304,7 +9304,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[setStunEndPoint] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setStunEndPoint " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network setStunEndPoint " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9319,7 +9319,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + "[configurePNI] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network configurePNI " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network configurePNI " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9337,7 +9337,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[trace] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network trace " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network trace " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9355,7 +9355,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + "[traceNamedEndpoint] error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network traceNamedEndpoint " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkApiError", "Error in Thunder Network traceNamedEndpoint " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9429,7 +9429,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result === null) resolve(true);else resolve(false);
         }).catch(err => {
           console.log('Failed to activate HdmiInput plugin', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiApiError", "Error while Thunder Controller HdmiApi activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiApiError", "Error while Thunder Controller HdmiApi activate " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -9442,7 +9442,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).catch(err => {
           // reject(err) // #forTesting //make the api reject, instead of resolving empty array
           console.log("getHDMIDevices Error: ", JSON.stringify(err), " resolving empty array");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiApiError", "Error in Thunder HdmiApi getHDMIInputDevices " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiApiError", "Error in Thunder HdmiApi getHDMIInputDevices " + JSON.stringify(err), false, null);
           resolve([]);
         });
       });
@@ -9454,7 +9454,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.error(JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiApiError", "Error while Thunder Controller.1 HdmiApi status " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiApiError", "Error while Thunder Controller.1 HdmiApi status " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -9468,7 +9468,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(this.resolution[result1]);
         }).catch(err => {
           console.log('Failed to fetch dimensions', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiApiError", "Error in Thunder playerInfo resolution " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiApiError", "Error in Thunder playerInfo resolution " + JSON.stringify(err), false, null);
           resolve([1920, 1080]);
         });
       });
@@ -9489,7 +9489,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             });
             resolve(result);
           }).catch(err => {
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiApiError", "Error in Thunder HdmiApi startHdmiInput " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiApiError", "Error in Thunder HdmiApi startHdmiInput " + JSON.stringify(err), false, null);
             reject(err);
           });
         } else {
@@ -9846,7 +9846,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR('VoiceApi: Error Activation ', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error while Thunder Controller VoiceApi activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error while Thunder Controller VoiceApi activate " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -9859,7 +9859,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR('VoiceApi: Error deactivation ', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error while Thunder Controller VoiceApi deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error while Thunder Controller VoiceApi deactivate " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -9871,7 +9871,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: configureVoice error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error while Thunder VoiceApi configureVoice " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error while Thunder VoiceApi configureVoice " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9884,7 +9884,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: sendVoiceMessage error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi sendVoiceMessage " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi sendVoiceMessage " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9897,7 +9897,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: setVoiceInit error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi setVoiceInit " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi setVoiceInit " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9910,7 +9910,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceSessionByText error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionByText " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionByText " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9922,7 +9922,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceSessionTypes error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionTypes " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionTypes " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9935,7 +9935,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceSessionRequest error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionRequest " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionRequest " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9948,7 +9948,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceSessionTerminate error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionTerminate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionTerminate " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9961,7 +9961,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceSessionAudioStreamStart error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionAudioStreamStart " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceSessionAudioStreamStart " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -9974,7 +9974,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("VoiceApi: voiceStatus error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceStatus " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "VoiceApiError", "Error in Thunder VoiceApi voiceStatus " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -10025,7 +10025,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               }
             } else {
               _this.ERR('error', "RDKShellApi: Error ".concat(infoMessage, " ").concat(JSON.stringify(params), " result: ").concat(JSON.stringify(result)));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "RDKShellApiError", "Error ".concat(infoMessage, " ").concat(JSON.stringify(params), " result: ").concat(JSON.stringify(result)), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "RDKShellApiError", "Error ".concat(infoMessage, " ").concat(JSON.stringify(params), " result: ").concat(JSON.stringify(result)), false, null);
               reject(result.success);
             }
           }).catch(err => {
@@ -10369,7 +10369,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         console.log("AlexaAPI: Activate SmartScreen result: " + res);
       }).catch(err => {
         console.error("AlexaAPI: Activate SmartScreen ERROR!: ", err);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: Activate SmartScreen error with ".concat(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: Activate SmartScreen error with ".concat(err), false, null);
       });
     }
     disableSmartScreen() {
@@ -10379,7 +10379,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         console.log("AlexaAPI: Deactivate SmartScreen result: " + res);
       }).catch(err => {
         console.error("AlexaAPI: Deactivate SmartScreen ERROR!: ", err);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: Deactivate SmartScreen error with ".concat(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: Deactivate SmartScreen error with ".concat(err), false, null);
       });
     }
     displaySmartScreenOverlay() {
@@ -10419,7 +10419,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.sendVoiceMessage(appStateReportPayload);
         } else {
           console.error("Alexa reportApplicationState; no match found, won't send state report.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AlexaAPIError", 'Alexa reportApplicationState; no match found, wont send state report.', false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AlexaAPIError", 'Alexa reportApplicationState; no match found, wont send state report.', false, null);
         }
       } else {
         console.log("Alexa reportApplicationState: AlexaUserDenied/AlexaAuthPending, skip state reporting.");
@@ -10508,7 +10508,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log("AlexaAPI: resetAVSCredentials activating SmartScreen instance.");
         }).catch(err => {
           console.error("AlexaAPI: resetAVSCredentials activate SmartScreen ERROR!: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: resetAVSCredentials activating SmartScreen error with ".concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: resetAVSCredentials activating SmartScreen error with ".concat(JSON.stringify(err)), false, null);
         });
         this.sendVoiceMessage({
           "msgPayload": {
@@ -10518,7 +10518,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AlexaAPI: resetAVSCredentials ERROR!: " + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: resetAVSCredentials Activate ERROR!: ".concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: resetAVSCredentials Activate ERROR!: ".concat(JSON.stringify(err)), false, null);
           resolve(false);
         });
       });
@@ -10546,7 +10546,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log("AlexaAPI: deactivated SmartScreen instance.");
         }).catch(err => {
           console.error("AlexaAPI: deactivate SmartScreen ERROR!: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: deactivate SmartScreen ERROR: ".concat(JSON.stringify(err)), true, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AlexaAPIError", "Thunder Controller AlexaAPI: deactivate SmartScreen ERROR: ".concat(JSON.stringify(err)), true, null);
         });
       } else {
         this.configureVoice({
@@ -10614,7 +10614,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.zoneinfo);
         }).catch(err => {
           console.error('AppAPI Cannot fetch time zone', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZones" + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZones" + err, false, null);
           resolve({});
         });
       });
@@ -10635,12 +10635,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result.success);
           }).catch(err => {
             console.error("AppAPI System getDeviceInfo estb_ip failed." + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.NETWORK, "Network Error", "Error in Thunder system getDeviceInfo" + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.NETWORK, "Network Error", "Error in Thunder system getDeviceInfo" + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error("AppAPI activate System failed." + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "Network Error", "Error in Thunder system activation " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "Network Error", "Error in Thunder system activation " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10653,7 +10653,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.timeZone);
         }).catch(err => {
           console.error('AppAPI System plugin getTimeZoneDST failed.' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZoneDST" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getTimeZoneDST" + JSON.stringify(err), false, null);
           resolve(undefined);
         });
       });
@@ -10667,11 +10667,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           console.error("AppAPI System plugin setTimeZoneDST failed." + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDSt" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDSt" + JSON.stringify(err), false, null);
           resolve(false);
         });
       }).catch(err => {
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDST " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system setTimeZoneDST " + JSON.stringify(err), false, null);
         console.error("AppAPI activate System failed." + JSON.stringify(err));
       });
     }
@@ -10681,7 +10681,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI Controller plugin '" + plugin + "' status check failed.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system status " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system status " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -10698,7 +10698,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.resolution);
         }).catch(err => {
           console.error("AppAPI DisplaySettings plugin getCurrentResolution failed." + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getCurrentResolution " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getCurrentResolution " + JSON.stringify(err), false, null);
           resolve('NA');
         });
       });
@@ -10712,7 +10712,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings failed.' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null); // change from here on monday
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null); // change from here on monday
         });
       });
     }
@@ -10727,12 +10727,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result.supportedResolutions);
           }).catch(err => {
             console.error("AppAPI DisplaySettings getSupportedResolutions failed." + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getSupportedResolutions " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", "Error in Thunder displaySettings getSupportedResolutions " + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10753,12 +10753,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result.success);
           }).catch(err => {
             console.error("AppAPI DisplaySettings setCurrentResolution failed." + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error in Thunder displaysettings setCurrentResolution ' + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", 'Error in Thunder displaysettings setCurrentResolution ' + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller displaysettings activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10776,12 +10776,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result.HDCPStatus);
           }).catch(err => {
             console.error("AppAPI HdcpProfile getHDCPStatus failed." + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "HDCPError", 'Error in Thunder HdcpProfile getHDCPStatus ' + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "HDCPError", 'Error in Thunder HdcpProfile getHDCPStatus ' + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error('AppAPI activate HdcpProfile ', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HDCPError", 'Error while Thunder Controller HdcpProfile activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HDCPError", 'Error while Thunder Controller HdcpProfile activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10799,12 +10799,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result);
           }).catch(err => {
             console.error("AppAPI DisplaySettings getTvHDRSupport failed." + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error in Thunder DisplaySettings getTvHDRSupport ' + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", 'Error in Thunder DisplaySettings getTvHDRSupport ' + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller DisplaySettings activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", 'Error while Thunder Controller DisplaySettings activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10822,12 +10822,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result);
           }).catch(err => {
             console.error('AppAPI DisplaySettings getSettopHDRSupport failed ', JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error in Thunder DisplaySettings getSettopHDRSupport ' + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error in Thunder DisplaySettings getSettopHDRSupport ' + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings Error', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplaySettings activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplaySettings activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10845,12 +10845,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result);
           }).catch(err => {
             console.error("AppAPI DisplayInfo hdrsetting failed : " + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error in fetching Thunder DisplayInfo hdrsetting ' + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error in fetching Thunder DisplayInfo hdrsetting ' + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.log('AppAPI activate DisplayInfo Error', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplayInfo activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error while Thunder Controller DisplayInfo activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10868,12 +10868,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result);
           }).catch(err => {
             console.error("AppAPI OCDM drms failed." + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "OCDMError", 'Error in fetching Thunder OCDM drms ' + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "OCDMError", 'Error in fetching Thunder OCDM drms ' + JSON.stringify(err), false, null);
             resolve(false);
           });
         }).catch(err => {
           console.error('AppAPI activate OCDM error:', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "OCDMError", 'Error while Thunder Controller OCDM activate ' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "OCDMError", 'Error while Thunder Controller OCDM activate ' + JSON.stringify(err), false, null);
         });
       });
     }
@@ -10889,7 +10889,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI ResidentApp delete cache failed.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "Cache failure", JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "Cache failure", JSON.stringify(err), false, null);
           resolve(err);
         });
       });
@@ -10901,7 +10901,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         console.log("RDKShell.getAvailableTypes:", JSON.stringify(types));
         resolve(types);
       }).catch(err => {
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "Cache failure", 'Error in fetching Thunder RDKShell getAvailableTypes ' + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "Cache failure", 'Error in fetching Thunder RDKShell getAvailableTypes ' + JSON.stringify(err), false, null);
         resolve(false);
       });
     }
@@ -11072,7 +11072,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               });
             } catch (err) {
               console.error("AppAPI Netflix systemcommand error: ", err);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand " + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand " + JSON.stringify(err), false, null);
             }
           } else {
             try {
@@ -11082,7 +11082,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               });
             } catch (err) {
               console.error("AppAPI Netflix systemcommand error: ", err);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand " + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder Netflix systemcommand " + JSON.stringify(err), false, null);
             }
           }
         }
@@ -11155,7 +11155,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           await this.exitApp(currentApp, true);
         } catch (err) {
           console.error("AppAPI currentApp " + currentApp + " exit failed!: launching new app...");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppError", "exit failed! for ".concat(currentApp, " with ").concat(JSON.stringify(err), ".So launching new app..."), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AppError", "exit failed! for ".concat(currentApp, " with ").concat(JSON.stringify(err), ".So launching new app..."), false, null);
         }
       }
       if (currentApp === GLOBALS.selfClientName && callsign !== "Netflix") {
@@ -11200,7 +11200,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.error("AppAPI failed to launchApp(success false) : ", callsign, " ERROR: ", JSON.stringify(res));
               Storage$1.set("appSwitchingInProgress", false);
               Router.navigate(Storage$1.get("lastVisitedRoute"));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(res), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(res), false, null);
               reject(res);
             }
           }).catch(err => {
@@ -11208,7 +11208,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             rdkShellApisInstance.kill(callsign);
             this.launchResidentApp(GLOBALS.selfClientName);
             Storage$1.set("appSwitchingInProgress", false);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launchApplication " + JSON.stringify(err), false, null);
             Router.navigate(Storage$1.get("lastVisitedRoute"));
             reject(err);
           });
@@ -11241,20 +11241,20 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                   console.warn("AppAPI zOrder:" + JSON.stringify(res));
                 }).catch(err => {
                   console.error("AppAPI failed to zOrder : ", callsign, " ERROR: ", JSON.stringify(err));
-                  Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell zOrder " + JSON.stringify(err), false, null);
+                  Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell zOrder " + JSON.stringify(err), false, null);
                 });
                 rdkShellApisInstance.moveToFront(callsign, callsign).catch(err => {
                   console.error("AppAPI failed to moveToFront : ", callsign, " ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front");
-                  Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null);
+                  Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null);
                 });
               }
               rdkShellApisInstance.setFocus(callsign, callsign).catch(err => {
                 console.error("AppAPI failed to setFocus : ", callsign, " ERROR: ", JSON.stringify(err));
-                Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null);
+                Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null);
               });
               rdkShellApisInstance.setVisibility(callsign, true).catch(err => {
                 console.error("AppAPI failed to setVisibility : ", callsign, " ERROR: ", JSON.stringify(err));
-                Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
+                Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
               });
               if (callsign === "Netflix") {
                 console.log("AppAPI Netflix launched: hiding residentApp");
@@ -11280,17 +11280,17 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.error("AppAPI failed to launchApp(success false) : ", callsign, " ERROR: ", JSON.stringify(res));
               Storage$1.set("appSwitchingInProgress", false);
               Router.navigate(Storage$1.get("lastVisitedRoute"));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
               reject(res);
             }
           }).catch(err => {
             console.error("AppAPI failed to launchApp: ", callsign, " ERROR: ", JSON.stringify(err), " | Launching residentApp back");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
 
             //destroying the app incase it's stuck in launching | if taking care of ResidentApp as callsign, make sure to prevent destroying it
             rdkShellApisInstance.destroy(callsign).catch(err => {
               console.error("AppAPI failed to destroy : ", callsign, " ERROR: ", JSON.stringify(err));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell destroy " + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell destroy " + JSON.stringify(err), false, null);
             });
             this.launchResidentApp(GLOBALS.selfClientName);
             Storage$1.set("appSwitchingInProgress", false);
@@ -11356,7 +11356,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       console.log("AppAPI setting visibility of " + callsign + " to false");
       await rdkShellApisInstance.setVisibility(callsign, false).catch(err => {
         console.error("AppAPI failed to setVisibility : " + callsign + " ERROR: ", JSON.stringify(err));
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
       });
       if (forceDestroy) {
         if (pluginState != undefined) {
@@ -11372,7 +11372,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         } else if (callsign === "NativeApp" || callsign.includes('application/dac.native')) {
           await rdkShellApisInstance.kill(callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign).catch(err => {
             console.error("AppAPI RDKShell kill: " + callsign + " ERROR: ", JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null);
             return Promise.resolve(false);
           });
         }
@@ -11384,7 +11384,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             // App is a Plugin
             await rdkShellApisInstance.suspend(callsign).catch(err => {
               console.error("AppAPI Error in suspending app: ", callsign, " | trying to destroy the app" + JSON.stringify(err));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null);
               rdkShellApisInstance.destroy(callsign);
             });
             return Promise.resolve(true);
@@ -11392,7 +11392,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             // DAC Demo WorkAround; TODO: use suspendApplication instead of kill
             await rdkShellApisInstance.kill(callsign.includes('application/dac.native') ? callsign.substring(0, callsign.indexOf(';')) : callsign).catch(err => {
               console.error("AppAPI Error in kill app: ", callsign, " | trying to destroy the app" + JSON.stringify(err));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell kill " + JSON.stringify(err), false, null);
               rdkShellApisInstance.destroy(callsign);
             });
             return Promise.resolve(true);
@@ -11414,15 +11414,15 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       console.log("AppAPI launchResidentApp got Called: setting visibility, focus and moving to front the client: " + client);
       await rdkShellApisInstance.moveToFront(client, callsign).catch(err => {
         console.error("AppAPI failed to moveToFront : ResidentApp ERROR: ", JSON.stringify(err), " | fail reason can be since app is already in front");
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell moveToFront " + JSON.stringify(err), false, null);
       });
       await rdkShellApisInstance.setFocus(client, callsign).catch(err => {
         console.error("AppAPI failed to setFocus : ResidentApp ERROR: ", JSON.stringify(err));
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setFocus " + JSON.stringify(err), false, null);
       });
       await rdkShellApisInstance.setVisibility(client, true).catch(err => {
         console.error("AppAPI failed to setVisibility : ResidentApp ERROR: ", JSON.stringify(err));
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell setVisibility " + JSON.stringify(err), false, null);
       });
       GLOBALS.topmostApp = client;
     }
@@ -11447,7 +11447,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       } catch (err) {
         console.error("AppAPI Error in fetching iid data from specified path, returning defaultIIDs | Error:", err);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "Apperror", "AppAPI Error in fetching iid data from specified path" + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "Apperror", "AppAPI Error in fetching iid data from specified path" + JSON.stringify(err), false, null);
         return defaultIIDs;
       }
     }
@@ -11476,7 +11476,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           } else {
             console.log("AppAPI Amazon : error while launching amazon :", err);
           }
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -11510,7 +11510,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           } else {
             console.error("AppAPI launchPremiumApp : error while launching amazon :", err);
           }
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -11532,7 +11532,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           console.error('AppAPI launchResident error: ' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -11550,7 +11550,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.error("AppAPI launchOverlay : error ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell launch " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -11565,7 +11565,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           console.error("AppAPI suspendPremiumApp error: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder RDKShell suspend " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11594,7 +11594,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         });
       } catch (e) {
         console.error('AppAPI Failed to register statechange event' + e);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error while Thunder Controller stateChange " + JSON.stringify(e), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error while Thunder Controller stateChange " + JSON.stringify(e), false, null);
       }
     }
 
@@ -11633,11 +11633,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             console.log("AppAPI ".concat(appName, " : updating configuration with object ").concat(res, " results in ").concat(resp));
             resolve(true);
           }).catch(err => {
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder ".concat(plugin, " ").concat(method, " ").concat(JSON.stringify(err)), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder ".concat(plugin, " ").concat(method, " ").concat(JSON.stringify(err)), false, null);
             reject(err); //resolve(true)
           });
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder ".concat(plugin, " ").concat(method, " ").concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder ".concat(plugin, " ").concat(method, " ").concat(JSON.stringify(err)), false, null);
           reject(err);
         });
       });
@@ -11651,7 +11651,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System setPowerState failed: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System setPowerState " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System setPowerState " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11662,7 +11662,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getPowerState failed: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getPowerState " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getPowerState " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -11673,7 +11673,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("org.rdk.System: getWakeupReason: Error in getting wake up reason: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getWakeupReason " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PowerStateFailure", "Error in Thunder System getWakeupReason " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -11687,7 +11687,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI activate DisplaySettings error: ', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppError", "Error while Thunder Controller displaySettings activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AppError", "Error while Thunder Controller displaySettings activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -11700,7 +11700,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getSoundMode error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSoundMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSoundMode " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11717,7 +11717,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings setSoundMode error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setSoundMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setSoundMode " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11730,7 +11730,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getSupportedAudioModes error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioModes " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioModes " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -11746,7 +11746,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings setEnableAudioPort error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setEnableAudioPort " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setEnableAudioPort " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11759,7 +11759,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getDRCMode error:", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getDRCMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getDRCMode " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11772,7 +11772,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings setDRCMode error:", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setDRCMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setDRCMode " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11783,7 +11783,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getZoomSetting error:", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getZoomSetting " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getZoomSetting " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11796,7 +11796,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings setZoomSetting error:", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setZoomSetting " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings setZoomSetting " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11809,7 +11809,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getEnableAudioPort error:", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getEnableAudioPort " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getEnableAudioPort " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11820,7 +11820,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI DisplaySettings getSupportedAudioPorts error:", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioPorts " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DisplaySettings getSupportedAudioPorts " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11841,7 +11841,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI TextToSpeech speak error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech Speak " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech Speak " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11856,7 +11856,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI TextToSpeech resume error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech resume " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech resume " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11871,7 +11871,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI TextToSpeech pause error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech pause " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech pause " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11886,7 +11886,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI TextToSpeech listvoices error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech listVoices " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder TextToSpeech listVoices " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11899,7 +11899,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI LocationSync sync error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync sync " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync sync " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11910,7 +11910,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI LocationSync location error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync location " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder LocationSync location " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11924,7 +11924,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getFirmwareUpdateInfo error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateInfo " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateInfo " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11937,7 +11937,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error(" AppAPI System getFirmwareUpdateState error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateState " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareUpdateState " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11950,7 +11950,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getDownloadedFirmwareInfo error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getDownloadedFirmwareInfo " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getDownloadedFirmwareInfo " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11961,7 +11961,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.model);
         }).catch(err => {
           console.error("AppAPI DeviceInfo modelname failed:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo modelname " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo modelname " + JSON.stringify(err), false, null);
           resolve("RDK-VA");
         });
       });
@@ -11972,7 +11972,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.serialnumber);
         }).catch(err => {
           console.error("AppAPI DeviceInfo serialnumber error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo serialnumber " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo serialnumber " + JSON.stringify(err), false, null);
           resolve('0123456789');
         });
       });
@@ -11986,7 +11986,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System getSystemVersions error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getSystemVersions " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getSystemVersions " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -11999,7 +11999,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI System updateFirmware error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system updateFirmware " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system updateFirmware " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12012,7 +12012,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getFirmwareDownloadPercent error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareDownloadPercent " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getFirmwareDownloadPercent " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12025,7 +12025,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getDeviceIdentification error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceIdentification deviceidentification " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceIdentification deviceidentification " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12038,7 +12038,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI systeminfo error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo systeminfo " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo systeminfo " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12049,7 +12049,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI devicetype error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo devicetype " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder DeviceInfo devicetype " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12064,7 +12064,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI reboot error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system reboot " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system reboot " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12084,7 +12084,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getPreferredStandbyMode error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "PluginError", "Error in Thunder system getPreferredStandbyMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "PluginError", "Error in Thunder system getPreferredStandbyMode " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12098,7 +12098,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI setPreferredStandbyMode error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "PluginError", "Error in Thunder system setPreferredStandbyMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "PluginError", "Error in Thunder system setPreferredStandbyMode " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12109,7 +12109,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getNetworkStandbyMode error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "PluginError", "Error in Thunder system getNetworkStandbyMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "PluginError", "Error in Thunder system getNetworkStandbyMode " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -12121,7 +12121,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           console.error("AppAPI getRFCConfig error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system getRFCConfig " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system getRFCConfig " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -12135,7 +12135,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           console.error("AppAPI setNetworkStandbyMode error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkError", "Error in Thunder system setNetworkStandbyMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkError", "Error in Thunder system setNetworkStandbyMode " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -12147,7 +12147,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           console.error("AppAPI setWakeupSrcConfiguration error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder system setWakeupSrcConfiguration " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder system setWakeupSrcConfiguration " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -12161,7 +12161,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         });
       }).catch(err => {
         console.error(err);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder locationchange of LocationSync " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder locationchange of LocationSync " + JSON.stringify(err), false, null);
       });
     }
     async sendAppState(value) {
@@ -12197,7 +12197,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getIPSetting error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkError", "Error in Thunder getIPSettings of Network " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkError", "Error in Thunder getIPSettings of Network " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12210,7 +12210,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getDefaultInterface error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkError", "Error in Thunder getDefaultInterface of Network " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkError", "Error in Thunder getDefaultInterface of Network " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12225,7 +12225,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI isInterfaceEnabled error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkError", "Error in Thunder isInterfaceEnabled of Network " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkError", "Error in Thunder isInterfaceEnabled of Network " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12238,7 +12238,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getInterfaces error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkError", "Error in Thunder getInterfaces of Network " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkError", "Error in Thunder getInterfaces of Network " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12251,7 +12251,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getConnectedSSID error:", JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "NetworkError", "Error in Thunder getConnectedSSID of WIFI " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "NetworkError", "Error in Thunder getConnectedSSID of WIFI " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12264,7 +12264,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI getConnectedAudioPorts error:', JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder getConnectedAudioPorts of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder getConnectedAudioPorts of DisplaySettings " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -12277,7 +12277,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI getVolumeLevel error:', JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder getVolumeLevel of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder getVolumeLevel of DisplaySettings " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -12290,7 +12290,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI getMuted error:', JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder getMuted of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder getMuted of DisplaySettings " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -12305,7 +12305,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI setVolumeLevel error:', JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder setVolumeLevel of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder setVolumeLevel of DisplaySettings " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12319,7 +12319,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI audio_mute setMuted error:', JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder setMuted of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder setMuted of DisplaySettings " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12333,7 +12333,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(pluginParams);
         }).catch(err => {
           console.error("AppAPI getPluginStatusParams error: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder status@".concat(plugin, " of Thunder Controller ").concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder status@".concat(plugin, " of Thunder Controller ").concat(JSON.stringify(err)), false, null);
           reject(err);
         });
       });
@@ -12349,7 +12349,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI activateAutoPairing error:', JSON.stringify(err, 3, null));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder startPairing of RemoteControl " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder startPairing of RemoteControl " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12363,7 +12363,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI resetBassEnhancer error: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetBassEnhancer of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetBassEnhancer of DisplaySettings " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12376,7 +12376,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI resetDialogEnhancement error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetDialogEnhancement of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetDialogEnhancement of DisplaySettings " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12390,7 +12390,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI resetSoundVitualizer error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetSurroundVirtualizer of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetSurroundVirtualizer of DisplaySettings " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12404,7 +12404,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI resetvolumeLevel error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetVolumeLeveller of DisplaySettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetVolumeLeveller of DisplaySettings " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12416,7 +12416,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI resetInactivityTime error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetInactivityTime of RDKShell " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in fetching Thunder resetInactivityTime of RDKShell " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12429,7 +12429,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI clearLastDeepSleepReason error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder clearLastDeepSleepReason of system " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder clearLastDeepSleepReason of system " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12442,7 +12442,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI monitorStatus error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder fetching resetstats of Monitor " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder fetching resetstats of Monitor " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12457,7 +12457,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI deletecache error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error in Thunder delete of ".concat(systemcCallsign, " ").concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error in Thunder delete of ".concat(systemcCallsign, " ").concat(JSON.stringify(err)), false, null);
           resolve(false);
         });
       });
@@ -12472,7 +12472,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI activateController error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error while Thunder Controller activate ".concat(callsign, " ").concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error while Thunder Controller activate ".concat(callsign, " ").concat(JSON.stringify(err)), false, null);
           resolve(false);
         });
       });
@@ -12484,7 +12484,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.error("AppAPI checkStatus error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error while Thunder Controller fetching status@".concat(plugin, " ").concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error while Thunder Controller fetching status@".concat(plugin, " ").concat(JSON.stringify(err)), false, null);
           resolve(false);
         });
       });
@@ -12497,7 +12497,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.error("AppAPI configStatus error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Error while Thunder Controller fetching status ".concat(JSON.stringify(err)), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Error while Thunder Controller fetching status ".concat(JSON.stringify(err)), false, null);
           resolve(false);
         });
       });
@@ -12508,7 +12508,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("AppAPI getAvCodeStatus error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error in Thunder fetching getAVDecoderStatus of DeviceDiagnostics' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error in Thunder fetching getAVDecoderStatus of DeviceDiagnostics' + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12521,7 +12521,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('AppAPI setUILanguage failed:' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error in Thunder setUILanguage of UserPreferences' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error in Thunder setUILanguage of UserPreferences' + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12532,7 +12532,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.ui_language);
         }).catch(err => {
           console.error('AppAPI getUILanguage failed:' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", 'Error in Thunder getUILanguage of UserPreferences' + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", 'Error in Thunder getUILanguage of UserPreferences' + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -12545,7 +12545,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       return new Promise((resolve, reject) => {
         if (app === undefined || app === "" || payload == undefined) {
           console.error("AppApi: deeplinkToApp '" + app + "' not possible with payload '" + payload + "'.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppError", "AppApi: deeplinkToApp ".concat(app, " not possible with payload ").concat(payload), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AppError", "AppApi: deeplinkToApp ".concat(app, " not possible with payload ").concat(payload), false, null);
           resolve(false);
         } else if (app.startsWith("YouTube")) {
           let url = Storage$1.get(app + "DefaultURL").toString();
@@ -12585,16 +12585,16 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         } else if (app === "Amazon") {
           // TODO: no deeplink format support.
           console.error("AppApi: deeplinkToApp '" + app + "' not supported.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppDeeplinkError", JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AppDeeplinkError", JSON.stringify(err), false, null);
           reject(false);
         } else if (app === "Netflix") {
           // TODO: no deeplink format support.
           console.error("AppApi: deeplinkToApp '" + app + "' not supported.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppDeeplinkError", JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AppDeeplinkError", JSON.stringify(err), false, null);
           reject(false);
         } else {
           console.error("AppApi: deeplinkToApp '" + app + "' not supported.");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppDeeplinkError", JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "AppDeeplinkError", JSON.stringify(err), false, null);
           reject(false);
         }
       });
@@ -13270,7 +13270,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR('PersistentStoreApi: Error Activation ', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error while Thunder Controller PersistentStore activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error while Thunder Controller PersistentStore activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13284,7 +13284,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR('PersistentStoreApi: Error deactivation ' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error while Thunder Controller PersistentStore deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error while Thunder Controller PersistentStore deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13300,7 +13300,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: deleteKey error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore deleteKey " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore deleteKey " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13315,7 +13315,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: deleteNamespace error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore deleteNamespace " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore deleteNamespace " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13327,7 +13327,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: flushCache error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore flushCache " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore flushCache " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13342,7 +13342,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: getKeys error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getKeys " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getKeys " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13354,7 +13354,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: getNamespaces error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getNamespaces " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getNamespaces " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13366,7 +13366,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: getStorageSize error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getStorageSize " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getStorageSize " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13382,7 +13382,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: getValue error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getValue " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore getValue " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13399,7 +13399,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("PersistentStoreApi: setValue error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore setValue " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PersistentStoreApiError", "Error in Thunder PersistentStore setValue " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13548,7 +13548,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               });
             } catch (err) {
               console.log("API key not defined." + JSON.stringify(err));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
             }
           }
         }).catch(err => {
@@ -13580,7 +13580,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                 });
               }).catch(err => {
                 console.log("Gracenote: Incorrect API key or no data available" + JSON.stringify(err));
-                Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
+                Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
                 resolve({
                   key: res.value,
                   data: []
@@ -13588,7 +13588,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               });
             } catch (err) {
               console.error("Gracenote fetch failed." + JSON.stringify(err));
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
               resolve({
                 key: res.value,
                 data: []
@@ -13596,7 +13596,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
           } else {
             console.error("Gracenote apiKey is invalid in PersistentStore.");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "ApiError", JSON.stringify(err), false, null);
             resolve({
               key: "",
               data: []
@@ -13870,7 +13870,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       console.log("customServiceList: ", customServiceList);
       console.log("customEventList: ", customEventList);
     } catch (err) {
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", JSON.stringify(err), false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", JSON.stringify(err), false, null);
       console.log("Failed to read Custom Channel Data: ", err);
     }
   };
@@ -13886,7 +13886,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           console.log("DTV Error Activation", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error while Thunder Controller DTV activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error while Thunder Controller DTV activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13899,7 +13899,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           console.log("DTV Error Deactivation", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error while Thunder Controller DTV deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error while Thunder Controller DTV deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13911,7 +13911,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error: noOfCountries: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV numberOfCountries " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV numberOfCountries " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13923,7 +13923,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error: countryList: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV countryList " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV countryList " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -13967,7 +13967,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(arr);
         }).catch(err => {
           console.log("Error: serviceList: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV serviceList@dvbs " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV serviceList@dvbs " + JSON.stringify(err), false, null);
           resolve(arr);
         });
       });
@@ -13992,7 +13992,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(data);
           } else {
             console.log("Error: getting schedule from custom channels");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error: getting schedule from custom channels", false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error: getting schedule from custom channels", false, null);
             resolve([]);
           }
         } else {
@@ -14005,7 +14005,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result);
           }).catch(err => {
             console.log("Error: scheduleEvents: ", JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV scheduleEvents@dvbs " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV scheduleEvents@dvbs " + JSON.stringify(err), false, null);
             reject(err);
           });
         }
@@ -14027,7 +14027,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error: satelliteList: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV satelliteList " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV satelliteList " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14071,7 +14071,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("serviceSearchError: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV startServiceSearch " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV startServiceSearch " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14084,7 +14084,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error: numberOfServices: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV numberOfServices " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV numberOfServices " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14099,7 +14099,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error: nowNextEvents: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV nowNextEvents@dvbs " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV nowNextEvents@dvbs " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14122,7 +14122,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }).catch(err => {
           console.log("ERROR: startPlaying: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV startPlaying " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV startPlaying " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14136,7 +14136,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           console.log("ERROR: stopPlaying: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV stopPlaying " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", "Error in Thunder DTV stopPlaying " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14178,7 +14178,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("launchChannel: FAILED: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14207,7 +14207,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("exitChannel: FAILED: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DTVApiError", JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DTVApiError", JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14592,7 +14592,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }).catch(nerr => {
               console.error("Netflix : error while updating nfrstatus");
               console.error(nerr);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder Netflix.1 nfrstatus disabling error" + JSON.stringify(nerr), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, 'PluginError', "Thunder Netflix.1 nfrstatus disabling error" + JSON.stringify(nerr), false, null);
             });
           } else {
             thunder$h.call("Netflix.1", "nfrstatus", {
@@ -14604,7 +14604,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }).catch(nerr => {
               console.error("Netflix : error while updating nfrstatus ");
               console.error(nerr);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder Netflix.1 nfrstatus enabling error" + JSON.stringify(nerr), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, 'PluginError', "Thunder Netflix.1 nfrstatus enabling error" + JSON.stringify(nerr), false, null);
             });
           }
         }
@@ -14957,7 +14957,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.log('UsbAccess Plugin Activation Failed: ' + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error while Thunder Controller usbAccess activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error while Thunder Controller usbAccess activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14975,7 +14975,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.log('UsbAccess Plugin Deactivation Failed: ' + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error while Thunder Controller usbAccess deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error while Thunder Controller usbAccess deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -14991,7 +14991,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('UsbAccess Plugin ClearLink Failed: ' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess clearLink " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess clearLink " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -15007,7 +15007,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('UsbAccess Plugin CreateLink Failed: ' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess createLink " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess createLink " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -15024,7 +15024,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result.contents);
           }).catch(err => {
             console.error('UsbAccess Plugin getFileList Failed: ' + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess getFileList " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess getFileList " + JSON.stringify(err), false, null);
             resolve(false);
           });
         });
@@ -15037,7 +15037,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             resolve(result.contents);
           }).catch(err => {
             console.error('UsbAccess Plugin getFileList Failed: ' + JSON.stringify(err));
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess getFileList " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess getFileList " + JSON.stringify(err), false, null);
             resolve(false);
           });
         });
@@ -15090,7 +15090,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).catch(err => {
           reject(err);
           console.error("Error while getting the mounted device ".concat(JSON.stringify(err)));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess getMounted " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "UsbApiError", "Error in Thunder usbAccess getMounted " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -15247,12 +15247,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
           }).catch(err => {
             console.error('Enabling failure', err);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error in Thunder Xcast enable  " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error in Thunder Xcast enable  " + JSON.stringify(err), false, null);
             reject('Xcast enabling failed', err);
           });
         }).catch(err => {
           console.error('Activation failure', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error in Thunder Controller Xcast activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error in Thunder Controller Xcast activate " + JSON.stringify(err), false, null);
           reject('Xcast activation failed', err);
         });
       });
@@ -15263,7 +15263,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.log('Xdial error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error while fetching Thunder Xcast enable status" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error while fetching Thunder Xcast enable status" + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -15274,7 +15274,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(res);
         }).catch(err => {
           console.log('Xdial getFriendlyName error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error while getting Thunder Xcast FriendlyName " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error while getting Thunder Xcast FriendlyName " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -15289,12 +15289,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).catch(err => {
           console.error(err);
           resolve(false);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error while setting Thunder Xcast FriendlyName " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error while setting Thunder Xcast FriendlyName " + JSON.stringify(err), false, null);
         });
       }).then(val => {
         console.log("The resolved value is:", val);
       }).catch(error => {
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "An error occurred: " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "An error occurred: " + JSON.stringify(err), false, null);
         console.error("An error occurred:", error);
       });
     }
@@ -15318,7 +15318,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(res => {
           resolve(res.success);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error while setting Thunder Xcast enable " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error while setting Thunder Xcast enable " + JSON.stringify(err), false, null);
           console.log('Failed to close Xcast', err);
         });
       });
@@ -15335,7 +15335,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).catch(err => {
           console.error(err);
           resolve(false);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "XcastApiError", "Error in Thunder Xcast.1 onApplicationStateChange " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "XcastApiError", "Error in Thunder Xcast.1 onApplicationStateChange " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -18717,7 +18717,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(supportedAudioProfiles);
         }).catch(err => {
           console.error('firebolt getaudio error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get audio error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get audio error " + err, false, null);
           reject(err);
         });
       });
@@ -18729,7 +18729,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(distributorId);
         }).catch(err => {
           console.error('firebolt getdistributor error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get distributor error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get distributor error " + err, false, null);
           reject(err);
         });
       });
@@ -18741,7 +18741,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(supportedHdcpProfiles);
         }).catch(err => {
           console.error('firebolt gethdcp error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get hdcp error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get hdcp error " + err, false, null);
           reject(err);
         });
       });
@@ -18753,7 +18753,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(supportedHdrProfiles);
         }).catch(err => {
           console.error('firebolt gethdr error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get hdr error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get hdr error " + err, false, null);
           reject(err);
         });
       });
@@ -18765,7 +18765,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(id);
         }).catch(err => {
           console.error('firebolt getid error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get Id error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get Id error " + err, false, null);
           reject(err);
         });
       });
@@ -18777,7 +18777,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(make);
         }).catch(err => {
           console.error('firebolt getmake error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get make error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get make error " + err, false, null);
           reject(err);
         });
       });
@@ -18789,7 +18789,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(model);
         }).catch(err => {
           console.error('firebolt getmodel error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get model error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get model error " + err, false, null);
           reject(err);
         });
       });
@@ -18801,7 +18801,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(value);
         }).catch(err => {
           console.error('firebolt getname error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get name error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get name error " + err, false, null);
           reject(err);
         });
       });
@@ -18813,7 +18813,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(networkInfo);
         }).catch(err => {
           console.error('firebolt getnetwork error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get network error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get network error " + err, false, null);
           reject(err);
         });
       });
@@ -18825,7 +18825,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(platformId);
         }).catch(err => {
           console.error('firebolt getplatform error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get platform error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get platform error " + err, false, null);
           reject(err);
         });
       });
@@ -18837,7 +18837,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(screenResolution);
         }).catch(err => {
           console.error('firebolt getscreenresolution error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get screen resolution error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get screen resolution error " + err, false, null);
           reject(err);
         });
       });
@@ -18849,7 +18849,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(sku);
         }).catch(err => {
           console.error('firebolt getsku error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get sku error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get sku error " + err, false, null);
           reject(err);
         });
       });
@@ -18861,7 +18861,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(deviceType);
         }).catch(err => {
           console.error('firebolt gettype error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get type error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get type error " + err, false, null);
           reject(err);
         });
       });
@@ -18873,7 +18873,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(uniqueId);
         }).catch(err => {
           console.error('firebolt getuid error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get uid error" + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get uid error" + err, false, null);
           reject(err);
         });
       });
@@ -18885,7 +18885,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(versions);
         }).catch(err => {
           console.error('firebolt getversion error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginErrorr", "firebolt get version error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginErrorr", "firebolt get version error " + err, false, null);
           reject(err);
         });
       });
@@ -18897,7 +18897,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(videoResolution);
         }).catch(err => {
           console.error('firebolt getvideoresolution error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get video resolution error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt get video resolution error " + err, false, null);
           reject(err);
         });
       });
@@ -18909,7 +18909,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(value);
         }).catch(err => {
           console.error('firebolt listen error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt listen error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt listen error " + err, false, null);
           reject(err);
         });
       });
@@ -18921,7 +18921,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(value);
         }).catch(err => {
           console.error('firebolt listen error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt once error " + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "FireboltDevicePluginError", "firebolt once error " + err, false, null);
           reject(err);
         });
       });
@@ -18990,7 +18990,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(success);
         }).catch(err => {
           console.error('firebolt Lifecycle.close error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LifecycleError", err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LifecycleError", err, false, null);
           reject(err);
         });
       });
@@ -19002,7 +19002,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(results);
         }).catch(err => {
           console.error('firebolt Lifecycle.finished error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LifecycleError", err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LifecycleError", err, false, null);
           reject(err);
         });
       });
@@ -19015,7 +19015,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error('firebolt Lifecycle.ready error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LifecycleError", err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LifecycleError", err, false, null);
           reject(err);
         });
       });
@@ -19055,7 +19055,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(success);
         }).catch(err => {
           console.error('firebolt Discovery.launch error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "fireboltDiscoveryError", "Discovery.launch error" + err, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "fireboltDiscoveryError", "Discovery.launch error" + err, false, null);
           reject(err);
         });
       });
@@ -21897,7 +21897,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     return Transport.send('Metrics', 'event', { schema, data }, transforms)
   }
 
-  var Metrics$1 = {
+  var Metrics$2 = {
     event,
   };
 
@@ -22436,7 +22436,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(value);
         }).catch(err => {
           console.error('firebolt listen error', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22448,7 +22448,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(info);
         }).catch(err => {
           console.error('firebolt Localization.additionalInfo error', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22460,7 +22460,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(code);
         }).catch(err => {
           console.error('firebolt Localization.countryCode error', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22471,7 +22471,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           console.log(locality);
         }).catch(err => {
           console.error('firebolt Localization.locality error', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22483,7 +22483,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(latlong);
         }).catch(err => {
           console.error('firebolt Localization.latlon error', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22495,7 +22495,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(lang);
         }).catch(err => {
           console.error('firebolt Localization.language error :', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22507,7 +22507,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(lang);
         }).catch(err => {
           console.error('firebolt Localization.language error :', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22519,7 +22519,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(zone);
         }).catch(err => {
           console.error('firebolt set Localization.timeZone error :', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -22531,7 +22531,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(zone);
         }).catch(err => {
           console.error('firebolt get Localization.timeZone error :', err);
-          Metrics$1.error(Metrics$1.ErrorType.OTHER, "LocalizationError", err, false, null);
+          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LocalizationError", err, false, null);
           reject(err);
         });
       });
@@ -24094,7 +24094,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(() => {
           resolve(true);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Controller Bluetooth activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Controller Bluetooth activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -24107,7 +24107,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(() => {
           resolve(true);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Controller Bluetooth deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Controller Bluetooth deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -24153,7 +24153,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve('Blutooth activated');
         }).catch(err => {
           console.error('Activation failure', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Controller Bluetooth activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Controller Bluetooth activate " + JSON.stringify(err), false, null);
           reject('Bluetooth activation failed', err);
         });
       });
@@ -24186,7 +24186,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.error("Can't disable : ".concat(JSON.stringify(err)));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth disable " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth disable " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -24201,7 +24201,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.btStatus = true;
         }).catch(err => {
           console.error("Can't enable : ".concat(JSON.stringify(err)));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth enable " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth enable " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24219,7 +24219,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve();else reject();
         }).catch(err => {
           console.error('Error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth startScan " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth startScan " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24233,7 +24233,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve(result);else reject(result);
         }).catch(err => {
           console.error('Error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth startScan " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth startScan " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -24248,7 +24248,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve();else reject();
         }).catch(err => {
           console.error('Error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth stopScan " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth stopScan " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24264,7 +24264,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.discoveredDevices);
         }).catch(err => {
           console.error("Can't get discovered devices : ".concat(JSON.stringify(err)));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth getDiscoveredDevices " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth getDiscoveredDevices " + JSON.stringify(err), false, null);
         });
       });
     }
@@ -24282,7 +24282,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.pairedDevices);
         }).catch(err => {
           console.error("Can't get paired devices : ".concat(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth getPairedDevices " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth getPairedDevices " + JSON.stringify(err), false, null);
           reject(false);
         });
       });
@@ -24301,7 +24301,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.connectedDevices);
         }).catch(err => {
           console.error("Can't get connected devices : ".concat(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth getConnectedDevices " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth getConnectedDevices " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24326,7 +24326,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           console.error('Connection failed', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth connect " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth connect " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24346,7 +24346,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve(true);else reject();
         }).catch(err => {
           console.error('disconnect failed', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth disconnect " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth disconnect " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24364,7 +24364,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve(result.success);else resolve(false);
         }).catch(err => {
           console.error('unpair failed', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth unpair " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth unpair " + JSON.stringify(err), false, null);
           resolve(false);
         });
       });
@@ -24382,7 +24382,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve(result);else reject(result);
         }).catch(err => {
           console.error('Error on pairing', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth pair " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth pair " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24404,7 +24404,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           if (result.success) resolve();else reject();
         }).catch(err => {
           console.error('Error on respondToEvent', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth respondToEvent " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth respondToEvent " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -24431,7 +24431,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.connectedDevices);
         }).catch(err => {
           console.error("Can't get connected devices : ".concat(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth setAudioStream " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "BluetoothError", "Error while Thunder Bluetooth setAudioStream " + JSON.stringify(err), false, null);
           reject();
         });
       });
@@ -27639,7 +27639,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " activate error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder Controller wifi activate" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder Controller wifi activate" + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27653,7 +27653,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " deactivate error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder Controller wifi deactivate" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder Controller wifi deactivate" + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27665,7 +27665,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + ": cancelWPSPairing error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi cancelWPSPairing" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi cancelWPSPairing" + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27677,7 +27677,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + ": clearSSID error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi clearing SSID" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi clearing SSID" + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27699,7 +27699,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           result.success ? resolve(result.success) : reject(result.success);
         }).catch(err => {
           this.ERR(this.callsign + ": connect error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi connect params " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi connect params " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27711,7 +27711,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + ": disconnect error:" + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi disconnect params " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi disconnect params " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27723,7 +27723,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " getConnectedSSID error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getConnectedSSID " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getConnectedSSID " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27735,7 +27735,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success ? result.state : 0); // 0 is UNINSTALLED
         }).catch(err => {
           this.ERR(this.callsign + " getCurrentState error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getCurrentState " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getCurrentState " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27748,7 +27748,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(result);
         }).catch(err => {
           this.ERR(this.callsign + " getPairedSSID error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getPairedSSID " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getPairedSSID " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27761,7 +27761,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(result);
         }).catch(err => {
           this.ERR(this.callsign + " getPairedSSIDInfo error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getPairedSSIDInfo " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getPairedSSIDInfo " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27773,7 +27773,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " getSupportedSecurityModes error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getSupportedSecurityModes " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi getSupportedSecurityModes " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27794,7 +27794,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " initiateWPSPairing error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi initiateWPSPairing " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi initiateWPSPairing " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27807,7 +27807,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(result);
         }).catch(err => {
           this.ERR(this.callsign + " isPaired error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi isPaired " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi isPaired " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27819,7 +27819,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " isSignalThresholdChangeEnabled error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi isSignalThresholdChangeEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi isSignalThresholdChangeEnabled " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27835,7 +27835,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " saveSSID error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi saveSSID " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi saveSSID " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27850,7 +27850,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + " setEnabled error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi setEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi setEnabled " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27867,7 +27867,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + " setSignalThresholdChangeEnabled error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi setSignalThresholdChangeEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi setSignalThresholdChangeEnabled " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27889,7 +27889,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR(this.callsign + " startScan error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi startScan " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi startScan " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -27901,7 +27901,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR(this.callsign + " stopScan error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi stopScan " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.NETWORK, "WifiApiError", "Error in Thunder wifi stopScan " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -28545,7 +28545,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       this.onDefaultIfaceChangedCB = Network.get()._thunder.on(Network.get().callsign, 'onDefaultInterfaceChanged', data => {
         this.$NetworkInterfaceText(data.newInterfaceName);
         this.tag('TestInternetAccess.Title').text.text = Language$1.translate('Test Internet Access: ');
-        Metrics$2.action("user", "User changed the network interface", null);
+        Metrics$3.action("user", "User changed the network interface", null);
       });
       _newIPSettings = _currentIPSettings;
       _newIPSettings.ipversion = "IPV6"; // this fails, need to verify how to set proper ip settings
@@ -29152,14 +29152,14 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.tag('Ethernet.Loader').visible = false;
           this.tag('Ethernet.Title').text.text = 'Ethernet';
         }
-        Metrics$2.action("user", "The user changed the network interface", null);
+        Metrics$3.action("user", "The user changed the network interface", null);
       });
       this.onConnectionStatusChangedCB = Network.get()._thunder.on(Network.get().callsign, 'onConnectionStatusChanged', notification => {
         console.log('onConnectionStatusChanged notification from networkInterfaceScreen: ', notification);
         if (notification.interface === "ETHERNET") {
           this.tag('Ethernet.Title').text.text = 'Ethernet: ' + Language$1.translate(notification.status.toLowerCase());
         }
-        Metrics$2.action("App", "network connection of app changed", null);
+        Metrics$3.action("App", "network connection of app changed", null);
       });
       this.loadingAnimation = this.tag('Ethernet.Loader').animation({
         duration: 3,
@@ -30425,7 +30425,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR('RCApi: Error Activation ', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error while Thunder Controller RemoteControl activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error while Thunder Controller RemoteControl activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30439,7 +30439,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR('RCApi: Error deactivation ', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error while Thunder Controller RemoteControl deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error while Thunder Controller RemoteControl deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30452,7 +30452,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           this.ERR("RCApi: getApiVersionNumber error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl getApiVersionNumber " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl getApiVersionNumber " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30469,7 +30469,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR("RCApi: getNetStatus error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl getNetStatus " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl getNetStatus " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30487,7 +30487,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR("RCApi: startPairing error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl startPairing " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl startPairing " + JSON.stringify(err), false, null);
           reject(err);
         });
         resolve(true);
@@ -30496,56 +30496,56 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     initializeIRDB() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     clearIRCodes() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     setIRCode() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     getIRCodesByAutoLookup() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     getIRCodesByNames() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     getIRDBManufacturers() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     getIRDBModels() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
     getLastKeypressSource() {
       return new Promise((resolve, reject) => {
         /*TODO: implement when requirement comes.*/
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "NotImplemented", false, null);
         reject("NotImplemented");
       });
     }
@@ -30564,7 +30564,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR("RCApi: configureWakeupKeys error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl configureWakeupKeys " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl configureWakeupKeys " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30582,7 +30582,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR("RCApi: findMyRemote error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl findMyRemote " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl findMyRemote " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30595,7 +30595,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result.success);
         }).catch(err => {
           this.ERR("RCApi: factoryReset error:", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl factoryReset " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "RemoteControlApiError", "Error in Thunder RemoteControl factoryReset " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -30828,6 +30828,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     _inactive() {
       console.warn("RCInformationScreen _inactive.");
       onStatusCBhandle.dispose();
+      this.tag("Status.Value").text.text = "N/A";
+      this.tag("MacAddress.Value").text.text = "N/A";
+      this.tag("SwVersion.Value").text.text = "N/A";
+      this.tag("BatteryPercent.Value").text.text = "N/A";
+      this.tag("RCUName.Value").text.text = "N/A";
       //RCApi.get().deactivate().catch(err=> { console.error("RCInformationScreen error:", err)});
     }
     onStatusCB(cbData) {
@@ -30861,14 +30866,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.tag("BatteryPercent.Value").text.text = BatteryPercent;
           this.tag("RCUName.Value").text.text = RemoteName;
         } else {
-          //console.log("RCInformationScreen rcPairingApis pairingState: ", cbData.status.pairingState)
-          switch (cbData.status.pairingState) {
-            case "IDLE":
-            case "FAILED":
-              RCApi.get().startPairing(30).catch(err => {
-                console.err("RCInformationScreen startPairing error:", err);
-              });
-              break;
+          if (cbData.status.pairingState != "SEARCHING" && cbData.status.pairingState != "PAIRING") {
+            RCApi.get().startPairing(30).catch(err => {
+              console.err("RCInformationScreen startPairing error:", err);
+            });
           }
         }
       }
@@ -31646,7 +31647,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this.setVideoRect(0, 0, 1920, 1080);
       } catch (error) {
         console.error('Playback Failed ' + error);
-        Metrics$2.error(Metrics$2.ErrorType.MEDIA, "PlaybackError", "Playback Failed" + JSON.stringify(error), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.MEDIA, "PlaybackError", "Playback Failed" + JSON.stringify(error), false, null);
       }
     }
     static _template() {
@@ -31878,7 +31879,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this.playerState = this.playerStatesEnum.idle;
       } catch (error) {
         console.error('AAMPMediaPlayer is not defined');
-        Metrics$2.error(Metrics$2.ErrorType.MEDIA, "PlaybackError", "AAMPMediaPlayer is not defined" + JSON.stringify(error), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.MEDIA, "PlaybackError", "AAMPMediaPlayer is not defined" + JSON.stringify(error), false, null);
       }
     }
 
@@ -31936,7 +31937,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this.setVideoRect(0, 0, 1920, 1080);
       } catch (error) {
         console.error('Playback Failed ' + error);
-        Metrics$2.error(Metrics$2.ErrorType.MEDIA, "PlaybackError", "Playback Failed " + JSON.stringify(error), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.MEDIA, "PlaybackError", "Playback Failed " + JSON.stringify(error), false, null);
       }
     }
     seekFwd() {
@@ -31963,7 +31964,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.setVideoRect(0, 0, 1920, 1080);
         } catch (error) {
           console.error('Playback Failed ' + error);
-          Metrics$2.error(Metrics$2.ErrorType.MEDIA, "PlaybackError", 'Playback Failed ' + JSON.stringify(error), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.MEDIA, "PlaybackError", 'Playback Failed ' + JSON.stringify(error), false, null);
         }
       }
     }
@@ -31982,7 +31983,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.setVideoRect(0, 0, 1920, 1080);
         } catch (error) {
           console.error('Playback Failed ' + error);
-          Metrics$2.error(Metrics$2.ErrorType.MEDIA, "PlaybackError", 'Playback Failed ' + JSON.stringify(error), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.MEDIA, "PlaybackError", 'Playback Failed ' + JSON.stringify(error), false, null);
         }
       }
     }
@@ -33127,7 +33128,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         console.log('LanguageScreen: ResidentApp moveToFront Success');
       }).catch(err => {
         console.log('LanguageScreen: Error', err);
-        Metrics$1.error(Metrics$1.ErrorType.OTHER, "AppLangugaeError", 'Thunder RDKShell setFocus Error' + JSON.stringify(err), false, null);
+        Metrics$2.error(Metrics$2.ErrorType.OTHER, "AppLangugaeError", 'Thunder RDKShell setFocus Error' + JSON.stringify(err), false, null);
       });
     }
     _focus() {
@@ -33656,34 +33657,34 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     activate() {
       return new Promise(resolve => {
         thunder$e.Controller.activate({
-          callsign: 'org.rdk.HdmiCec_2'
+          callsign: 'org.rdk.HdmiCecSource'
         }).then(() => {
           resolve(true);
         }).catch(err => {
           console.log('CEC Error Activation', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error while Thunder Controller HdmiCec_2 activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error while Thunder Controller HdmiCecSource activate " + JSON.stringify(err), false, null);
         });
       });
     }
     deactivate() {
       return new Promise(resolve => {
         thunder$e.Controller.deactivate({
-          callsign: 'org.rdk.HdmiCec_2'
+          callsign: 'org.rdk.HdmiCecSource'
         }).then(() => {
           resolve(true);
         }).catch(err => {
           console.log('CEC Error Deactivation', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error while Thunder Controller HdmiCec_2 deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error while Thunder Controller HdmiCecSource deactivate " + JSON.stringify(err), false, null);
         });
       });
     }
     getEnabled() {
       return new Promise(resolve => {
-        thunder$e.call('org.rdk.HdmiCec_2', 'getEnabled').then(result => {
+        thunder$e.call('org.rdk.HdmiCecSource', 'getEnabled').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('CEC Get Enabled', +JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 getEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource getEnabled " + JSON.stringify(err), false, null);
           resolve({
             enabled: false
           });
@@ -33692,13 +33693,13 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setEnabled() {
       return new Promise(resolve => {
-        thunder$e.call('org.rdk.HdmiCec_2', 'setEnabled', {
+        thunder$e.call('org.rdk.HdmiCecSource', 'setEnabled', {
           enabled: true
         }).then(result => {
           resolve(result);
         }).catch(err => {
           console.error('CEC Set Enabled', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 setEnabled " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource setEnabled " + JSON.stringify(err), false, null);
           resolve({
             success: false
           });
@@ -33707,11 +33708,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getOSDName() {
       return new Promise(resolve => {
-        thunder$e.call('org.rdk.HdmiCec_2', 'getOSDName').then(result => {
+        thunder$e.call('org.rdk.HdmiCecSource', 'getOSDName').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('getOSDName' + JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 getOSDName " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource getOSDName " + JSON.stringify(err), false, null);
           resolve({
             enabled: false
           });
@@ -33720,13 +33721,13 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     setOSDName(osdname) {
       return new Promise(resolve => {
-        thunder$e.call('org.rdk.HdmiCec_2', 'setOSDName', {
+        thunder$e.call('org.rdk.HdmiCecSource', 'setOSDName', {
           name: osdname
         }).then(result => {
           resolve(result);
         }).catch(err => {
           console.error('setOSDName', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 setOSDName " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource setOSDName " + JSON.stringify(err), false, null);
           resolve({
             success: false
           });
@@ -33735,11 +33736,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     performOTP() {
       return new Promise(resolve => {
-        thunder$e.call('org.rdk.HdmiCec_2', 'performOTPAction').then(result => {
+        thunder$e.call('org.rdk.HdmiCecSource', 'performOTPAction').then(result => {
           resolve(result);
         }).catch(err => {
           console.error('CEC Otp Error', err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 performOTPAction " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource performOTPAction " + JSON.stringify(err), false, null);
           resolve({
             success: false
           });
@@ -33748,11 +33749,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
     getActiveSourceStatus() {
       return new Promise((resolve, reject) => {
-        thunder$e.call('org.rdk.HdmiCec_2', 'getActiveSourceStatus').then(result => {
+        thunder$e.call('org.rdk.HdmiCecSource', 'getActiveSourceStatus').then(result => {
           resolve(result.status);
         }).catch(err => {
-          console.error("CECApi HdmiCec_2 getActiveSourceStatus failed." + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "HdmiCec_2Error", "Error in Thunder HdmiCec_2 getActiveSourceStatus " + JSON.stringify(err), false, null);
+          console.error("CECApi HdmiCecSource getActiveSourceStatus failed." + err);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "HdmiCecSourceError", "Error in Thunder HdmiCecSource getActiveSourceStatus " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35693,7 +35694,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR(this.callsign + " activate error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error in Thunder controller warehouseApi activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error in Thunder controller warehouseApi activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35707,7 +35708,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR(this.callsign + " deactivate error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error in Thunder controller warehouseApi deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error in Thunder controller warehouseApi deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35720,7 +35721,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " executeHardwareTest error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi executeHardwareTest " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi executeHardwareTest " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35736,7 +35737,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " internalReset error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi internalReset " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi internalReset " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35749,7 +35750,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " isClean error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi isClean " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi isClean " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35762,7 +35763,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " lightReset error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi lightReset " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi lightReset " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35782,7 +35783,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " resetDevice error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi resetDevice " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi resetDevice " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -35799,7 +35800,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           reject(false);
         }).catch(err => {
           this.ERR(this.callsign + " setFrontPanelState error: " + err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi setFrontPanelState " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "WarehouseApiError", "Error while Thunder warehouseApi setFrontPanelState " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -39657,11 +39658,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
           });
         } else {
-          switch (cbData.status.pairingState) {
-            case "IDLE":
-            case "FAILED":
-              RCApi.get().startPairing(30);
-              break;
+          if (cbData.status.pairingState != "SEARCHING" && cbData.status.pairingState != "PAIRING") {
+            RCApi.get().startPairing(30).catch(err => {
+              console.err("RCInformationScreen startPairing error:", err);
+            });
           }
         }
       }
@@ -39919,6 +39919,14 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           type: LanguageItem,
           item: item
         };
+      });
+      appApi$4.deactivateResidentApp(loader$1);
+      rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+      rdkShellApisInstance.setFocus(GLOBALS.selfClientName).then(result => {
+        console.log('LanguageScreen: ResidentApp moveToFront Success');
+      }).catch(err => {
+        console.log('LanguageScreen: Error', err);
+        Metrics.error(Metrics.ErrorType.OTHER, "AppLangugaeError", 'Thunder RDKShell setFocus Error' + JSON.stringify(err), false, null);
       });
     }
     pageTransition() {
@@ -41034,33 +41042,27 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     }
   }
 
-  function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
+  function asyncGeneratorStep(n, t, e, r, o, a, c) {
       try {
-          var info = gen[key](arg);
-          var value = info.value;
-      } catch (error) {
-          reject(error);
-          return;
+          var i = n[a](c), u = i.value;
+      } catch (n) {
+          return void e(n);
       }
-      if (info.done) {
-          resolve(value);
-      } else {
-          Promise.resolve(value).then(_next, _throw);
-      }
+      i.done ? t(u) : Promise.resolve(u).then(r, o);
   }
 
-  function _asyncToGenerator(fn) {
+  function _asyncToGenerator(n) {
       return function() {
-          var self = this, args = arguments;
-          return new Promise((function(resolve, reject) {
-              var gen = fn.apply(self, args);
-              function _next(value) {
-                  asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);
+          var t = this, e = arguments;
+          return new Promise((function(r, o) {
+              var a = n.apply(t, e);
+              function _next(n) {
+                  asyncGeneratorStep(a, r, o, _next, _throw, "next", n);
               }
-              function _throw(err) {
-                  asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);
+              function _throw(n) {
+                  asyncGeneratorStep(a, r, o, _next, _throw, "throw", n);
               }
-              _next(undefined);
+              _next(void 0);
           }));
       };
   }
@@ -41088,35 +41090,29 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       return e;
   }
 
-  function _defineProperty(obj, key, value) {
-      key = _toPropertyKey(key);
-      if (key in obj) {
-          Object.defineProperty(obj, key, {
-              value: value,
-              enumerable: true,
-              configurable: true,
-              writable: true
-          });
-      } else {
-          obj[key] = value;
-      }
-      return obj;
+  function _defineProperty(e, r, t) {
+      return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+          value: t,
+          enumerable: !0,
+          configurable: !0,
+          writable: !0
+      }) : e[r] = t, e;
   }
 
-  function _toPropertyKey(arg) {
-      var key = _toPrimitive(arg, "string");
-      return typeof key === "symbol" ? key : String(key);
+  function _toPropertyKey(t) {
+      var i = _toPrimitive(t, "string");
+      return "symbol" == typeof i ? i : i + "";
   }
 
-  function _toPrimitive(input, hint) {
-      if (typeof input !== "object" || input === null) return input;
-      var prim = input[Symbol.toPrimitive];
-      if (prim !== undefined) {
-          var res = prim.call(input, hint || "default");
-          if (typeof res !== "object") return res;
+  function _toPrimitive(t, r) {
+      if ("object" != typeof t || !t) return t;
+      var e = t[Symbol.toPrimitive];
+      if (void 0 !== e) {
+          var i = e.call(t, r || "default");
+          if ("object" != typeof i) return i;
           throw new TypeError("@@toPrimitive must return a primitive value.");
       }
-      return (hint === "string" ? String : Number)(input);
+      return ("string" === r ? String : Number)(t);
   }
 
   class Logger {
@@ -41531,7 +41527,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
 
   function watchForUpdates(_ref2) {
       var _element$__core;
-      var {element: element, watchProps: watchProps = [], sideEffect: sideEffect = (() => {})} = _ref2;
+      var {element: element, watchProps: watchProps = [], sideEffect: sideEffect = () => {}} = _ref2;
       if (!(element !== null && element !== void 0 && element.isElement)) {
           loggerInstance.error("watchForUpdates: Expected a Lightning Element passed to element parameter, received ".concat(typeof element));
       }
@@ -41615,7 +41611,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
 
   var utils$1 = utils;
 
-  class Metrics {
+  class Metrics$1 {
       constructor() {
           this._keyMetricsCallback = undefined;
       }
@@ -41631,7 +41627,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       }
   }
 
-  var metricsInstance = new Metrics;
+  var metricsInstance = new Metrics$1;
 
   var eventEmitterInstance = new lng$1.EventEmitter;
 
@@ -44202,6 +44198,8 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       iconHeight: theme.spacer.xxl + theme.spacer.xs,
       contentSpacing: theme.spacer.md,
       marginBottom: 0,
+      strikethroughRatio: .08,
+      strikethroughColor: theme.color.textNeutral,
       textStyle: _objectSpread({}, theme.typography.body1),
       maxLines: 1,
       justify: "flex-start"
@@ -44552,6 +44550,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       logoHeight: theme.typography.body3.lineHeight,
       logoPadding: theme.spacer.lg,
       detailsTextStyle: theme.typography.body3,
+      subtitleTextStyle: theme.typography.body3,
       titleTextStyle: _objectSpread(_objectSpread({}, theme.typography.headline1), {}, {
           maxLines: 1
       }),
@@ -44572,6 +44571,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       neutral: {
           titleTextStyle: {
               textColor: theme.color.textNeutral
+          },
+          subtitleTextStyle: {
+              textColor: theme.color.textNeutralSecondary
           },
           detailsTextStyle: {
               textColor: theme.color.textNeutral
@@ -44597,6 +44599,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           titleTextStyle: {
               textColor: theme.color.textInverse
           },
+          subtitleTextStyle: {
+              textColor: theme.color.textInverseSecondary
+          },
           detailsTextStyle: {
               textColor: theme.color.textInverse
           },
@@ -44606,6 +44611,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           mode: {
               disabled: {
                   titleTextStyle: {
+                      textColor: theme.color.textNeutralDisabled
+                  },
+                  subtitleTextStyle: {
                       textColor: theme.color.textNeutralDisabled
                   },
                   detailsTextStyle: {
@@ -44620,6 +44628,9 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       brand: {
           titleTextStyle: {
               textColor: theme.color.textNeutral
+          },
+          subtitleTextStyle: {
+              textColor: theme.color.textNeutralSecondary
           },
           detailsTextStyle: {
               textColor: theme.color.textNeutral
@@ -46557,7 +46568,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR("LISA: activate error: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error while Thunder Controller LisaApi activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error while Thunder Controller LisaApi activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -46571,7 +46582,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(true);
         }).catch(err => {
           this.ERR("LISA: deactivate error: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error while Thunder Controller LisaApi deactivate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error while Thunder Controller LisaApi deactivate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -46601,7 +46612,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             reject(false);
           }).catch(err => {
             this.ERR("LISA: getMetadata error: ", err);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getMetaData " + JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getMetaData " + JSON.stringify(err), false, null);
             this.metadata = null;
             reject(err);
           });
@@ -46615,7 +46626,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.INFO("LISA: install result: ", result);
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi install " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi install " + JSON.stringify(err), false, null);
           this.ERR("LISA: install error: ", err);
           reject(err);
         });
@@ -46628,7 +46639,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.INFO("LISA: uninstall result: ", result);
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi uninstall " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi uninstall " + JSON.stringify(err), false, null);
           this.ERR("LISA: uninstall error: ", err);
           reject(err);
         });
@@ -46641,7 +46652,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.INFO("LISA: getStorageDetails result: ", result);
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getStaorageDetails " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getStaorageDetails " + JSON.stringify(err), false, null);
           this.ERR("LISA: getStorageDetails error: ", err);
           reject(err);
         });
@@ -46653,7 +46664,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.INFO("LISA: getList result: ", result);
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getList " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getList " + JSON.stringify(err), false, null);
           this.ERR("LISA: getList error: ", err);
           reject(err);
         });
@@ -46667,7 +46678,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           this.LOG("LISA: getProgress result: ", result);
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getProgress " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "LisaApiError", "Error in Thunder LisaApi getProgress " + JSON.stringify(err), false, null);
           this.ERR("LISA: getProgress error: ", err);
           reject(err);
         });
@@ -46778,7 +46789,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       app.handle = await LISA.get().install(param);
     } catch (error) {
       console.error('DACApi Error on installDACApp: ' + error.code + ' ' + error.message);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", 'DACApi Error on installDACApp: ' + JSON.stringify(err), true, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", 'DACApi Error on installDACApp: ' + JSON.stringify(err), true, null);
       app.errorCode = error.code;
       return false;
     }
@@ -46807,7 +46818,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       await LISA.get().uninstall(param);
     } catch (error) {
       console.error('DACApi Error on LISA uninstall: ' + error.code + ' ' + error.message);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", 'DACApi Error on LISA uninstall: ' + JSON.stringify(err), true, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", 'DACApi Error on LISA uninstall: ' + JSON.stringify(err), true, null);
       app.errorCode = error.code;
       return false;
     }
@@ -46819,7 +46830,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       result = await LISA.get().getList();
     } catch (error) {
       console.error('DACApi Error on LISA getList: ', error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", 'DACApi Error on LISA getList: ' + JSON.stringify(err), false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", 'DACApi Error on LISA getList: ' + JSON.stringify(err), false, null);
     }
     return result == null ? [] : result.apps ? result.apps : [];
   };
@@ -46864,7 +46875,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       result = await thunderJS().DeviceInfo.systeminfo();
     } catch (error) {
       console.error('DAC Api Error on systeminfo: ', error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", 'DAC Api Error on systeminfo: ' + JSON.stringify(err), false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", 'DAC Api Error on systeminfo: ' + JSON.stringify(err), false, null);
     }
     return result == null ? "unknown" : result.devicename;
   };
@@ -46898,7 +46909,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       }
     } catch (error) {
       console.error('DACApi Error on launchApplication: ', error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", 'DACApi Error on launchApplication: ' + JSON.stringify(err), false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", 'DACApi Error on launchApplication: ' + JSON.stringify(err), false, null);
       return false;
     }
     if (result == null) {
@@ -46939,7 +46950,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       });
     } catch (error) {
       console.log('DACApi Error on moveToFront: ', error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "Error in Thunder RDKShell moveToFront DACApiError" + JSON.stringify(err), false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "Error in Thunder RDKShell moveToFront DACApiError" + JSON.stringify(err), false, null);
     }
     try {
       result = await thunderJS()['org.rdk.RDKShell'].setFocus({
@@ -46948,7 +46959,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       GLOBALS.topmostApp = app.id + ';' + app.version + ';' + app.type;
     } catch (error) {
       console.log('DACApi Error on setFocus: ', error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "Error in Thunder DACApi setFocus" + JSON.stringify(err), false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "Error in Thunder DACApi setFocus" + JSON.stringify(err), false, null);
       return false;
     }
     return result == null ? false : result.success;
@@ -46976,12 +46987,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               appListArray = result["applications"];
             } else {
               console.error("DACApi result does not have applications");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", JSON.stringify(err), false, null);
               Storage$1.set("CloudAppStore", true);
             }
           }).catch(error => {
             console.error("DACApi fetch error from local server", error);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", JSON.stringify(err), false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", JSON.stringify(err), false, null);
             Storage$1.set("CloudAppStore", true);
           });
         } else if (Storage$1.get("CloudAppStore") && data != null && Object.prototype.hasOwnProperty.call(data, "app-catalog-cloud")) {
@@ -46999,15 +47010,15 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                 appListArray = result["applications"];
               } else {
                 console.error("DACApi result does not have applications");
-                Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "DACApi result does not have applications", false, null);
+                Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "DACApi result does not have applications", false, null);
               }
             }).catch(error => {
               console.log("DACApi fetch error from cloud", error);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", JSON.stringify(error), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", JSON.stringify(error), false, null);
             });
           } else {
             console.error("DACApi app-catalog-cloud does not have URL property.");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "DACApi app-catalog-cloud does not have URL property.", false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "DACApi app-catalog-cloud does not have URL property.", false, null);
           }
         }
       } else {
@@ -47026,16 +47037,16 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             appListArray = result["applications"];
           } else {
             console.error("DACApi result does not have applications");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "DACApi result does not have applications", false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "DACApi result does not have applications", false, null);
           }
         }).catch(error => {
           console.log("DACApi fetch error from cloud", error);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
         });
       }
     } catch (error) {
       console.log("DACApi Using new getMetadata API.");
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "DACApi Using new getMetadata API.", false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "DACApi Using new getMetadata API.", false, null);
       let asms = await getAsmsUrlObj();
       let myHeaders = new Headers();
       if (asms.password !== null && asms.username !== null) {
@@ -47051,11 +47062,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           appListArray = result["applications"];
         } else {
           console.error("DACApi result does not have applications");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "DACApi result does not have applications", false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "DACApi result does not have applications", false, null);
         }
       }).catch(error => {
         console.log("DACApi fetch error from cloud", error);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
       });
     }
     return appListArray == null ? undefined : appListArray;
@@ -47081,11 +47092,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             }
             if (firmwareVer === null) {
               console.error("Platform not supported");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "Platform not supported", false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "Platform not supported", false, null);
             }
           } else {
             console.error("Firmware version not available");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "Firmware version not available", false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "Firmware version not available", false, null);
           }
         }
       } else {
@@ -47095,7 +47106,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     } catch (error) {
       console.log("DACApi getFirmwareVersion Error: ", error);
       //code temporarily added based on new api implementation
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
       firmwareVer = await getFirmareVer();
     }
     return firmwareVer;
@@ -47119,11 +47130,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               appIcon = result.header.icon;
             } else {
               console.error("fetchAppIcon App does not have URL");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "fetchAppIcon App does not have URL", false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "fetchAppIcon App does not have URL", false, null);
             }
           }).catch(error => {
             console.log("App Icon fetch error", error);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
           });
         }
       } else {
@@ -47145,11 +47156,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             appIcon = result.header.icon;
           } else {
             console.error("fetchAppIcon App does not have URL");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "fetchAppIcon App does not have URL", false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "fetchAppIcon App does not have URL", false, null);
           }
         }).catch(error => {
           console.log("fetchAppIcon App Icon fetch error", error);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
         });
       }
     } catch (error) {
@@ -47171,11 +47182,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           appIcon = result.header.icon;
         } else {
           console.error("fetchAppIcon App does not have URL");
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "fetchAppIcon App does not have URL", false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "fetchAppIcon App does not have URL", false, null);
         }
       }).catch(error => {
         console.log("fetchAppIcon App Icon fetch error", error);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
       });
     }
     return appIcon == null ? undefined : appIcon;
@@ -47203,21 +47214,21 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               }
             } else {
               console.error("fetchLocalAppIcon DACApi result does not have applications");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "fetchLocalAppIcon DACApi result does not have applications", false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "fetchLocalAppIcon DACApi result does not have applications", false, null);
               Storage$1.set("CloudAppStore", true);
             }
           }).catch(error => {
             console.log("fetchLocalAppIcon App Icon fetch error", error);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
           });
         }
       } else {
         console.error("fetchLocalAppIcon Appstore info not available; DAC features won't work.");
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "etchLocalAppIcon Appstore info not available; DAC features won't work", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "etchLocalAppIcon Appstore info not available; DAC features won't work", false, null);
       }
     } catch (error) {
       console.log("fetchLocalAppIcon Appstore info Error: ", error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
     }
     return appIcon == null ? undefined : appIcon;
   };
@@ -47240,11 +47251,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               appUrl = result.header.url;
             } else {
               console.error("fetchAppUrl App does not have URL");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "fetchAppUrl App does not have URL", false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "fetchAppUrl App does not have URL", false, null);
             }
           }).catch(error => {
             console.log("fetchAppUrl App URL fetch error", error);
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
           });
         }
       } else {
@@ -47267,16 +47278,16 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             appUrl = result.header.url;
           } else {
             console.error("fetchAppUrl App does not have URL");
-            Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "fetchAppUrl App does not have URL", false, null);
+            Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "fetchAppUrl App does not have URL", false, null);
           }
         }).catch(error => {
           console.log("fetchAppUrl App URL fetch error", error);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
         });
       }
     } catch (error) {
       console.log("fetchAppUrl DACApi Appstore info Error: ", error);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", error, false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", error, false, null);
     }
     return appUrl == null ? undefined : appUrl;
   };
@@ -47305,12 +47316,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         };
       } else {
         console.error("getAsmsUrlObj: Don't have ASMS URL");
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", "getAsmsUrlObj: Don't have ASMS URL", false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", "getAsmsUrlObj: Don't have ASMS URL", false, null);
         throw new Error('getAsmsUrlObj: Failed to parse data');
       }
     } catch (err) {
       console.error("getAsmsUrlObj FETCH error: ", err);
-      Metrics$2.error(Metrics$2.ErrorType.OTHER, "DACApiError", err, false, null);
+      Metrics$3.error(Metrics$3.ErrorType.OTHER, "DACApiError", err, false, null);
       throw new Error('getAsmsUrlObj: Failed to parse data: ' + err);
     }
   };
@@ -50780,7 +50791,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Failed to activate tv.ControlSettings plugin: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error while Thunder Controller TvControlSettings activate " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error while Thunder Controller TvControlSettings activate " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50793,7 +50804,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error from getSettingsValue API for ".concat(settingsName, " : ").concat(JSON.stringify(err)));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSettings " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50806,7 +50817,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           resolve(result);
         }).catch(err => {
           console.log("Error from setSettingsValue API for ".concat(settingsName, " and value : ").concat(value, " | Error: ").concat(JSON.stringify(err)));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setSettings " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setSettings " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50826,7 +50837,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }).catch(err => {
           console.log("getSupportedPictureModes Error: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSupportedPictureModes " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSupportedPictureModes " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50842,7 +50853,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }).catch(err => {
           console.log("Error from getSupportedColorTemps API: ", JSON.stringify(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getColorTemperature " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getColorTemperature " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50852,7 +50863,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getPictureMode").then(result => {
           resolve(result.pictureMode);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getPictureMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getPictureMode " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50864,7 +50875,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setPictureMode " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setPictureMode " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50874,7 +50885,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getColorTemperature").then(result => {
           resolve(result.ColorTemperature.Selected);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getColorTemperature " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getColorTemperature " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50886,7 +50897,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setColorTemperature " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setColorTemperature " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50896,7 +50907,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getBrightness").then(result => {
           resolve(result.Brightness.Setting);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getBrightness " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getBrightness " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50908,7 +50919,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setBrightness " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setBrightness " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50918,7 +50929,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getContrast").then(result => {
           resolve(result.Contrast.Setting);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getContrast " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getContrast " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50930,7 +50941,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setContrast " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setContrast " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50940,7 +50951,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getSharpness").then(result => {
           resolve(result.Sharpness.Setting);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSharpness " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSharpness " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50952,7 +50963,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setSharpness " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setSharpness " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50962,7 +50973,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getSaturation").then(result => {
           resolve(result.Saturation.Setting);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSaturation " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getSaturation " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50974,7 +50985,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setSaturation " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setSaturation " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50984,7 +50995,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         this._thunder.call(this.callsign, "getBacklight").then(result => {
           resolve(result.Backlight.Setting);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getBacklight " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings getBacklight " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -50996,7 +51007,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }).then(result => {
           resolve(result);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setBacklight " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PictureSettingsApiError", "Error in Thunder TvControlSettings setBacklight " + JSON.stringify(err), false, null);
           reject(err);
         });
       });
@@ -51843,7 +51854,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           rdkShellApisInstance.moveToFront(GLOBALS.topmostApp).then(() => {
             rdkShellApisInstance.setFocus(GLOBALS.topmostApp).catch(err => {
               console.log("Error", err);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'pluginError', "Thunder RDKShell setfocus error ".concat(JSON.stringify(err)), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, 'pluginError', "Thunder RDKShell setfocus error ".concat(JSON.stringify(err)), false, null);
             });
           });
         } else {
@@ -53238,7 +53249,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           });
         }).catch(err => {
           console.log("VoiceControl Plugin Activation ERROR!: ", err);
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder Controller.activate Voice Error" + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, 'PluginError', "Thunder Controller.activate Voice Error" + JSON.stringify(err), false, null);
         });
         this._setState('Description');
       }
@@ -53786,7 +53797,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             console.log("Current app: " + GLOBALS.topmostApp + ", moving the app to front");
             rdkShellApisInstance.moveToFront(GLOBALS.topmostApp);
             rdkShellApisInstance.setFocus(GLOBALS.topmostApp).catch(err => {
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder RDKshell set focus error" + JSON.stringify(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, 'PluginError', "Thunder RDKshell set focus error" + JSON.stringify(err), false, null);
             });
           } else {
             AlexaApi.get().resetAVSCredentials().then(async () => {
@@ -54641,7 +54652,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
     afterEachRoute: request => {
       console.log("Routed to:" + JSON.stringify(request.hash));
       if ("ResidentApp" !== GLOBALS.selfClientName) {
-        Metrics$2.page(request.hash).then(success => {
+        Metrics$3.page(request.hash).then(success => {
           console.log("successfully routed to page  ==>", request.hash);
         }).catch(err => console.log("error in metrics.page", err));
       }
@@ -55318,7 +55329,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         if (result.success) resolve(result.success);
         reject(result);
       }).catch(err => {
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "KeyInterceptError", "Thunder RDKShell addKeyIntercepts error " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "KeyInterceptError", "Thunder RDKShell addKeyIntercepts error " + JSON.stringify(err), false, null);
         reject(err);
       });
     });
@@ -55428,7 +55439,6 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       if (this.volume > 0) {
         this.volume -= 5;
         if (this.setVolume(this.volume)) {
-          this._updateIcon(this.mute = false);
           this._updateText(this.volume);
         }
       }
@@ -55445,7 +55455,10 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       if (this.volume < 100) {
         this.volume += 5;
         if (this.setVolume(this.volume)) {
-          this._updateIcon(this.mute = false);
+          if (this.mute) {
+            this._updateIcon(!this.mute);
+            this.setMute(!this.mute);
+          }
           this._updateText(this.volume);
         }
       }
@@ -55465,9 +55478,14 @@ preferredAudioLanguages:   preferredAudioLanguages$1
       }
     }
     async onVolumeChanged() {
+      let v = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       this.volume = await this.getVolume();
+      this.getMuteStatus();
       this.focus();
-      this._updateIcon(this.mute);
+      if (v) {
+        this._updateIcon(!v);
+        this.setMute(!v);
+      }
       this._updateText(this.volume);
       this.volTimeout && Registry.clearTimeout(this.volTimeout);
       this.volTimeout = Registry.setTimeout(() => {
@@ -61255,7 +61273,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         console.log('LanguageScreenOverlay: ResidentApp moveToFront Success');
       }).catch(err => {
         console.log('LanguageScreenOverlay: Error', err);
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder RDKShell Failed to moveToFront " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Thunder RDKShell Failed to moveToFront " + JSON.stringify(err), false, null);
       });
     }
     _focus() {
@@ -62567,11 +62585,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           }
         }, err => {
           console.error("FirmwareOverlay: error while fetching notification ie. ".concat(err));
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder system error while fetching onFirmwareUpdateStateChange notification " + JSON.stringify(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Thunder system error while fetching onFirmwareUpdateStateChange notification " + JSON.stringify(err), false, null);
         });
       }).catch(err => {
         console.error("FirmwareOverlay: error while activating the system plugin" + JSON.stringify(err));
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder Controller.activate system error " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Thunder Controller.activate system error " + JSON.stringify(err), false, null);
       });
     }
     _unfocus() {
@@ -64452,7 +64470,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.log("Netflix : nfr disable updation results in ".concat(nr));
             }).catch(nerr => {
               console.error("Netflix : error while updating nfrstatus");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder Netflix.1 error disabling nfrstatus " + JSON.stringify(nerr), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Thunder Netflix.1 error disabling nfrstatus " + JSON.stringify(nerr), false, null);
               console.error(nerr);
             });
           } else {
@@ -64464,7 +64482,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.log("Netflix : nfr enable results in ".concat(nr));
             }).catch(nerr => {
               console.error("Netflix : error while updating nfrstatus ");
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder Netflix.1 error enabling nfrstatus " + JSON.stringify(nerr), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Thunder Netflix.1 error enabling nfrstatus " + JSON.stringify(nerr), false, null);
               console.error(nerr);
             });
           }
@@ -64910,7 +64928,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           visible: true
         }).then(() => {
           Router.navigate('settings/other/SecurityPinScreen', params);
-        }).catch(err => Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Thunder RDKShell set visibility error " + err, true, null));
+        }).catch(err => Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Thunder RDKShell set visibility error " + err, true, null));
         resolve(true);
       });
     }
@@ -65186,7 +65204,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.log("App: residentApp setFocus Success");
             }).catch(err => {
               console.log("App: Error", err);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'APPError', "RDKShell setFocus error" + err, false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, 'APPError', "RDKShell setFocus error" + err, false, null);
             });
           });
         } else {
@@ -65211,7 +65229,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.log("App: Resident App setFocus Success");
             }).catch(err => {
               console.log("App: Error", err);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, 'AppError', "RDKShell setFocus error" + err, false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, 'AppError', "RDKShell setFocus error" + err, false, null);
             });
           });
         } else {
@@ -65536,7 +65554,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         console.log("App UserPreferences plugin activation result: " + result);
       }).catch(err => {
         console.error("App UserPreferences plugin activation error: " + JSON.stringify(err));
-        Metrics$2.error(Metrics$2.ErrorType.OTHER, 'PluginError', "Thunder Controller Activate error " + JSON.stringify(err), false, null);
+        Metrics$3.error(Metrics$3.ErrorType.OTHER, 'PluginError', "Thunder Controller Activate error " + JSON.stringify(err), false, null);
       });
       thunder.Controller.activate({
         callsign: 'org.rdk.System'
@@ -65769,7 +65787,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               console.log("App Controller.clone Cobalt as " + appInfo.applicationType + " done.", result);
             }).catch(err => {
               console.error("App Controller clone Cobalt for " + appInfo.applicationType + " failed: ", err);
-              Metrics$2.error(Metrics$2.ErrorType.OTHER, "PluginError", "Controller clone Cobalt for ".concat(appInfo.applicationType, " failed: ").concat(err), false, null);
+              Metrics$3.error(Metrics$3.ErrorType.OTHER, "PluginError", "Controller clone Cobalt for ".concat(appInfo.applicationType, " failed: ").concat(err), false, null);
               // TODO: hide YouTube Icon and listing from Menu, AppCarousel, Channel overlay and EPG page.
             });
             appApi.getPluginStatus(appInfo.applicationType).then(res => {
@@ -65778,7 +65796,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                   callsign: appInfo.applicationType
                 }).catch(err => {
                   console.error("App Controller.deactivate " + appInfo.applicationType + " failed. It may not work.", err);
-                  Metrics$2.error(Metrics$2.ErrorType.OTHER, "pluginError", "App Controller.deactivate failed for ".concat(appInfo.applicationType, " with ").concat(err), false, null);
+                  Metrics$3.error(Metrics$3.ErrorType.OTHER, "pluginError", "App Controller.deactivate failed for ".concat(appInfo.applicationType, " with ").concat(err), false, null);
                 });
               }
               /* Do not change YouTube's configuration as Page-visibility test runs on that. */
@@ -65790,11 +65808,11 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                     Storage$1.set(appInfo.applicationType + "DefaultURL", appInfo.uri + "?"); // Make sure that appListInfo.js has only base url.
                   }).catch(err => {
                     console.error("App Controller.configuration@" + appInfo.applicationType + " set failed. It may not work." + JSON.stringify(err));
-                    Metrics$2.error(Metrics$2.ErrorType.OTHER, "pluginError", "App Controller.configuration for ".concat(appInfo.applicationType, " set failed. It may not work. ").concat(JSON.stringify(err)), false, null);
+                    Metrics$3.error(Metrics$3.ErrorType.OTHER, "pluginError", "App Controller.configuration for ".concat(appInfo.applicationType, " set failed. It may not work. ").concat(JSON.stringify(err)), false, null);
                   });
                 }).catch(err => {
                   console.error("App Controller.configuration@" + appInfo.applicationType + " get failed. It may not work." + JSON.stringify(err));
-                  Metrics$2.error(Metrics$2.ErrorType.OTHER, "pluginError", "App Controller.configuration@ for ".concat(appInfo.applicationType, " failed with ").concat(JSON.stringify(err)), false, null);
+                  Metrics$3.error(Metrics$3.ErrorType.OTHER, "pluginError", "App Controller.configuration@ for ".concat(appInfo.applicationType, " failed with ").concat(JSON.stringify(err)), false, null);
                 });
               } else {
                 /* Just store the plugin configured url as default url and ensure '?' is appended. */
@@ -65856,7 +65874,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
             });
           }
         }
-        if (notification && notification.callsign === 'org.rdk.HdmiCec_2' && notification.state === 'Activated') {
+        if (notification && notification.callsign === 'org.rdk.HdmiCecSource' && notification.state === 'Activated') {
           this.advanceScreen = Router.activePage();
           if (typeof this.advanceScreen.performOTPAction === 'function') {
             console.log('otp action');
@@ -65890,7 +65908,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                     console.error("Netflix : error while updating nfrstatus ".concat(nerr));
                   });
                 }
-                appApi.visible(GLOBALS.selfClientName, false);
+                rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
               }
               if (notification.EventName === "requestsuspend") {
                 this.deactivateChildApp('Netflix');
@@ -66001,7 +66019,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
 
       //CHANGING HDMI INPUT PORT
 
-      thunder.on("org.rdk.HdmiCec_2", "onActiveSourceStatusUpdated", notification => {
+      thunder.on("org.rdk.HdmiCecSource", "onActiveSourceStatusUpdated", notification => {
         console.log(new Date().toISOString() + " onActiveSourceStatusUpdated ", notification);
         if (notification.status != Storage$1.get("UICacheCECActiveSourceStatus")) {
           if (notification.status) {
@@ -66020,7 +66038,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                     console.error("Error in launching ".concat(currentApp, " : ") + JSON.stringify(err));
                   });
                 } else {
-                  console.log("App HdmiCec_2 onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
+                  console.log("App HdmiCecSource onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
                 }
               });
             }
@@ -66031,15 +66049,15 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                 if (result[0].state !== (Settings$2.get("platform", "enableAppSuspended") ? "suspended" : "deactivated")) {
                   appApi.exitApp(currentApp, true);
                 } else {
-                  console.log("App HdmiCec_2 onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
+                  console.log("App HdmiCecSource onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
                 }
               });
             }
           }
           Storage$1.set("UICacheCECActiveSourceStatus", notification.status);
-          console.log("App HdmiCec_2 onActiveSourceStatusUpdated UICacheCECActiveSourceStatus:", Storage$1.get("UICacheCECActiveSourceStatus"));
+          console.log("App HdmiCecSource onActiveSourceStatusUpdated UICacheCECActiveSourceStatus:", Storage$1.get("UICacheCECActiveSourceStatus"));
         } else {
-          console.warn("App HdmiCec_2 onActiveSourceStatusUpdated discarding.");
+          console.warn("App HdmiCecSource onActiveSourceStatusUpdated discarding.");
         }
       });
       //need to verify
@@ -66405,20 +66423,23 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                             VolumePayload.msgPayload.event.payload.volume = 100;
                           }
                         }
-                        VolumePayload.msgPayload.event.payload.muted = false;
                         appApi.setVolumeLevel(audioport.connectedAudioPorts[i], VolumePayload.msgPayload.event.payload.volume).then(() => {
+                          let volumeIncremented = parseInt(volres.volumeLevel) < VolumePayload.msgPayload.event.payload.volume ? true : false;
+                          if (volumeIncremented && VolumePayload.msgPayload.event.payload.muted) {
+                            VolumePayload.msgPayload.event.payload.muted = false;
+                          }
                           if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
-                            this.tag("Volume").onVolumeChanged();
+                            this.tag("Volume").onVolumeChanged(volumeIncremented);
                           } else {
                             if (Router.getActiveHash() === "applauncher") {
-                              appApi.zorder(GLOBALS.selfClientName);
-                              appApi.visible(GLOBALS.selfClientName, true);
-                              this.tag("Volume").onVolumeChanged();
+                              rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+                              rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
+                              this.tag("Volume").onVolumeChanged(volumeIncremented);
                             } else {
-                              appApi.zorder(GLOBALS.selfClientName);
-                              appApi.visible(GLOBALS.selfClientName, true);
+                              rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+                              rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
                               Router.navigate("applauncher");
-                              this.tag("Volume").onVolumeChanged();
+                              this.tag("Volume").onVolumeChanged(volumeIncremented);
                             }
                           }
                         });
@@ -66430,7 +66451,6 @@ preferredAudioLanguages:   preferredAudioLanguages$1
               if (header.name === "SetVolume") {
                 VolumePayload.msgPayload.event.header.messageId = header.messageId;
                 VolumePayload.msgPayload.event.payload.volume = payload.volume;
-                VolumePayload.msgPayload.event.payload.muted = false;
                 console.log("adjust volume", VolumePayload);
                 console.log("checkvolume", VolumePayload.msgPayload.event.payload.volume);
                 if (VolumePayload.msgPayload.event.payload.volume > 100) {
@@ -66441,19 +66461,26 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                 appApi.getConnectedAudioPorts().then(audioport => {
                   for (let i = 0; i < audioport.connectedAudioPorts.length && !audioport.connectedAudioPorts[i].startsWith("SPDIF"); i++) {
                     if (Storage$1.get("deviceType") == "tv" && audioport.connectedAudioPorts[i].startsWith("SPEAKER") || Storage$1.get("deviceType") != "tv" && audioport.connectedAudioPorts[i].startsWith("HDMI")) {
+                      let volumeIncremented;
+                      appApi.getVolumeLevel(audioport.connectedAudioPorts[i]).then(volres => {
+                        volumeIncremented = parseInt(volres.volumeLevel) < VolumePayload.msgPayload.event.payload.volume ? true : false;
+                        if (volumeIncremented && VolumePayload.msgPayload.event.payload.muted) {
+                          VolumePayload.msgPayload.event.payload.muted = false;
+                        }
+                      });
                       appApi.setVolumeLevel(audioport.connectedAudioPorts[i], VolumePayload.msgPayload.event.payload.volume).then(() => {
                         if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
-                          this.tag("Volume").onVolumeChanged();
+                          this.tag("Volume").onVolumeChanged(volumeIncremented);
                         } else {
                           if (Router.getActiveHash() === "applauncher") {
-                            appApi.zorder(GLOBALS.selfClientName);
-                            appApi.visible(GLOBALS.selfClientName, true);
-                            this.tag("Volume").onVolumeChanged();
+                            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+                            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
+                            this.tag("Volume").onVolumeChanged(volumeIncremented);
                           } else {
-                            appApi.zorder(GLOBALS.selfClientName);
-                            appApi.visible(GLOBALS.selfClientName, true);
+                            rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+                            rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
                             Router.navigate("applauncher");
-                            this.tag("Volume").onVolumeChanged();
+                            this.tag("Volume").onVolumeChanged(volumeIncremented);
                           }
                         }
                       });
@@ -66469,12 +66496,12 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                   this.tag("Volume").onVolumeMute(payload.mute);
                 } else {
                   if (Router.getActiveHash() === "applauncher") {
-                    appApi.zorder(GLOBALS.selfClientName);
-                    appApi.visible(GLOBALS.selfClientName, true);
+                    rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+                    rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
                     this.tag("Volume").onVolumeMute(payload.mute);
                   } else {
-                    appApi.zorder(GLOBALS.selfClientName);
-                    appApi.visible(GLOBALS.selfClientName, true);
+                    rdkShellApisInstance.moveToFront(GLOBALS.selfClientName);
+                    rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, true);
                     Router.navigate("applauncher");
                     this.tag("Volume").onVolumeMute(payload.mute);
                   }
@@ -66613,7 +66640,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
                   "command": url
                 }).then(() => {}).catch(err => {
                   console.error("Netflix : error while sending systemcommand : ", JSON.stringify(err));
-                  Metrics$2.error(Metrics$2.ErrorType.OTHER, 'AppError', "Netflix : error while sending systemcommand : ".concat(JSON.stringify(err)), false, null);
+                  Metrics$3.error(Metrics$3.ErrorType.OTHER, 'AppError', "Netflix : error while sending systemcommand : ".concat(JSON.stringify(err)), false, null);
                   reject(false);
                 });
                 rdkShellApisInstance.setVisibility(GLOBALS.selfClientName, false);
@@ -66814,7 +66841,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
           });
           resolve(res);
         }).catch(err => {
-          Metrics$2.error(Metrics$2.ErrorType.OTHER, 'AppError', "Controller.activate error with ".concat(err), false, null);
+          Metrics$3.error(Metrics$3.ErrorType.OTHER, 'AppError', "Controller.activate error with ".concat(err), false, null);
           reject(err);
           console.error("error while activating the displaysettings plugin; err = ".concat(err));
         });
@@ -66846,8 +66873,8 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         }
       }
       if (arr.length < 2) {
-        rdkShellApisInstance.enableInactivityReporting(false).then(() => {
-          if (res.success === true) {
+        rdkShellApisInstance.enableInactivityReporting(false).then(res => {
+          if (res === true) {
             Storage$1.set('TimeoutInterval', false);
             console.log("Disabled inactivity reporting");
             // this.timerIsOff = true;
@@ -66857,7 +66884,7 @@ preferredAudioLanguages:   preferredAudioLanguages$1
         });
       } else {
         rdkShellApisInstance.enableInactivityReporting(true).then(res => {
-          if (res.success === true) {
+          if (res === true) {
             console.log("Enabled inactivity reporting; trying to set the timer to ".concat(t));
             // this.timerIsOff = false;
             setTimer();

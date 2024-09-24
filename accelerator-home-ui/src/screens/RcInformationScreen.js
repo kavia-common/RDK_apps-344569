@@ -231,6 +231,11 @@ export default class RCInformationScreen extends Lightning.Component {
     _inactive() {
         console.warn("RCInformationScreen _inactive.");
         onStatusCBhandle.dispose();
+        this.tag("Status.Value").text.text = `N/A`
+        this.tag("MacAddress.Value").text.text = `N/A`
+        this.tag("SwVersion.Value").text.text = `N/A`
+        this.tag("BatteryPercent.Value").text.text = `N/A`
+        this.tag("RCUName.Value").text.text = `N/A`
         //RCApi.get().deactivate().catch(err=> { console.error("RCInformationScreen error:", err)});
     }
 
@@ -263,14 +268,10 @@ export default class RCInformationScreen extends Lightning.Component {
                 this.tag("BatteryPercent.Value").text.text = BatteryPercent
                 this.tag("RCUName.Value").text.text = RemoteName
             } else {
-                //console.log("RCInformationScreen rcPairingApis pairingState: ", cbData.status.pairingState)
-                switch (cbData.status.pairingState) {
-                    case "IDLE":
-                    case "FAILED":
-                        RCApi.get().startPairing(30).catch(err => {
-                            console.err("RCInformationScreen startPairing error:", err);
-                        });
-                        break;
+                if(cbData.status.pairingState != "SEARCHING" && cbData.status.pairingState != "PAIRING" ) {
+                    RCApi.get().startPairing(30).catch(err => {
+                        console.err("RCInformationScreen startPairing error:", err);
+                    });
                 }
             }
         }

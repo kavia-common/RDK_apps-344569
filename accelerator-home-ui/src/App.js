@@ -876,7 +876,7 @@ export default class App extends Router.App {
           });
         }
       }
-      if (notification && (notification.callsign === 'org.rdk.HdmiCec_2' && notification.state === 'Activated')) {
+      if (notification && (notification.callsign === 'org.rdk.HdmiCecSource' && notification.state === 'Activated')) {
         this.advanceScreen = Router.activePage()
         if (typeof this.advanceScreen.performOTPAction === 'function') {
           console.log('otp action')
@@ -909,7 +909,7 @@ export default class App extends Router.App {
                 })
               }
 
-              appApi.visible(GLOBALS.selfClientName, false);
+             RDKShellApis.setVisibility(GLOBALS.selfClientName, false);
             }
             if (notification.EventName === "requestsuspend") {
               this.deactivateChildApp('Netflix')
@@ -1024,7 +1024,7 @@ export default class App extends Router.App {
 
     //CHANGING HDMI INPUT PORT
 
-    thunder.on("org.rdk.HdmiCec_2", "onActiveSourceStatusUpdated", notification => {
+    thunder.on("org.rdk.HdmiCecSource", "onActiveSourceStatusUpdated", notification => {
       console.log(new Date().toISOString() + " onActiveSourceStatusUpdated ", notification)
       if (notification.status != Storage.get("UICacheCECActiveSourceStatus")) {
         if (notification.status) {
@@ -1043,7 +1043,7 @@ export default class App extends Router.App {
                   console.error(`Error in launching ${currentApp} : ` + JSON.stringify(err))
                 });
               } else {
-                console.log("App HdmiCec_2 onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
+                console.log("App HdmiCecSource onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
               }
             })
           }
@@ -1055,15 +1055,15 @@ export default class App extends Router.App {
               if (result[0].state !== (Settings.get("platform", "enableAppSuspended") ? "suspended" : "deactivated")) {
                 appApi.exitApp(currentApp, true)
               } else {
-                console.log("App HdmiCec_2 onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
+                console.log("App HdmiCecSource onActiveSourceStatusUpdated skipping; " + currentApp + " is already:", JSON.stringify(result[0].state));
               }
             })
           }
         }
         Storage.set("UICacheCECActiveSourceStatus", notification.status);
-        console.log("App HdmiCec_2 onActiveSourceStatusUpdated UICacheCECActiveSourceStatus:", Storage.get("UICacheCECActiveSourceStatus"));
+        console.log("App HdmiCecSource onActiveSourceStatusUpdated UICacheCECActiveSourceStatus:", Storage.get("UICacheCECActiveSourceStatus"));
       } else {
-        console.warn("App HdmiCec_2 onActiveSourceStatusUpdated discarding.");
+        console.warn("App HdmiCecSource onActiveSourceStatusUpdated discarding.");
       }
     })
     //need to verify
@@ -1440,20 +1440,23 @@ export default class App extends Router.App {
                           VolumePayload.msgPayload.event.payload.volume = 100
                         }
                       }
-                      VolumePayload.msgPayload.event.payload.muted = false
                       appApi.setVolumeLevel(audioport.connectedAudioPorts[i], VolumePayload.msgPayload.event.payload.volume).then(() => {
+                        let volumeIncremented = parseInt(volres.volumeLevel) < VolumePayload.msgPayload.event.payload.volume ? true : false
+                        if(volumeIncremented && VolumePayload.msgPayload.event.payload.muted) {
+                          VolumePayload.msgPayload.event.payload.muted = false
+                        }
                         if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
-                          this.tag("Volume").onVolumeChanged();
+                          this.tag("Volume").onVolumeChanged(volumeIncremented);
                         } else {
                           if (Router.getActiveHash() === "applauncher") {
-                            appApi.zorder(GLOBALS.selfClientName)
-                            appApi.visible(GLOBALS.selfClientName, true)
-                            this.tag("Volume").onVolumeChanged();
+                           RDKShellApis.moveToFront(GLOBALS.selfClientName)
+                           RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
+                            this.tag("Volume").onVolumeChanged(volumeIncremented);
                           } else {
-                            appApi.zorder(GLOBALS.selfClientName)
-                            appApi.visible(GLOBALS.selfClientName, true)
+                           RDKShellApis.moveToFront(GLOBALS.selfClientName)
+                           RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
                             Router.navigate("applauncher");
-                            this.tag("Volume").onVolumeChanged();
+                            this.tag("Volume").onVolumeChanged(volumeIncremented);
                           }
                         }
                       });
@@ -1465,7 +1468,6 @@ export default class App extends Router.App {
             if (header.name === "SetVolume") {
               VolumePayload.msgPayload.event.header.messageId = header.messageId
               VolumePayload.msgPayload.event.payload.volume = payload.volume
-              VolumePayload.msgPayload.event.payload.muted = false
               console.log("adjust volume", VolumePayload)
               console.log("checkvolume", VolumePayload.msgPayload.event.payload.volume)
               if (VolumePayload.msgPayload.event.payload.volume > 100) {
@@ -1477,19 +1479,26 @@ export default class App extends Router.App {
                 for (let i = 0; i < audioport.connectedAudioPorts.length && !audioport.connectedAudioPorts[i].startsWith("SPDIF"); i++) {
                   if ((Storage.get("deviceType") == "tv" && audioport.connectedAudioPorts[i].startsWith("SPEAKER")) ||
                     (Storage.get("deviceType") != "tv" && audioport.connectedAudioPorts[i].startsWith("HDMI"))) {
+                      let volumeIncremented
+                    appApi.getVolumeLevel(audioport.connectedAudioPorts[i]).then(volres => {
+                      volumeIncremented = parseInt(volres.volumeLevel) < VolumePayload.msgPayload.event.payload.volume ? true : false
+                      if(volumeIncremented && VolumePayload.msgPayload.event.payload.muted) {
+                        VolumePayload.msgPayload.event.payload.muted = false
+                      }
+                    })
                     appApi.setVolumeLevel(audioport.connectedAudioPorts[i], VolumePayload.msgPayload.event.payload.volume).then(() => {
                       if (GLOBALS.topmostApp === GLOBALS.selfClientName) {
-                        this.tag("Volume").onVolumeChanged();
+                        this.tag("Volume").onVolumeChanged(volumeIncremented);
                       } else {
                         if (Router.getActiveHash() === "applauncher") {
-                          appApi.zorder(GLOBALS.selfClientName)
-                          appApi.visible(GLOBALS.selfClientName, true)
-                          this.tag("Volume").onVolumeChanged();
+                         RDKShellApis.moveToFront(GLOBALS.selfClientName)
+                         RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
+                          this.tag("Volume").onVolumeChanged(volumeIncremented);
                         } else {
-                          appApi.zorder(GLOBALS.selfClientName)
-                          appApi.visible(GLOBALS.selfClientName, true)
+                         RDKShellApis.moveToFront(GLOBALS.selfClientName)
+                         RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
                           Router.navigate("applauncher");
-                          this.tag("Volume").onVolumeChanged();
+                          this.tag("Volume").onVolumeChanged(volumeIncremented);
                         }
                       }
                     });
@@ -1505,12 +1514,12 @@ export default class App extends Router.App {
                 this.tag("Volume").onVolumeMute(payload.mute);
               } else {
                 if (Router.getActiveHash() === "applauncher") {
-                  appApi.zorder(GLOBALS.selfClientName)
-                  appApi.visible(GLOBALS.selfClientName, true)
+                 RDKShellApis.moveToFront(GLOBALS.selfClientName)
+                 RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
                   this.tag("Volume").onVolumeMute(payload.mute);
                 } else {
-                  appApi.zorder(GLOBALS.selfClientName)
-                  appApi.visible(GLOBALS.selfClientName, true)
+                 RDKShellApis.moveToFront(GLOBALS.selfClientName)
+                 RDKShellApis.setVisibility(GLOBALS.selfClientName, true)
                   Router.navigate("applauncher");
                   this.tag("Volume").onVolumeMute(payload.mute);
                 }
@@ -1900,8 +1909,8 @@ export default class App extends Router.App {
     }
 
     if (arr.length < 2) {
-      RDKShellApis.enableInactivityReporting(false).then(() => {
-        if (res.success === true) {
+      RDKShellApis.enableInactivityReporting(false).then((res) => {
+        if (res === true) {
           Storage.set('TimeoutInterval', false)
           console.log(`Disabled inactivity reporting`);
           // this.timerIsOff = true;
@@ -1911,7 +1920,7 @@ export default class App extends Router.App {
       });
     } else {
       RDKShellApis.enableInactivityReporting(true).then(res => {
-        if (res.success === true) {
+        if (res === true) {
           console.log(`Enabled inactivity reporting; trying to set the timer to ${t}`);
           // this.timerIsOff = false;
           setTimer();
